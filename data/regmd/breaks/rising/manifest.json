@@ -1,0 +1,45 @@
+{
+  "ruleset": "regmd",
+  "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+  "meta": "repeat1",
+  "generated_at": "2026-12-19T21:29:01+00:00",
+  "parameters": {
+    "seed": 1,
+    "challengers": 500,
+    "games_per_opponent": 4,
+    "threshold_start": 0.5,
+    "threshold_step": 0.05,
+    "target": 15,
+    "max_rounds": 30,
+    "max_population": 100,
+    "variants_per_team": 3,
+    "moves_pool": 8,
+    "timeout_ms": 60000
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "threshold": 0.5,
+      "challengers": 500,
+      "battles": 24000,
+      "winning_record": 17,
+      "outcomes": {
+        "p2": 12044,
+        "p1": 11956
+      }
+    },
+    {
+      "round": 2,
+      "threshold": 0.55,
+      "challengers": 51,
+      "battles": 2448,
+      "winning_record": 10,
+      "outcomes": {
+        "p2": 1222,
+        "p1": 1226
+      }
+    }
+  ],
+  "stop_reason": "10 teams at or above 55% (target 15 or fewer)",
+  "teams_remaining": 10
+}

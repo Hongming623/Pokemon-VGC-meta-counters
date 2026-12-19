@@ -1,0 +1,206 @@
+"""Build the meta, then try to break it.
+
+build_meta: one repeatable command running the three steps in order:
+  1. make-teams   -> random teams from the top Pokemon, battled, top 15 kept
+  2. gauntlet     -> round robin until `target` teams are kept
+  3. variants     -> 3 set variants per team, round robin, best set kept per team
+  Output: data/<ruleset>/meta/<name>/best_sets.json (the 12 meta teams) and manifest.
+
+break_meta: generate challengers that each use at least one Pokemon ranked 26-50,
+  battle each challenger against every meta team, keep challengers whose win rate
+  meets the round's bar (start 50%, +step each round), change the sets of the best
+  of them (variants), and repeat until `target` challengers or fewer qualify.
+"""
+
+import json
+import random
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .gauntlet import run_gauntlet
+from .teams import HELPER, _node, _weighted_pick, _weighted_sample, load_pool, run_battles, run_teams_pipeline
+from .variants import make_variants, run_variants
+
+IV_MAX = {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}
+
+
+def build_meta(ruleset, data_dir: Path, sim_dir: str, name: str, params: dict, log) -> dict:
+    meta_dir = data_dir / "meta" / name
+    meta_dir.mkdir(parents=True, exist_ok=True)
+    gen_name = f"{name}-teams"
+    base = {"pool_size": params["meta_pool_size"], "moves_pool": 8, "timeout_ms": 60000}
+    s = params["seed"]
+
+    log(f"[1/3] make-teams: {params['generation_teams']} teams, {params['generation_battles']} battles each")
+    _, top = run_teams_pipeline(ruleset, data_dir, sim_dir, data_dir / "team-runs" / gen_name, {
+        **base, "teams": params["generation_teams"], "team_size": 4,
+        "battles_per_team": params["generation_battles"], "keep": 15, "seed": s,
+    }, log)
+
+    log(f"[2/3] gauntlet: {params['gauntlet_games_per_pair']} games per pair, keep {params['gauntlet_keep_per_cycle']} per round, target {params['gauntlet_target']}")
+    _, final = run_gauntlet(ruleset, data_dir, sim_dir, data_dir / "gauntlet" / name, {
+        **base, "source_run": gen_name, "cycle_teams": 15,
+        "games_per_pair": params["gauntlet_games_per_pair"], "keep_per_cycle": params["gauntlet_keep_per_cycle"],
+        "target": params["gauntlet_target"], "seed": s, "generation_teams": params["generation_teams"],
+        "team_size": 4, "battles_per_team": params["generation_battles"],
+    }, log)
+
+    log(f"[3/3] variants: {params['variants_per_team']} per team, {params['variants_games_per_pair']} games per pair")
+    _, best = run_variants(ruleset, data_dir, sim_dir, data_dir / "variants" / name, {
+        **base, "teams_file": str(data_dir / "gauntlet" / name / "final_teams.json"),
+        "variants_per_team": params["variants_per_team"], "games_per_pair": params["variants_games_per_pair"],
+        "seed": s,
+    }, log)
+
+    manifest = {
+        "ruleset": ruleset.id, "format": ruleset.showdown_format,
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "parameters": params,
+        "steps": {"make_teams": f"team-runs/{gen_name}", "gauntlet": f"gauntlet/{name}",
+                  "variants": f"variants/{name}"},
+        "meta_teams": len(best),
+    }
+    (meta_dir / "best_sets.json").write_text(json.dumps(best, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (meta_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return manifest
+
+
+def _build_team(rng, picks, level):
+    used_items, team = set(), []
+    for p in picks:
+        items = [i for i in p["items"] if i[0] not in used_items] or p["items"]
+        item = _weighted_pick(rng, items)
+        used_items.add(item)
+        team.append({
+            "species": p["species"], "item": item, "ability": _weighted_pick(rng, p["abilities"]),
+            "moves": _weighted_sample(rng, p["moves"], 4), "nature": p["nature"],
+            "evs": dict(p["stat_points"]), "ivs": dict(IV_MAX), "level": level,
+        })
+    return team
+
+
+def generate_challengers(sim_dir, fmt, inside, outside, count, team_size, level, rng, max_attempts_factor=20):
+    """Random legal teams where each has 1..team_size Pokemon ranked 26-50 (the rest from the top 25)."""
+    teams, attempts = [], 0
+    while len(teams) < count and attempts < count * max_attempts_factor:
+        batch = []
+        for _ in range(max(count - len(teams), 50)):
+            k = rng.randint(1, team_size)
+            picks = rng.sample(outside, k) + rng.sample(inside, team_size - k)
+            batch.append(_build_team(rng, picks, level))
+        attempts += len(batch)
+        results = _node(HELPER, sim_dir, {"format": fmt, "teams": batch}, 600)["teams"]
+        for team, problems in zip(batch, results):
+            if problems is None and len(teams) < count:
+                teams.append(team)
+    if len(teams) < count:
+        raise RuntimeError(f"Only {len(teams)} legal challengers after {attempts} attempts.")
+    return teams, attempts
+
+
+def battle_vs_meta(sim_dir, fmt, challengers, meta_sets, games, rng, timeout_ms):
+    """Each challenger plays `games` games against each meta team, sides alternating."""
+    teams = challengers + meta_sets
+    base = len(challengers)
+    battles = []
+    for i in range(len(challengers)):
+        for m in range(len(meta_sets)):
+            for g in range(games):
+                p1, p2 = (i, base + m) if g % 2 == 0 else (base + m, i)
+                battles.append({"id": len(battles), "p1": p1, "p2": p2,
+                                "seed": [rng.randrange(65536) for _ in range(4)],
+                                "ai1": [rng.randrange(65536) for _ in range(4)],
+                                "ai2": [rng.randrange(65536) for _ in range(4)]})
+    results = run_battles(sim_dir, fmt, teams, battles, timeout_ms)
+    by_id = {r["id"]: r for r in results}
+    rec = [{"wins": 0, "losses": 0, "ties": 0, "errors": 0} for _ in challengers]
+    for bt in battles:
+        winner = by_id[bt["id"]]["winner"]
+        for side, idx in (("p1", bt["p1"]), ("p2", bt["p2"])):
+            if idx >= base:
+                continue
+            r = rec[idx]
+            if winner == "error":
+                r["errors"] += 1
+            elif winner == "tie":
+                r["ties"] += 1
+            elif winner == side:
+                r["wins"] += 1
+            else:
+                r["losses"] += 1
+    for r in rec:
+        r["games"] = r["wins"] + r["losses"] + r["ties"]
+        r["winrate"] = round(r["wins"] / r["games"], 4) if r["games"] else None
+    return rec, battles, results
+
+
+def break_meta(ruleset, data_dir: Path, sim_dir: str, meta_name: str, name: str, params: dict, log) -> dict:
+    out = data_dir / "breaks" / name
+    out.mkdir(parents=True, exist_ok=True)
+    meta = json.loads((data_dir / "meta" / meta_name / "best_sets.json").read_text(encoding="utf-8"))
+    meta_sets = [m["sets"] for m in meta]
+    rng = random.Random(params["seed"])
+
+    pool, _ = load_pool(data_dir, 50, params["moves_pool"])
+    by_species = {p["species"]: p for p in pool}
+    inside = [p for p in pool if p["rank"] <= params["meta_pool_size"]]
+    outside = [p for p in pool if p["rank"] > params["meta_pool_size"]]
+    log(f"Pool: {len(inside)} ranked 1-{params['meta_pool_size']}, {len(outside)} ranked {params['meta_pool_size'] + 1}-50")
+
+    population, attempts = generate_challengers(
+        sim_dir, ruleset.showdown_format, inside, outside, params["challengers"], 4, ruleset.level, rng)
+    log(f"Round 1: {len(population)} challengers from {attempts} candidates")
+
+    manifest_rounds = []
+    final, stop_reason = [], None
+    for rnd in range(1, params["max_rounds"] + 1):
+        rec, battles, results = battle_vs_meta(
+            sim_dir, ruleset.showdown_format, population, meta_sets, params["games_per_opponent"], rng,
+            params["timeout_ms"])
+        threshold = min(1.0, params["threshold_start"] + params["threshold_step"] * (rnd - 1))
+        winners = [i for i in range(len(population))
+                   if rec[i]["winrate"] is not None and rec[i]["wins"] > rec[i]["losses"]
+                   and rec[i]["winrate"] >= threshold]
+        ranked = sorted(winners, key=lambda i: (rec[i]["winrate"], rec[i]["wins"]), reverse=True)
+        round_info = {
+            "round": rnd, "threshold": round(threshold, 4), "challengers": len(population), "battles": len(battles),
+            "winning_record": len(winners),
+            "outcomes": {k: sum(1 for r in results if r["winner"] == k) for k in {r["winner"] for r in results}},
+        }
+        manifest_rounds.append(round_info)
+        round_file = [{"index": i, "winrate": rec[i]["winrate"], "wins": rec[i]["wins"], "losses": rec[i]["losses"],
+                       "ties": rec[i]["ties"], "games": rec[i]["games"], "winning": i in set(winners),
+                       "pokemon": [s["species"] for s in population[i]], "sets": population[i]}
+                      for i in range(len(population))]
+        (out / f"round{rnd}.json").write_text(json.dumps({**round_info, "challengers_detail": round_file},
+                                                         indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        log(f"Round {rnd} (win rate >= {threshold:.0%}): {len(winners)} of {len(population)} challengers qualify")
+
+        if len(winners) <= params["target"]:
+            final = [population[i] for i in ranked]
+            stop_reason = f"{len(winners)} teams at or above {threshold:.0%} (target {params['target']} or fewer)"
+            break
+        if rnd == params["max_rounds"]:
+            final = [population[i] for i in ranked]
+            stop_reason = "max rounds reached"
+            break
+        # Change the sets of the best winners (capped so the next round stays a manageable size).
+        next_population = []
+        for i in ranked[: params["max_population"]]:
+            next_population.extend(make_variants(population[i], by_species, rng, params["variants_per_team"],
+                                                 sim_dir, ruleset.showdown_format))
+        population = next_population
+        log(f"Round {rnd + 1}: {len(population)} variant teams from the top {min(len(ranked), params['max_population'])} winners")
+
+    kept_detail = []
+    for n, team in enumerate(final, start=1):
+        kept_detail.append({"rank": n, "pokemon": [s["species"] for s in team], "sets": team})
+    manifest = {
+        "ruleset": ruleset.id, "format": ruleset.showdown_format, "meta": meta_name,
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "parameters": params, "rounds": manifest_rounds, "stop_reason": stop_reason,
+        "teams_remaining": len(final),
+    }
+    (out / "final_teams.json").write_text(json.dumps(kept_detail, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return manifest

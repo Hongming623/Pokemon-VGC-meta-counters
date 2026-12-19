@@ -1,0 +1,12 @@
+{
+  "source_id": "tournament",
+  "source_name": "Pikalytics - tournament team sheets",
+  "format_code": "gen9championsvgc2026regmc",
+  "regulation": "M-C",
+  "retrieved_at": "2026-12-19T20:05:45+00:00",
+  "rating_cutoff": null,
+  "rating_cutoff_note": "Pikalytics samples about the last two weeks of qualifying tournaments above a minimum size threshold. The threshold is not published.",
+  "available": false,
+  "note": "Pikalytics serves tournament builds only for its default format. This ruleset has none on the AI endpoints, so none are recorded.",
+  "pokemon": []
+}

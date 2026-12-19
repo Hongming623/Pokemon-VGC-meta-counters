@@ -1,0 +1,935 @@
+[
+  {
+    "rank": 1,
+    "pokemon": [
+      "Excadrill",
+      "Annihilape",
+      "Camerupt",
+      "Milotic"
+    ],
+    "sets": [
+      {
+        "species": "Excadrill",
+        "item": "Focus Sash",
+        "ability": "Sand Rush",
+        "moves": [
+          "High Horsepower",
+          "Iron Head",
+          "Protect",
+          "Rock Slide"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Annihilape",
+        "item": "Assault Vest",
+        "ability": "Defiant",
+        "moves": [
+          "Bulk Up",
+          "Close Combat",
+          "Rage Fist",
+          "Ice Punch"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 29,
+          "atk": 1,
+          "spd": 30,
+          "spe": 6
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Camerupt",
+        "item": "Cameruptite",
+        "ability": "Solid Rock",
+        "moves": [
+          "Ancient Power",
+          "Heat Wave",
+          "Protect",
+          "Earth Power"
+        ],
+        "nature": "Quiet",
+        "evs": {
+          "hp": 32,
+          "def": 2,
+          "spa": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Milotic",
+        "item": "Leftovers",
+        "ability": "Competitive",
+        "moves": [
+          "Icy Wind",
+          "Ice Beam",
+          "Muddy Water",
+          "Protect"
+        ],
+        "nature": "Calm",
+        "evs": {
+          "hp": 32,
+          "def": 17,
+          "spa": 8,
+          "spd": 5,
+          "spe": 4
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "rank": 2,
+    "pokemon": [
+      "Annihilape",
+      "Excadrill",
+      "Heatran",
+      "Gengar"
+    ],
+    "sets": [
+      {
+        "species": "Annihilape",
+        "item": "Assault Vest",
+        "ability": "Defiant",
+        "moves": [
+          "Rage Fist",
+          "Protect",
+          "Close Combat",
+          "Bulk Up"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 29,
+          "atk": 1,
+          "spd": 30,
+          "spe": 6
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Excadrill",
+        "item": "Focus Sash",
+        "ability": "Sand Rush",
+        "moves": [
+          "High Horsepower",
+          "Rock Slide",
+          "Protect",
+          "Iron Head"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Heatran",
+        "item": "Shuca Berry",
+        "ability": "Flash Fire",
+        "moves": [
+          "Flash Cannon",
+          "Heat Wave",
+          "Power Gem",
+          "Protect"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spa": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Gengar",
+        "item": "Gengarite",
+        "ability": "Cursed Body",
+        "moves": [
+          "Shadow Ball",
+          "Protect",
+          "Icy Wind",
+          "Sludge Bomb"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "rank": 3,
+    "pokemon": [
+      "Annihilape",
+      "Excadrill",
+      "Heatran",
+      "Gengar"
+    ],
+    "sets": [
+      {
+        "species": "Annihilape",
+        "item": "Sitrus Berry",
+        "ability": "Defiant",
+        "moves": [
+          "Rage Fist",
+          "Protect",
+          "Ice Punch",
+          "Drain Punch"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 29,
+          "atk": 1,
+          "spd": 30,
+          "spe": 6
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Excadrill",
+        "item": "Focus Sash",
+        "ability": "Sand Rush",
+        "moves": [
+          "High Horsepower",
+          "Earthquake",
+          "Rock Slide",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Heatran",
+        "item": "Shuca Berry",
+        "ability": "Flash Fire",
+        "moves": [
+          "Power Gem",
+          "Substitute",
+          "Flash Cannon",
+          "Heat Wave"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spa": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Gengar",
+        "item": "Gengarite",
+        "ability": "Cursed Body",
+        "moves": [
+          "Protect",
+          "Shadow Ball",
+          "Sludge Bomb",
+          "Icy Wind"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "rank": 4,
+    "pokemon": [
+      "Glimmora",
+      "Swampert",
+      "Primarina",
+      "Heatran"
+    ],
+    "sets": [
+      {
+        "species": "Glimmora",
+        "item": "Glimmoranite",
+        "ability": "Toxic Debris",
+        "moves": [
+          "Earth Power",
+          "Power Gem",
+          "Sludge Bomb",
+          "Spiky Shield"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Swampert",
+        "item": "Swampertite",
+        "ability": "Damp",
+        "moves": [
+          "Wave Crash",
+          "Liquidation",
+          "High Horsepower",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Primarina",
+        "item": "Leftovers",
+        "ability": "Liquid Voice",
+        "moves": [
+          "Hydro Cannon",
+          "Calm Mind",
+          "Hyper Voice",
+          "Moonblast"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 21,
+          "def": 24,
+          "spa": 5,
+          "spe": 16
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Heatran",
+        "item": "Assault Vest",
+        "ability": "Flash Fire",
+        "moves": [
+          "Flash Cannon",
+          "Earth Power",
+          "Magma Storm",
+          "Protect"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spa": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "rank": 5,
+    "pokemon": [
+      "Excadrill",
+      "Annihilape",
+      "Camerupt",
+      "Milotic"
+    ],
+    "sets": [
+      {
+        "species": "Excadrill",
+        "item": "Focus Sash",
+        "ability": "Sand Rush",
+        "moves": [
+          "Rock Slide",
+          "Protect",
+          "Iron Head",
+          "High Horsepower"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Annihilape",
+        "item": "Sitrus Berry",
+        "ability": "Defiant",
+        "moves": [
+          "Rage Fist",
+          "Drain Punch",
+          "Bulk Up",
+          "Phantom Force"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 29,
+          "atk": 1,
+          "spd": 30,
+          "spe": 6
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Camerupt",
+        "item": "Cameruptite",
+        "ability": "Solid Rock",
+        "moves": [
+          "Heat Wave",
+          "Protect",
+          "Ancient Power",
+          "Earth Power"
+        ],
+        "nature": "Quiet",
+        "evs": {
+          "hp": 32,
+          "def": 2,
+          "spa": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Milotic",
+        "item": "Leftovers",
+        "ability": "Competitive",
+        "moves": [
+          "Ice Beam",
+          "Hypnosis",
+          "Scald",
+          "Protect"
+        ],
+        "nature": "Calm",
+        "evs": {
+          "hp": 32,
+          "def": 17,
+          "spa": 8,
+          "spd": 5,
+          "spe": 4
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "rank": 6,
+    "pokemon": [
+      "Excadrill",
+      "Annihilape",
+      "Camerupt",
+      "Milotic"
+    ],
+    "sets": [
+      {
+        "species": "Excadrill",
+        "item": "Focus Sash",
+        "ability": "Sand Rush",
+        "moves": [
+          "Protect",
+          "Rock Slide",
+          "Iron Head",
+          "High Horsepower"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Annihilape",
+        "item": "Sitrus Berry",
+        "ability": "Defiant",
+        "moves": [
+          "Close Combat",
+          "Drain Punch",
+          "Bulk Up",
+          "Rage Fist"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 29,
+          "atk": 1,
+          "spd": 30,
+          "spe": 6
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Camerupt",
+        "item": "Cameruptite",
+        "ability": "Solid Rock",
+        "moves": [
+          "Protect",
+          "Earth Power",
+          "Heat Wave",
+          "Eruption"
+        ],
+        "nature": "Quiet",
+        "evs": {
+          "hp": 32,
+          "def": 2,
+          "spa": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Milotic",
+        "item": "Leftovers",
+        "ability": "Competitive",
+        "moves": [
+          "Ice Beam",
+          "Protect",
+          "Muddy Water",
+          "Scald"
+        ],
+        "nature": "Calm",
+        "evs": {
+          "hp": 32,
+          "def": 17,
+          "spa": 8,
+          "spd": 5,
+          "spe": 4
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "rank": 7,
+    "pokemon": [
+      "Delphox",
+      "Venusaur",
+      "Annihilape",
+      "Tyranitar"
+    ],
+    "sets": [
+      {
+        "species": "Delphox",
+        "item": "Delphoxite",
+        "ability": "Blaze",
+        "moves": [
+          "Heat Wave",
+          "Nasty Plot",
+          "Psychic",
+          "Expanding Force"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Venusaur",
+        "item": "Sitrus Berry",
+        "ability": "Chlorophyll",
+        "moves": [
+          "Giga Drain",
+          "Sludge Bomb",
+          "Protect",
+          "Earth Power"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Annihilape",
+        "item": "Focus Sash",
+        "ability": "Defiant",
+        "moves": [
+          "Bulk Up",
+          "Protect",
+          "Rage Fist",
+          "Close Combat"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 29,
+          "atk": 1,
+          "spd": 30,
+          "spe": 6
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Tyranitar",
+        "item": "Tyranitarite",
+        "ability": "Sand Stream",
+        "moves": [
+          "Dragon Dance",
+          "Protect",
+          "Rock Slide",
+          "Knock Off"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 18,
+          "atk": 16,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "rank": 8,
+    "pokemon": [
+      "Metagross",
+      "Gholdengo",
+      "Heatran",
+      "Garchomp"
+    ],
+    "sets": [
+      {
+        "species": "Metagross",
+        "item": "Metagrossite",
+        "ability": "Clear Body",
+        "moves": [
+          "Protect",
+          "Stomping Tantrum",
+          "Bullet Punch",
+          "Iron Head"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Gholdengo",
+        "item": "Leftovers",
+        "ability": "Good as Gold",
+        "moves": [
+          "Shadow Ball",
+          "Protect",
+          "Make It Rain",
+          "Dazzling Gleam"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Heatran",
+        "item": "Shuca Berry",
+        "ability": "Flash Fire",
+        "moves": [
+          "Flash Cannon",
+          "Heat Wave",
+          "Protect",
+          "Earth Power"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spa": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Garchomp",
+        "item": "Assault Vest",
+        "ability": "Rough Skin",
+        "moves": [
+          "Dragon Claw",
+          "Stomping Tantrum",
+          "Draco Meteor",
+          "Power Gem"
+        ],
+        "nature": "Jolly",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "id": "regmd",
+  "description": "Pokemon Champions VGC 2026 Regulation Set M-D (doubles)",
+  "regulation_code": "M-D",
+  "regulation_name": "Regulation Set M-D",
+  "game": "Pokemon Champions",
+  "pikalytics_format_code": "gen9championsvgc2026regmd",
+  "pikalytics_format_name": "Pokemon Champions VGC 2026 Regulation Set M-D",
+  "showdown_format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+  "level": 50,
+  "tournament_builds": true,
+  "rating_cutoff_note": {
+    "ladder": "Not published by Pikalytics on the AI Markdown endpoints.",
+    "tournament": "Pikalytics samples about the last two weeks of qualifying tournaments above a minimum size threshold. The threshold is not published.",
+    "ingame_ranked": "Not published by Pikalytics."
+  }
+}

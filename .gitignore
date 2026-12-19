@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+data/cache/
+*.tmp
+
+# Bulky intermediates: regenerated exactly from the same seed and parameters.
+data/regmd/team-runs/
+data/regmd/gauntlet/
+data/regmd/variants/
+data/regmd/breaks/*/round*.json

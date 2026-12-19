@@ -7,3 +7,157 @@ Test teams
 3. `node run-vgc-battle.js` — one bot-vs-bot battle in `[Gen 9 Champions] VGC 2026 Reg M-D`. Prints the teams and log, and saves the log to `battles/`.
 
 Format rules are in `formats.ts` (identical to the simulator's `config/formats.ts`); custom rules are described in `CUSTOM-RULES.md`.
+
+## Pikalytics ruleset data pipeline
+
+Pulls usage, moves, items, abilities, teammates, natures and Stat Point spreads from Pikalytics for one VGC ruleset, checks every name and move against the local Pokemon Showdown checkout, and writes JSON to `data/<ruleset>/`.
+
+Everything format-specific lives in one file per ruleset: `pipeline/rulesets/<id>.json`. Adding a ruleset means adding that file. No code changes.
+
+### Refresh a ruleset (one command)
+
+```bash
+python3 -m pipeline refresh --ruleset regmd
+```
+
+This reuses cached Pikalytics pages younger than 24 hours. For a full fresh pull, add `--max-age 0` (about 260 requests at one per second, roughly 5 minutes for Reg M-D). Use `--offline` to rebuild from the cache without network access.
+
+Requirements: Python 3.9+, Node.js, and the Showdown checkout from `setup.sh`. If the checkout is elsewhere, set `SHOWDOWN_DIR=/path/to/pokemon-showdown-master`.
+
+### Add a new ruleset
+
+1. **Find the two names.** The Pikalytics format code is in the URL, e.g. `.../ai/pokedex/gen9championsvgc2026regmc`. The Showdown format name is the exact string in the Showdown checkout, e.g. `[Gen 9 Champions] VGC 2026 Reg M-C`. To list the Showdown names:
+   ```bash
+   node -e "const {Dex}=require('/path/to/pokemon-showdown-master/dist/sim/index.js'); for (const f of Dex.formats.all()) if (/VGC 2026/.test(f.name)) console.log(f.name)"
+   ```
+2. **Create the file:**
+   ```bash
+   python3 -m pipeline new-ruleset regmc \
+     --description "Pokemon Champions VGC 2026 Regulation Set M-C (doubles)" \
+     --regulation-code M-C --regulation-name "Regulation Set M-C" \
+     --pikalytics-format-code gen9championsvgc2026regmc \
+     --pikalytics-format-name "Pokemon Champions VGC 2026 Regulation Set M-C" \
+     --showdown-format "[Gen 9 Champions] VGC 2026 Reg M-C"
+   ```
+   Add `--tournament-builds` only if Pikalytics serves `/ai/builds/<name>` for this format (see below). Add `--note-ladder`, `--note-tournament`, `--note-ingame` to record any rating-cutoff wording Pikalytics gives for the format.
+3. **Check it:** `python3 -m pipeline check-ruleset --ruleset regmc`. This confirms the Showdown format exists and that Pikalytics publishes the format. It fails with a clear message if either is wrong.
+4. **Refresh it:** `python3 -m pipeline refresh --ruleset regmc`.
+
+`python3 -m pipeline rulesets` lists every ruleset and whether its file is valid.
+
+### What the ruleset file controls
+
+| Field | Meaning |
+|-------|---------|
+| `id` | Short name; must match the file name. Also the output folder `data/<id>/`. |
+| `regulation_code`, `regulation_name`, `game`, `description` | Metadata written to the output and manifest. |
+| `pikalytics_format_code` | The format code in Pikalytics URLs. The overview must identify it or the run stops. |
+| `pikalytics_format_name` | Display name written to the manifest. |
+| `showdown_format` | The format in the local Showdown checkout. Sets the mod (Champions, Gen 9, ...) and the validation rules. |
+| `level` | Level used for legality checks (50 for VGC). |
+| `tournament_builds` | `true` only if Pikalytics serves `/ai/builds/<name>` for this format. Pikalytics serves that endpoint for its default format only (currently Reg M-D). When `false`, `tournament.json` is written empty with a note. |
+| `rating_cutoff_note` | Text for the ladder, tournament and in-game ranked sources. Copy exactly what Pikalytics says for the format. |
+
+### Rulesets in this repo
+
+| id | Format | Tournament builds |
+|----|--------|-------------------|
+| `regmd` | Pokemon Champions VGC 2026 Reg M-D | yes (default format) |
+| `regmc` | Pokemon Champions VGC 2026 Reg M-C | no (not served by Pikalytics) |
+
+### Output (`data/<id>/`)
+
+| File | Source | Contents |
+|------|--------|----------|
+| `showdown_ladder.json` | Pikalytics Pokemon Showdown battle usage | Ladder Pokemon from the overview: usage %, win rate, record, moves, items, abilities, teammates |
+| `tournament.json` | Pikalytics tournament team sheets | Builds per Pokemon: item, ability, moves, share %, record, paired teammates |
+| `ingame_ranked.json` | Pikalytics in-game ranked data | Top nature and top Stat Point spread |
+| `manifest.json` | — | Ruleset, source, retrieval dates, rating-cutoff notes, validation counts, fetch errors |
+
+The three sources are never merged. Each file names its own source and rating-cutoff note.
+
+Each Pokemon entry includes:
+- National Dex number, form, Mega details (`is_mega`, `mega_stone`, `team_species`) from the local Showdown Dex.
+- `name_differs_from_showdown` where Pikalytics spells a name differently from Showdown.
+- `legal` flags on moves, abilities and items. A failed check is flagged, not dropped.
+- `abilities_data_warning` when most of a Pokemon's listed abilities are illegal. This is a provider problem, shown next to the data.
+
+Principles:
+- Usage percentages keep their published precision (`52.49`, `98.596`). Nothing is recalculated or filled in.
+- A value Pikalytics does not publish is `null`. Nothing is guessed.
+- If any page fails, nothing is written and the run exits with code 2. `--allow-partial` keeps a partial dataset and lists the failures in the manifest.
+
+### Access policy
+
+- Only Pikalytics' AI Markdown pages (`/ai/...`) and `/ai-sitemap.xml` are used. These are the endpoints Pikalytics publishes for AI and automated use. Its robots.txt allows crawling by all user agents.
+- One request at a time, at least one second apart. Cached pages are reused for 24 hours, matching Pikalytics' `max-age`. Retry-After is honoured.
+- The `/api/l/...` list endpoint used by the older `pokemon-champions-scraper` returns a Cloudflare managed challenge (HTTP 403) to automated clients. This pipeline does not call it. If a challenge appears, the run stops with exit code 3. It is never solved or bypassed.
+- Pikalytics asks to be credited. `manifest.json` carries the attribution line.
+- The raw page cache (`data/cache/`) is Pikalytics content and is git-ignored. Commit only the derived datasets.
+
+### Known limits
+
+- The ladder covers only the Pokemon Pikalytics lists in its overview (50 per format).
+- Only the top nature and top Stat Point spread are published, so only those are stored.
+- Stat Point totals are not published with builds, so the legality check skips the Stat Point rule.
+- Lycanroc has no single Showdown species, and Pikalytics does not say which form its builds are for. Those builds keep their raw heading text, with item and ability left empty.
+- Some Pikalytics moves are flagged illegal by the local Champions learnset (e.g. Indeedee's Follow Me, Excadrill's Play Rough, Raichu's Zing Zap). The data is kept as published. Check the simulator's learnset data before treating these as Pikalytics errors.
+- Reg M-C's ladder ability lists look format-wide rather than per Pokemon (see `abilities_data_warning`). Report this to Pikalytics before relying on Reg M-C ability usage.
+
+### Troubleshooting
+
+| Message | Fix |
+|---------|-----|
+| `Unknown Showdown format` | Use the exact name from the Showdown checkout (see step 1). |
+| `Pokemon Showdown is not built` | Run `bash setup.sh`, or set `SHOWDOWN_DIR`. |
+| `Overview does not identify ...` | The `pikalytics_format_code` is wrong, or Pikalytics no longer publishes the format. |
+| `Cloudflare challenge` (exit 3) | Pikalytics is blocking automated access. Wait, then retry later. Do not try to bypass it. |
+| `page(s) failed or were missing` (exit 2) | Retry the run. Use `--allow-partial` only if you accept a partial dataset. |
+
+### Tests
+
+```bash
+python3 -m unittest discover -s pipeline/tests -t .
+```
+
+The tests cover the parsers, the ruleset loader, and the Showdown checks (skipped if the checkout is not built).
+
+## Random team runs (`make-teams`)
+
+Builds random teams from the top Pokémon of a ruleset, battles them with random moves, and keeps the best distinct teams. Requires the ruleset's data (`refresh` first).
+
+```bash
+python3 -m pipeline make-teams --ruleset regmd --pool-size 25 --teams 500 --battles-per-team 10 --keep 15 --seed 1
+```
+
+| Parameter | Default | Meaning |
+|-----------|---------|---------|
+| `--ruleset` | required | Ruleset id (`regmd`, ...). |
+| `--pool-size` | 25 | Top N Pokémon on the ladder (by usage) to draw from. |
+| `--teams` | 500 | Random legal teams to generate. |
+| `--team-size` | 4 | Pokémon per team (battle team size). |
+| `--battles-per-team` | 10 | Battles each team plays, against random opponents from the same set of teams. |
+| `--keep` | 15 | Distinct teams to keep. |
+| `--moves-pool` | 8 | Most common legal moves per Pokémon to choose from (4 are picked). |
+| `--seed` | 1 | Same seed and same data give the same run. |
+| `--timeout-ms` | 60000 | Per-battle time limit. |
+| `--run-name` | derived from parameters | Output folder name. |
+
+How it works:
+- **Pool:** each Pokémon's common moves, items and abilities come from `showdown_ladder.json`. Its nature and Stat Point spread come from `ingame_ranked.json`. A Pokémon without a usable nature or any legal moves, items or abilities is skipped and listed in the manifest. Nothing is invented.
+- **Teams:** usage-weighted items (no duplicates, Item Clause), abilities and moves. The Showdown validator checks every team, and illegal ones are rejected and regenerated.
+- **Battles:** both sides choose random moves (`RandomPlayerAI`). Every battle has its own seed.
+- **Ranking:** teams with the same set of Pokémon count as one team. The higher win rate is kept. Win rate is wins divided by battles.
+
+Outputs in `data/<ruleset>/team-runs/<run-name>/`:
+
+| File | Contents |
+|------|----------|
+| `manifest.json` | Parameters, pool and skipped Pokémon, rejection reasons, battle outcomes, distinct-set count. |
+| `teams.json` | Every generated team with its record. |
+| `battles.json` | Every battle: teams, seeds, winner, turns. Enough to replay any result. |
+| `top_teams.json` | The kept teams in rank order, with full sets. |
+
+Notes:
+- The format asks for six Pokémon on the team sheet, but a battle only brings four, so the team-size check is skipped. Placeholder Pokémon are not needed.
+- With 10 battles per team, win rates are noisy. Several top teams show 10-0, which is a small sample. Raise `--battles-per-team` for a firmer ranking.
