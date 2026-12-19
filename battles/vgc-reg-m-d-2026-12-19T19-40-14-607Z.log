@@ -1,0 +1,309 @@
+Format: [Gen 9 Champions] VGC 2026 Reg M-D
+
+=== Bot 1 team ===
+Vivillon (Vivillon-Jungle) (M) @ Focus Sash  
+Ability: Compound Eyes  
+Level: 50  
+EVs: 10 HP / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- sleeppowder  
+- pollenpuff  
+- protect  
+- hurricane  
+
+Floette (Floette-Eternal) (F) @ Choice Specs  
+Ability: Flower Veil  
+Level: 50  
+EVs: 11 HP / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- lightofruin  
+- trick  
+- moonblast  
+- dazzlinggleam  
+
+Wyrdeer (M) @ Life Orb  
+Ability: Intimidate  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD  
+Serious Nature  
+- doubleedge  
+- earthpower  
+- psychic  
+- trickroom  
+
+Sinistcha @ Leftovers  
+Ability: Hospitality  
+Level: 50  
+EVs: 11 HP / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- protect  
+- calmmind  
+- shadowball  
+- matchagotcha  
+
+Bastiodon (F) @ Chesto Berry  
+Ability: Sturdy  
+Level: 50  
+EVs: 11 HP / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- irondefense  
+- rest  
+- foulplay  
+- bodypress  
+
+Starmie @ Starminite  
+Ability: Natural Cure  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- icespinner  
+- zenheadbutt  
+- protect  
+- liquidation  
+
+
+=== Bot 2 team ===
+Venusaur (F) @ Venusaurite  
+Ability: Chlorophyll  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- sludgebomb  
+- knockoff  
+- protect  
+- gigadrain  
+
+Mabosstiff (M) @ Choice Band  
+Ability: Intimidate  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- wildcharge  
+- psychicfangs  
+- playrough  
+- crunch  
+
+Flareon (F) @ Toxic Orb  
+Ability: Guts  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- superpower  
+- flareblitz  
+- facade  
+- protect  
+
+Flamigo (F) @ Life Orb  
+Ability: Scrappy  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- protect  
+- closecombat  
+- bravebird  
+- tailwind  
+
+Krookodile (F) @ Choice Scarf  
+Ability: Intimidate  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- rockslide  
+- knockoff  
+- highhorsepower  
+- gunkshot  
+
+Cobalion @ Leftovers  
+Ability: Justified  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- bodypress  
+- irondefense  
+- heavyslam  
+- protect  
+
+
+|t:|1797709214
+|gametype|doubles
+|player|p1|Bot 1||
+|player|p2|Bot 2||
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Vivillon-Jungle, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Wyrdeer, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Bastiodon, L50, F|
+|poke|p1|Starmie, L50|
+|poke|p2|Venusaur, L50, F|
+|poke|p2|Mabosstiff, L50, M|
+|poke|p2|Flareon, L50, F|
+|poke|p2|Flamigo, L50, F|
+|poke|p2|Krookodile, L50, F|
+|poke|p2|Cobalion, L50|
+|teampreview|4
+|
+|t:|1797709214
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Vivillon|Vivillon-Jungle, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Venusaur|Venusaur, L50, F|100/100
+|switch|p2b: Mabosstiff|Mabosstiff, L50, M|100/100
+|-ability|p2b: Mabosstiff|Intimidate|boost
+|-unboost|p1a: Vivillon|atk|1
+|-unboost|p1b: Floette|atk|1
+|turn|1
+|
+|t:|1797709214
+|move|p1a: Vivillon|Protect|p1a: Vivillon
+|-singleturn|p1a: Vivillon|Protect
+|move|p1b: Floette|Dazzling Gleam|p2b: Mabosstiff|[spread] p2a,p2b
+|-resisted|p2a: Venusaur|1
+|-supereffective|p2b: Mabosstiff|1
+|-damage|p2a: Venusaur|81/100
+|-damage|p2b: Mabosstiff|0 fnt
+|faint|p2b: Mabosstiff
+|move|p2a: Venusaur|Knock Off|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|86/100
+|-enditem|p1b: Floette|Choice Specs|[from] move: Knock Off|[of] p2a: Venusaur
+|
+|upkeep
+|
+|t:|1797709214
+|switch|p2b: Flamigo|Flamigo, L50, F|100/100
+|turn|2
+|
+|t:|1797709214
+|move|p1b: Floette|Trick|p2b: Flamigo
+|-activate|p1b: Floette|move: Trick|[of] p2b: Flamigo
+|-enditem|p2b: Flamigo|Life Orb|[silent]|[from] move: Trick
+|-item|p1b: Floette|Life Orb|[from] move: Trick
+|move|p2b: Flamigo|Tailwind|p2b: Flamigo
+|-sidestart|p2: Bot 2|move: Tailwind
+|move|p2a: Venusaur|Sludge Bomb|p1a: Vivillon
+|-damage|p1a: Vivillon|43/100
+|-status|p1a: Vivillon|psn
+|move|p1a: Vivillon|Sleep Powder|p2a: Venusaur
+|-immune|p2a: Venusaur
+|
+|-damage|p1a: Vivillon|31/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797709214
+|move|p2a: Venusaur|Protect|p2a: Venusaur
+|-singleturn|p2a: Venusaur|Protect
+|move|p2b: Flamigo|Close Combat|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|53/100
+|-unboost|p2b: Flamigo|def|1
+|-unboost|p2b: Flamigo|spd|1
+|move|p1b: Floette|Trick|p2a: Venusaur
+|-activate|p2a: Venusaur|move: Protect
+|move|p1a: Vivillon|Hurricane|p2a: Venusaur
+|-activate|p2a: Venusaur|move: Protect
+|
+|-damage|p1a: Vivillon|19/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797709214
+|move|p2b: Flamigo|Protect|p2b: Flamigo
+|-singleturn|p2b: Flamigo|Protect
+|move|p2a: Venusaur|Knock Off|p1a: Vivillon
+|-damage|p1a: Vivillon|0 fnt
+|-enditem|p1a: Vivillon|Focus Sash|[from] move: Knock Off|[of] p2a: Venusaur
+|faint|p1a: Vivillon
+|move|p1b: Floette|Trick|p2b: Flamigo
+|-activate|p2b: Flamigo|move: Protect
+|
+|upkeep
+|
+|t:|1797709214
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Floette|78/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|turn|5
+|
+|t:|1797709214
+|move|p2b: Flamigo|Close Combat|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|46/100
+|-unboost|p2b: Flamigo|def|1
+|-unboost|p2b: Flamigo|spd|1
+|move|p2a: Venusaur|Giga Drain|p1b: Floette
+|-damage|p1b: Floette|23/100
+|-heal|p2a: Venusaur|92/100|[from] drain|[of] p1b: Floette
+|move|p1b: Floette|Trick|p2b: Flamigo
+|-activate|p1b: Floette|move: Trick|[of] p2b: Flamigo
+|-item|p2b: Flamigo|Life Orb|[from] move: Trick
+|-enditem|p1b: Floette|Life Orb|[silent]|[from] move: Trick
+|move|p1a: Sinistcha|Shadow Ball|p2a: Venusaur
+|-damage|p2a: Venusaur|58/100
+|
+|-sideend|p2: Bot 2|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797709214
+|move|p1b: Floette|Moonblast|p2a: Venusaur
+|-resisted|p2a: Venusaur|1
+|-damage|p2a: Venusaur|38/100
+|move|p2b: Flamigo|Close Combat|p1a: Sinistcha
+|-damage|p1a: Sinistcha|31/100
+|-unboost|p2b: Flamigo|def|1
+|-unboost|p2b: Flamigo|spd|1
+|-damage|p2b: Flamigo|90/100|[from] item: Life Orb
+|move|p2a: Venusaur|Sludge Bomb|p1a: Sinistcha
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|
+|upkeep
+|
+|t:|1797709214
+|switch|p1a: Wyrdeer|Wyrdeer, L50, M|100/100
+|-ability|p1a: Wyrdeer|Intimidate|boost
+|-unboost|p2a: Venusaur|atk|1
+|-fail|p2b: Flamigo|unboost|atk|[from] ability: Scrappy|[of] p2b: Flamigo
+|turn|7
+|
+|t:|1797709214
+|move|p1b: Floette|Light of Ruin|p2a: Venusaur
+|-resisted|p2a: Venusaur|1
+|-damage|p2a: Venusaur|9/100
+|-damage|p1b: Floette|8/100|[from] Recoil
+|move|p2b: Flamigo|Brave Bird|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Flamigo|88/100|[from] Recoil
+|-damage|p2b: Flamigo|78/100|[from] item: Life Orb
+|move|p2a: Venusaur|Knock Off|p1a: Wyrdeer
+|-supereffective|p1a: Wyrdeer|1
+|-damage|p1a: Wyrdeer|70/100
+|-enditem|p1a: Wyrdeer|Life Orb|[from] move: Knock Off|[of] p2a: Venusaur
+|move|p1a: Wyrdeer|Trick Room|p1a: Wyrdeer
+|-fieldstart|move: Trick Room|[of] p1a: Wyrdeer
+|
+|upkeep
+|turn|8
+|
+|t:|1797709214
+|move|p1a: Wyrdeer|Earth Power|p2b: Flamigo
+|-immune|p2b: Flamigo
+|move|p2a: Venusaur|Knock Off|p1a: Wyrdeer
+|-supereffective|p1a: Wyrdeer|1
+|-damage|p1a: Wyrdeer|50/100g
+|move|p2b: Flamigo|Brave Bird|p1a: Wyrdeer
+|-damage|p1a: Wyrdeer|0 fnt
+|faint|p1a: Wyrdeer
+|-damage|p2b: Flamigo|60/100|[from] Recoil
+|-damage|p2b: Flamigo|50/100g|[from] item: Life Orb
+|
+|win|Bot 2
+Winner: Bot 2 (8 turns)
