@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta counter generator</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#d9dee8; --bg:#f6f7fa; --card:#fff; --accent:#2e6fdb; --good:#1f8a4c; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:24px 32px 8px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  header p { margin:0; color:var(--muted); max-width:72ch; }
+  main { display:grid; grid-template-columns: minmax(260px, 340px) 1fr; gap:24px; padding:20px 32px 48px; align-items:start; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  section.panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; }
+  label { display:block; font-weight:600; margin:14px 0 4px; font-size:13px; }
+  label small { display:block; font-weight:400; color:var(--muted); margin-top:2px; }
+  input[type=number] { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  input[type=file] { width:100%; font:inherit; }
+  button { margin-top:18px; width:100%; padding:10px; border:0; border-radius:8px; background:var(--accent); color:#fff; font-family:inherit; font-weight:600; font-size:15px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .status { margin-top:12px; font-size:13px; color:var(--muted); min-height:1.4em; }
+  .status.error { color:var(--bad); }
+  .note { background:#fff8e6; border:1px solid #f1dfa6; border-radius:8px; padding:10px 12px; font-size:13px; margin-top:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .card h2 { margin:0 0 2px; font-size:17px; }
+  .score { color:var(--muted); font-size:13px; margin-bottom:10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:10px; }
+  th, td { text-align:left; padding:6px 8px; border-top:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em; border-top:0; }
+  .members { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap:10px; }
+  .member { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .member b { font-size:15px; }
+  .types { color:var(--muted); font-size:12px; margin-left:6px; }
+  .member ul { margin:6px 0 0; padding-left:18px; font-size:13px; }
+  .ok { color:var(--good); font-weight:600; }
+  .weak { color:var(--bad); font-weight:600; }
+  details { margin-top:12px; }
+  summary { cursor:pointer; color:var(--accent); font-weight:600; }
+  textarea { width:100%; height:220px; font:13px/1.45 ui-monospace,Menlo,monospace; border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:8px; }
+  .step { margin:0 0 6px; font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .step + * { margin-top:0; }
+  h3.step:not(:first-child) { margin-top:22px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; }
+  .row button, button.secondary { margin-top:0; width:auto; padding:8px 12px; background:#fff; color:var(--accent); border:1px solid var(--accent); font-size:14px; }
+  button.secondary:disabled { opacity:.5; }
+  .hint { color:var(--muted); font-size:12px; display:block; margin-top:6px; }
+  #dropzone { margin-top:8px; border:2px dashed var(--line); border-radius:10px; padding:16px; text-align:center; display:flex; flex-direction:column; gap:6px; align-items:center; background:#fbfcfe; }
+  #dropzone.over { border-color:var(--accent); background:#eef4ff; }
+  #dropzone span { color:var(--muted); font-size:13px; }
+  #dropzone button { margin-top:4px; }
+  .loaded { margin-top:12px; font-size:13px; color:var(--muted); }
+  .loaded.ready { color:var(--good); font-weight:600; }
+  .tag { display:inline-block; font-size:12px; border:1px solid var(--line); border-radius:999px; padding:1px 8px; color:var(--muted); margin-left:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meta counter generator</h1>
+  <p>Give it a meta (Pikalytics ladder data from this pipeline). It proposes 4-Pokémon teams that hit the meta hard and take its attacks well. Scoring uses types and the moves Pikalytics lists; it does not simulate battles.</p>
+</header>
+<main>
+  <section class="panel">
+    <h3 class="step">1. Get the meta</h3>
+    <div id="serverBox" hidden>
+      <label>Ruleset
+        <select id="ruleset"></select>
+      </label>
+      <div class="row">
+        <button type="button" id="fetchBtn" class="secondary">Fetch latest from Pikalytics</button>
+        <button type="button" id="savedBtn" class="secondary">Load saved data</button>
+      </div>
+      <small class="hint">Runs the pipeline on this computer: cached, rate-limited, one request per second. A cold fetch takes about a minute.</small>
+    </div>
+    <div id="dropzone" tabindex="0">
+      <strong>Drop the meta files here</strong>
+      <span>showdown_ladder.json (required) and ingame_ranked.json (optional)</span>
+      <button type="button" id="pick" class="secondary">Choose files…</button>
+      <input type="file" id="files" accept=".json,application/json" multiple hidden>
+    </div>
+    <div class="row" id="builtinRow" hidden>
+      <button type="button" id="builtinBtn" class="secondary">Use built-in data</button>
+      <small class="hint" id="builtinHint"></small>
+    </div>
+    <div class="loaded" id="loaded">No meta loaded yet.</div>
+
+    <h3 class="step">2. Settings</h3>
+    <label>Meta size
+      <small>The top N Pokémon by usage are the meta.</small>
+      <input type="number" id="metaSize" value="10" min="1" max="50">
+    </label>
+    <label>Defence weight
+      <small>How much a team's defence counts against its offence (0 = offence only).</small>
+      <input type="number" id="lambda" value="0.5" min="0" max="3" step="0.1">
+    </label>
+    <label>Teams to show
+      <input type="number" id="results" value="5" min="1" max="20">
+    </label>
+    <button id="go" disabled>Generate counters</button>
+    <div class="status" id="status"></div>
+    <div class="note">Scores come from type matchups and the moves listed on Pikalytics. Abilities, items and speed are not modelled. Check the top teams with the pipeline's break-meta run before relying on them.</div>
+  </section>
+  <section id="out"></section>
+</main>
+
+<script>
+/* Type and move data exported from the Pokemon Showdown simulator. */
+const TYPE_DATA = __TYPE_DATA__;
+/* Optional built-in meta (ladder + in-game), or null. */
+const EMBEDDED = __EMBEDDED__;
+</script>
+
+<script>
+/* Core: pure functions, no DOM access. Exposed as window.CounterCore for testing. */
+(function (root) {
+  const STAT_LABEL = { hp: "HP", atk: "Atk", def: "Def", spa: "SpA", spd: "SpD", spe: "Spe" };
+
+  function eff(attack, defendTypes, data) {
+    let m = 1;
+    for (const d of defendTypes) {
+      const row = data.chart[attack];
+      m *= row && row[d] !== undefined ? row[d] : 1;
+    }
+    return m;
+  }
+
+  function isDamaging(moveName, data) {
+    const info = data.moves[moveName];
+    return !!info && info[1] !== "Status" && info[2] > 0;
+  }
+
+  // Build one usable candidate from a ladder entry. Returns null if it can't be used.
+  function candidateFrom(entry, ingameByName, data) {
+    const name = entry.pokemon && entry.pokemon.name;
+    const species = (entry.pokemon && (entry.pokemon.team_species || entry.pokemon.name)) || name;
+    const types = data.species[species];
+    if (!types) return null;
+    const legal = (list) => (list || []).filter(x => x.legal !== false && (x.percent || 0) > 0)
+      .sort((a, b) => (b.percent || 0) - (a.percent || 0));
+    const moves = legal(entry.moves);
+    const items = legal(entry.items);
+    const abilities = legal(entry.abilities);
+    const damaging = moves.filter(m => isDamaging(m.name, data));
+    const attackTypes = [...new Set([...types, ...damaging.map(m => data.moves[m.name][0])])];
+    const ingame = ingameByName[name] || ingameByName[species];
+    return {
+      name, species, types, attackTypes,
+      usage: entry.usage_percent || 0,
+      moves: moves.slice(0, 4).map(m => m.name),
+      items: items.map(i => i.name),
+      abilities: abilities.map(a => a.name),
+      nature: ingame && ingame.top_nature && ingame.top_nature.legal !== false ? ingame.top_nature.name : null,
+      stats: ingame && ingame.top_stat_points ? ingame.top_stat_points.stats : null,
+    };
+  }
+
+  function metaFrom(entry, data) {
+    const species = (entry.pokemon && (entry.pokemon.team_species || entry.pokemon.name)) || entry.pokemon.name;
+    const types = data.species[species];
+    if (!types) return null;
+    const attack = new Set(types);
+    for (const m of (entry.moves || [])) {
+      if (m.legal !== false && (m.percent || 0) > 0 && isDamaging(m.name, data)) attack.add(data.moves[m.name][0]);
+    }
+    return { name: entry.pokemon.name, species, types, attackTypes: [...attack], usage: entry.usage_percent || 0 };
+  }
+
+  /**
+   * ladder: parsed showdown_ladder.json; ingame: parsed ingame_ranked.json or null.
+   * opts: { metaSize, teamSize, results, lambda }
+   * Returns { meta, pool, teams } where teams are the best diverse counters.
+   */
+  function computeCounters(ladder, ingame, opts, data) {
+    const teamSize = opts.teamSize || 4;
+    const lambda = opts.lambda === undefined ? 0.5 : opts.lambda;
+    const ingameByName = {};
+    for (const e of ((ingame && ingame.pokemon) || [])) ingameByName[e.pokemon.name] = e;
+
+    const entries = (ladder.pokemon || []);
+    const metaEntries = entries.slice(0, opts.metaSize).filter(e => metaFrom(e, data));
+    const meta = metaEntries.map(e => metaFrom(e, data));
+    if (meta.length === 0) throw new Error("No meta Pokémon could be read from the file.");
+    const usageSum = meta.reduce((s, m) => s + (m.usage || 0), 0);
+    meta.forEach(m => { m.weight = usageSum > 0 ? (m.usage || 0) / usageSum : 1 / meta.length; });
+
+    const pool = entries.map(e => candidateFrom(e, ingameByName, data)).filter(Boolean);
+    if (pool.length < teamSize) throw new Error(`Only ${pool.length} usable Pokémon; need ${teamSize}.`);
+
+    // off[i][m]: best damage multiplier pool[i] can deal to meta[m].
+    // thr[m][i]: best damage multiplier meta[m] can deal to pool[i].
+    const off = pool.map(p => meta.map(m => Math.max(...p.attackTypes.map(t => eff(t, m.types, data)))));
+    const thr = meta.map(m => pool.map(p => Math.max(...m.attackTypes.map(t => eff(t, p.types, data)))));
+
+    const scored = [];
+    const n = pool.length;
+    const sel = new Array(teamSize);
+    function evaluate(idx) {
+      let score = 0;
+      for (let m = 0; m < meta.length; m++) {
+        let bestOff = -Infinity, bestDef = Infinity;
+        for (const i of idx) {
+          if (off[i][m] > bestOff) bestOff = off[i][m];
+          if (thr[m][i] < bestDef) bestDef = thr[m][i];
+        }
+        score += meta[m].weight * (bestOff - lambda * bestDef);
+      }
+      return score;
+    }
+    function recurse(start, depth) {
+      if (depth === teamSize) {
+        const idx = sel.slice();
+        scored.push({ idx, score: evaluate(idx) });
+        return;
+      }
+      for (let i = start; i <= n - (teamSize - depth); i++) {
+        sel[depth] = i;
+        recurse(i + 1, depth + 1);
+      }
+    }
+    recurse(0, 0);
+    scored.sort((a, b) => b.score - a.score || a.idx.join(",").localeCompare(b.idx.join(",")));
+
+    // Keep the best teams that don't share 3 or more Pokémon with a team already kept.
+    const picked = [];
+    for (const cand of scored) {
+      if (picked.length >= opts.results) break;
+      const clash = picked.some(p => p.idx.filter(i => cand.idx.includes(i)).length >= 3);
+      if (!clash) picked.push(cand);
+    }
+
+    const teams = picked.map(c => buildTeam(c, pool, meta, off, thr, data));
+    return { meta, pool, teams, lambda, scoredCount: scored.length };
+  }
+
+  function buildTeam(cand, pool, meta, off, thr, data) {
+    const members = cand.idx.map(i => pool[i]);
+    const used = new Set();
+    const sets = members.map(p => {
+      const item = p.items.find(x => !used.has(x)) || p.items[0] || null;
+      if (item) used.add(item);
+      return {
+        species: p.species, name: p.name, types: p.types,
+        item, ability: p.abilities[0] || null, moves: p.moves,
+        nature: p.nature, stats: p.stats,
+      };
+    });
+    // Per meta Pokémon: which member hits it hardest, and which member takes its hits best.
+    const matchups = meta.map((m, mi) => {
+      let bestAtt = null, bestDef = null;
+      cand.idx.forEach((i, k) => {
+        const o = off[i][mi], t = thr[mi][i];
+        if (!bestAtt || o > bestAtt.mult) bestAtt = { member: sets[k].species, mult: o };
+        if (!bestDef || t < bestDef.mult) bestDef = { member: sets[k].species, mult: t };
+      });
+      return { meta: m.species, usage: m.usage, attacker: bestAtt, defender: bestDef };
+    });
+    return { score: cand.score, members: sets, matchups, paste: toPaste(sets) };
+  }
+
+  function toPaste(sets) {
+    return sets.map(s => {
+      const lines = [`${s.species}${s.item ? " @ " + s.item : ""}`];
+      if (s.ability) lines.push(`Ability: ${s.ability}`);
+      lines.push("Level: 50");
+      if (s.stats) {
+        lines.push("EVs: " + Object.entries(s.stats).filter(([, v]) => v > 0)
+          .map(([k, v]) => `${v} ${STAT_LABEL[k] || k}`).join(" / "));
+      }
+      if (s.nature) lines.push(`${s.nature} Nature`);
+      for (const m of s.moves) lines.push(`- ${m}`);
+      return lines.join("\n");
+    }).join("\n\n");
+  }
+
+  root.CounterCore = { computeCounters, eff, toPaste, candidateFrom, metaFrom };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+
+<script>
+/* UI: loads the meta, runs the core, renders the results. */
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let ladder = null, ingame = null, serverMode = false;
+
+  function setStatus(msg, isError) {
+    const el = $("status");
+    el.textContent = msg;
+    el.className = "status" + (isError ? " error" : "");
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  const pct = (x) => (x * 100).toFixed(1) + "%";
+  const mult = (x) => (x === 0 ? "0×" : x + "×");
+
+  // Which file is which: ladder rows have usage_percent; in-game rows have top_nature.
+  function classify(obj) {
+    const rows = obj && obj.pokemon;
+    if (!Array.isArray(rows) || rows.length === 0) return null;
+    if (rows[0].usage_percent !== undefined) return "ladder";
+    if (rows[0].top_nature !== undefined) return "ingame";
+    return null;
+  }
+
+  function setMeta(newLadder, newIngame, label) {
+    ladder = newLadder;
+    ingame = newIngame || null;
+    const parts = [];
+    parts.push(`Ladder: ${ladder.pokemon.length} Pokémon${ladder.format_code ? " · " + ladder.format_code : ""}${ladder.data_updated ? " · data updated " + ladder.data_updated : ""}`);
+    parts.push(ingame ? "In-game ranked: loaded" : "In-game ranked: not loaded (natures and Stat Points will be missing)");
+    const el = $("loaded");
+    el.className = "loaded ready";
+    el.textContent = (label ? label + ". " : "") + parts.join(" · ");
+    $("go").disabled = false;
+    setStatus("Meta ready. Generate counters when you are set.");
+  }
+
+  async function loadFiles(fileList) {
+    const files = Array.from(fileList);
+    if (!files.length) return;
+    let newLadder = null, newIngame = null;
+    try {
+      for (const f of files) {
+        const obj = JSON.parse(await f.text());
+        const kind = classify(obj);
+        if (kind === "ladder") newLadder = obj;
+        else if (kind === "ingame") newIngame = obj;
+        else throw new Error(`${f.name} is not a ladder or in-game file.`);
+      }
+    } catch (err) {
+      setStatus("Could not read the files: " + err.message, true);
+      return;
+    }
+    if (!newLadder) {
+      if (newIngame && ladder) { ingame = newIngame; setStatus("In-game ranked file loaded."); }
+      else setStatus("Also drop showdown_ladder.json: it is required.", true);
+      return;
+    }
+    setMeta(newLadder, newIngame || ingame, "Loaded from files");
+  }
+
+  // Drag and drop, and the picker
+  const dz = $("dropzone");
+  ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("over"); }));
+  dz.addEventListener("drop", (e) => loadFiles(e.dataTransfer.files));
+  $("pick").addEventListener("click", () => $("files").click());
+  $("files").addEventListener("change", (e) => loadFiles(e.target.files));
+
+  // Built-in data (embedded at build time)
+  if (typeof EMBEDDED !== "undefined" && EMBEDDED && EMBEDDED.ladder) {
+    $("builtinRow").hidden = false;
+    $("builtinHint").textContent = `Data as of the last build (${EMBEDDED.ladder.data_updated || "unknown date"}).`;
+    $("builtinBtn").addEventListener("click", () => setMeta(EMBEDDED.ladder, EMBEDDED.ingame, "Built-in data"));
+    setMeta(EMBEDDED.ladder, EMBEDDED.ingame, "Built-in data");
+  }
+
+  // Local server: fetch and saved data from the pipeline
+  async function initServer() {
+    if (!location.protocol.startsWith("http")) return;
+    try {
+      const res = await fetch("/api/rulesets");
+      if (!res.ok) return;
+      const { rulesets } = await res.json();
+      serverMode = true;
+      const sel = $("ruleset");
+      sel.innerHTML = rulesets.map(r => `<option value="${esc(r.id)}">${esc(r.id)} · ${esc(r.regulation_code)} — ${esc(r.description)}</option>`).join("");
+      $("serverBox").hidden = false;
+    } catch (_) { /* opened from disk: no server */ }
+  }
+  function currentRuleset() { return $("ruleset").value; }
+
+  async function loadSaved() {
+    const res = await fetch("/api/data?ruleset=" + encodeURIComponent(currentRuleset()));
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || "Could not load saved data.");
+    setMeta(body.ladder, body.ingame, `Saved data for ${currentRuleset()}`);
+  }
+  $("savedBtn").addEventListener("click", async () => {
+    setStatus("Loading saved data…");
+    try { await loadSaved(); } catch (err) { setStatus(err.message, true); }
+  });
+  $("fetchBtn").addEventListener("click", async () => {
+    const btn = $("fetchBtn");
+    btn.disabled = true;
+    setStatus("Fetching from Pikalytics… this can take a minute when the cache is cold.");
+    try {
+      const res = await fetch("/api/refresh?ruleset=" + encodeURIComponent(currentRuleset()), {
+        method: "POST", headers: { "X-Counter-Client": "1" },
+      });
+      const body = await res.json();
+      if (!body.ok) throw new Error(body.message || "Refresh failed.");
+      setStatus(body.message + " Loading the new data…");
+      await loadSaved();
+    } catch (err) {
+      setStatus(err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+  initServer();
+
+  $("go").addEventListener("click", () => {
+    try {
+      const metaSize = Math.max(1, Math.min(50, parseInt($("metaSize").value, 10) || 10));
+      const results = Math.max(1, Math.min(20, parseInt($("results").value, 10) || 5));
+      const lambda = parseFloat($("lambda").value);
+      const res = window.CounterCore.computeCounters(ladder, ingame, { metaSize, teamSize: 4, results, lambda: isNaN(lambda) ? 0.5 : lambda }, TYPE_DATA);
+      render(res);
+      setStatus(`Scored ${res.scoredCount.toLocaleString()} teams from ${res.pool.length} Pokémon against the top ${res.meta.length}.`);
+    } catch (err) {
+      setStatus(err.message, true);
+    }
+  });
+
+  function render(res) {
+    const out = $("out");
+    out.innerHTML = "";
+    const metaList = res.meta.map(m => `${esc(m.species)} <span class="tag">${pct(m.weight)}</span>`).join(" ");
+    const head = document.createElement("div");
+    head.className = "card";
+    head.innerHTML = `<h2>The meta</h2><div class="score">Weights are usage shares within the meta. Defence weight ${res.lambda}.</div><div>${metaList}</div>`;
+    out.appendChild(head);
+
+    res.teams.forEach((t, n) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      const members = t.members.map(s => `
+        <div class="member">
+          <b>${esc(s.species)}</b><span class="types">${s.types.map(esc).join(" / ")}</span>
+          <ul>
+            <li>Item: ${esc(s.item || "none")}</li>
+            <li>Ability: ${esc(s.ability || "none")}</li>
+            <li>Moves: ${s.moves.map(esc).join(", ")}</li>
+            <li>Nature: ${esc(s.nature || "not in data")}</li>
+          </ul>
+        </div>`).join("");
+      const rows = t.matchups.map(m => {
+        const good = m.attacker.mult >= 2;
+        return `<tr>
+          <td>${esc(m.meta)} <span class="tag">${pct(m.usage / 100 || 0)}</span></td>
+          <td class="${good ? "ok" : "weak"}">${esc(m.attacker.member)} (${mult(m.attacker.mult)})</td>
+          <td>${esc(m.defender.member)} (takes ${mult(m.defender.mult)})</td>
+        </tr>`;
+      }).join("");
+      card.innerHTML = `
+        <h2>Counter ${n + 1}</h2>
+        <div class="score">Score ${t.score.toFixed(2)} · ${t.members.map(s => esc(s.species)).join(" · ")}</div>
+        <div class="members">${members}</div>
+        <table>
+          <thead><tr><th>Meta Pokémon</th><th>Best attacker</th><th>Best defender</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <details><summary>Pokepaste</summary>
+          <textarea readonly>${esc(t.paste)}</textarea>
+        </details>`;
+      out.appendChild(card);
+    });
+  }
+})();
+</script>
+</body>
+</html>

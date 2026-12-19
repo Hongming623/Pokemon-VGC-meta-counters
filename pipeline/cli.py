@@ -30,6 +30,8 @@ from .gauntlet import run_gauntlet
 from .variants import run_variants
 from .meta import build_meta, break_meta
 from .teams import export_pokepaste
+from .build_counter import OUTPUT as COUNTER_OUTPUT, build_counter_html
+from .serve import serve as serve_page
 from urllib.parse import urlparse
 
 logger = logging.getLogger("pipeline")
@@ -381,6 +383,17 @@ def export_cmd(args) -> int:
     return EXIT_OK
 
 
+def counter_html_cmd(args) -> int:
+    try:
+        embed = None if args.embed == "none" else args.embed
+        out = build_counter_html(args.simulator, Path(args.output) if args.output else COUNTER_OUTPUT, embed=embed)
+    except (ShowdownUnavailable, RuntimeError) as err:
+        logger.error("%s", err)
+        return EXIT_NO_SHOWDOWN if isinstance(err, ShowdownUnavailable) else EXIT_INCOMPLETE
+    print(f"Wrote {out}")
+    return EXIT_OK
+
+
 def rulesets_cmd(args) -> int:
     for rid in list_rulesets():
         try:
@@ -553,6 +566,18 @@ def main(argv=None) -> int:
     ex.add_argument("--input", required=True, help="a final_teams.json, best_sets.json or top_teams.json")
     ex.add_argument("--output", required=True, help="text file to write")
     ex.set_defaults(func=export_cmd)
+
+    ch = sub.add_parser("counter-html", help="build counter/counter.html (offline counter generator page)")
+    ch.add_argument("--simulator", default=config.DEFAULT_SHOWDOWN_DIR)
+    ch.add_argument("--output", default=None)
+    ch.add_argument("--embed", default="regmd",
+                    help="ruleset whose saved data is built into the page as a default ('none' to skip)")
+    ch.set_defaults(func=counter_html_cmd)
+
+    sv = sub.add_parser("serve", help="run the counter page locally with Pikalytics fetch and saved data")
+    sv.add_argument("--simulator", default=config.DEFAULT_SHOWDOWN_DIR)
+    sv.add_argument("--port", type=int, default=8765)
+    sv.set_defaults(func=lambda a: (serve_page(a.port, a.simulator), EXIT_OK)[1])
 
     chk = sub.add_parser("check-ruleset", help="verify a ruleset: Showdown format exists and Pikalytics publishes it")
     add_common(chk)
