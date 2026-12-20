@@ -19,7 +19,15 @@ git clone https://github.com/Hongming623/Pokemon-VGC-meta-counters.git
 cd Pokemon-VGC-meta-counters
 ```
 
-(Or, on the GitHub page, click **Code > Download ZIP**, unzip it, and open a terminal in that folder.)
+Or, without git, download the ZIP from the terminal and unzip it:
+
+```bash
+curl -L -o Pokemon-VGC-meta-counters.zip https://github.com/Hongming623/Pokemon-VGC-meta-counters/archive/refs/heads/main.zip
+unzip Pokemon-VGC-meta-counters.zip
+cd Pokemon-VGC-meta-counters-main
+```
+
+(Or, on the GitHub page, click **Code > Download ZIP**.)
 
 **3. Set up the battle simulator (once, takes a few minutes)**
 
