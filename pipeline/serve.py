@@ -29,7 +29,7 @@ from urllib.parse import parse_qs, urlparse
 from . import config
 from .meta import add_teams, break_meta, build_meta
 from .rulesets import list_rulesets, load_ruleset, RulesetError
-from .teams import ShowdownUnavailable, export_pokepaste, import_pokepaste
+from .teams import ShowdownUnavailable, export_pokepaste, import_pokepaste, load_pool
 from .meta import test_counters
 from .validation import run_checks
 import shutil
@@ -348,7 +348,17 @@ def make_handler(simulator: str):
                                 row[key] = entry[key]
                         out.append(row)
                     all_species = [s["species"] for t in teams for s in t]
-                    _json(self, 200, {"name": name, "teams": out, "sprites": sprites_for(all_species)})
+                    extra = {}
+                    if url.path == "/api/breaks":
+                        # Which Pokemon sit outside the meta (ladder rank above the meta's cutoff)
+                        manifest = json.loads((ruleset.output_dir / "breaks" / name / "manifest.json").read_text(encoding="utf-8"))
+                        params = manifest.get("parameters", {})
+                        meta_manifest = ruleset.output_dir / "meta" / manifest.get("meta", "") / "manifest.json"
+                        meta_params = json.loads(meta_manifest.read_text(encoding="utf-8")).get("parameters", {}) if meta_manifest.exists() else {}
+                        cutoff = params.get("meta_pool_size") or meta_params.get("meta_pool_size") or 25
+                        ranks = {p["species"]: p["rank"] for p in load_pool(ruleset.output_dir, 50, 8)[0]}
+                        extra = {"meta_pool_size": cutoff, "pool_rank": {sp: ranks.get(sp) for sp in set(all_species)}}
+                    _json(self, 200, {"name": name, "teams": out, "sprites": sprites_for(all_species), **extra})
                 else:
                     _json(self, 404, {"error": "Not found."})
             except (ShowdownUnavailable, RulesetError, ValueError, OSError) as err:
@@ -546,12 +556,12 @@ def make_handler(simulator: str):
                             return _json(self, 400, {"error": f"No saved meta named {meta}. Build it first."})
                         params = {
                             "seed": _int(body, "seed", 1, 0, 10**9),
-                            "meta_pool_size": _int(body, "meta_pool_size", 25, 5, 50),
+                            "meta_pool_size": _int(body, "meta_pool_size", 25, 5, 49),
                             "challengers": _int(body, "challengers", 100, 50, 5000),
                             "games_per_opponent": _int(body, "games_per_opponent", 4, 1, 20),
                             "threshold_start": _float(body, "threshold_start", 0.55, 0.0, 1.0),
                             "threshold_step": _float(body, "threshold_step", 0.10, 0.0, 0.5),
-                            "target": _int(body, "target", 15, 1, 100),
+                            "target": _int(body, "target", 5, 1, 100),
                             "max_rounds": _int(body, "max_rounds", 30, 1, 100),
                             "variants_per_team": _int(body, "variants_per_team", 3, 1, 10),
                             "moves_pool": 8, "timeout_ms": 60000,

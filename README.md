@@ -79,7 +79,7 @@ The page has three steps. Each one can be repeated.
    - **Find counters** creates a new counter run. **Add counters** adds to the run for the current meta. **Regenerate counters** repeats the search with a new random seed.
 3. **Step 3 · Test a team.** Upload your team as a pokepaste (one team or a file of several). Each team plays 10 games against every meta team. A win rate above 55% is a *good counter*.
 
-Results appear on three tabs: **Meta teams**, **Counter teams** and **Team test**. The chips above the teams show the Pokémon that appear most often. Sprites come from `sprites/`. If that folder is missing, the page still works, just without images.
+Results appear on three tabs: **Meta teams**, **Counter teams** and **Team test**. On **Meta teams**, the chips show the Pokémon that appear most often. On **Counter teams**, every team includes at least one Pokémon outside the meta (ranked below the meta's cutoff); those are highlighted with their rank. Sprites come from `sprites/`. If that folder is missing, the page still works, just without images.
 
 **Update usage data** (under *Usage data*) fetches fresh Pikalytics data. It is rate-limited and cached for 24 hours.
 
@@ -315,7 +315,7 @@ The server runs on this computer only (127.0.0.1). Long runs are background jobs
 - **Regenerate meta** builds a new meta as a candidate. The current meta stays until you press **Save as current meta**; **Discard** removes the candidate.
 - **Step 3 · Test a team** takes one or more uploaded pokepastes and plays each team 10 games against every team in the current meta. A win rate above 55% is a *good counter*; otherwise it is *not a good counter*. Results show in the Team test tab and are not saved.
 - **Add teams from pokepaste** uploads a `.txt` file, or takes one pasted team. Each team must have 4 Pokémon and be legal in the format. A file can hold several teams separated by lines starting with `###`. Valid teams are added to the current meta; pasted teams have no win rate, since they haven't been battled here.
-- **Step 2 · Find new counters** runs the counter search against the current meta. The win-rate bar starts at 55% and rises 10 points each round until few enough teams remain. Each step generates 100 random teams by default. **Add counters to this run** adds more counter teams to a saved counter run.
+- **Step 2 · Find new counters** runs the counter search against the current meta. The win-rate bar starts at 55% and rises 10 points each round until 15 or fewer teams remain. The final list is the best 5 teams by win rate (the default "Number of teams"). If too few teams pass, the search falls back to the previous cutoff, or repeats with new challengers if the first round is short. Each step generates 100 random teams by default. **Add counters to this run** adds more counter teams to a saved counter run.
 - **Advanced settings** on each step hold the less common options (seed, game counts, rounds, variants).
 
 Saved runs are listed with a plain description (for example "12 teams from the top 25 Pokémon"). The results view highlights the Pokémon that appear in the most teams. Each run is saved in `data/<ruleset>/meta/<name>/` or `data/<ruleset>/breaks/<name>/`.

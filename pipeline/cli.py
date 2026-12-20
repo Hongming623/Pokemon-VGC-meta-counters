@@ -615,7 +615,7 @@ def main(argv=None) -> int:
     bk.add_argument("--games-per-opponent", type=int, default=4, help="games against each meta team")
     bk.add_argument("--threshold-start", type=float, default=0.5, help="round 1 win-rate bar (0.5 = winning record)")
     bk.add_argument("--threshold-step", type=float, default=0.05, help="bar rises by this much each round")
-    bk.add_argument("--target", type=int, default=15, help="stop once this many teams or fewer qualify")
+    bk.add_argument("--target", type=int, default=5, help="stop once this many teams or fewer qualify")
     bk.add_argument("--max-rounds", type=int, default=30)
     bk.add_argument("--variants-per-team", type=int, default=3)
     bk.add_argument("--moves-pool", type=int, default=8)

@@ -1,0 +1,245 @@
+[
+  {
+    "rank": 1,
+    "pokemon": [
+      "Excadrill",
+      "Regieleki",
+      "Primarina",
+      "Regidrago"
+    ],
+    "sets": [
+      {
+        "species": "Excadrill",
+        "item": "Focus Sash",
+        "ability": "Sand Rush",
+        "moves": [
+          "Iron Head",
+          "Rock Slide",
+          "Earthquake",
+          "High Horsepower"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Regieleki",
+        "item": "Magnet",
+        "ability": "Transistor",
+        "moves": [
+          "Electroweb",
+          "Thunderbolt",
+          "Volt Switch",
+          "Protect"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Primarina",
+        "item": "Sitrus Berry",
+        "ability": "Liquid Voice",
+        "moves": [
+          "Moonblast",
+          "Calm Mind",
+          "Protect",
+          "Hydro Cannon"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 21,
+          "def": 24,
+          "spa": 5,
+          "spe": 16
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Regidrago",
+        "item": "Choice Scarf",
+        "ability": "Dragon's Maw",
+        "moves": [
+          "Earth Power",
+          "Draco Meteor",
+          "Protect",
+          "Dragon Energy"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ],
+    "winrate": 0.5833,
+    "wins": 28,
+    "losses": 20,
+    "ties": 0,
+    "games": 48
+  },
+  {
+    "rank": 2,
+    "pokemon": [
+      "Milotic",
+      "Tatsugiri",
+      "Raichu",
+      "Rillaboom"
+    ],
+    "sets": [
+      {
+        "species": "Milotic",
+        "item": "Sitrus Berry",
+        "ability": "Competitive",
+        "moves": [
+          "Ice Beam",
+          "Icy Wind",
+          "Protect",
+          "Muddy Water"
+        ],
+        "nature": "Calm",
+        "evs": {
+          "hp": 32,
+          "def": 17,
+          "spa": 8,
+          "spd": 5,
+          "spe": 4
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Tatsugiri",
+        "item": "Tatsugirinite",
+        "ability": "Commander",
+        "moves": [
+          "Muddy Water",
+          "Protect",
+          "Icy Wind",
+          "Surf"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Raichu",
+        "item": "Raichunite Y",
+        "ability": "Lightning Rod",
+        "moves": [
+          "Focus Blast",
+          "Protect",
+          "Zap Cannon",
+          "Fake Out"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Rillaboom",
+        "item": "Assault Vest",
+        "ability": "Grassy Surge",
+        "moves": [
+          "Wood Hammer",
+          "Grassy Glide",
+          "High Horsepower",
+          "Fake Out"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 32,
+          "atk": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ],
+    "winrate": 0.5625,
+    "wins": 27,
+    "losses": 21,
+    "ties": 0,
+    "games": 48
+  }
+]

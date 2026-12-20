@@ -55,6 +55,7 @@
   .empty { color:var(--muted); }
   .hint { color:var(--muted); font-size:12px; }
   .hidden { display:none !important; }
+  .member.nonmeta { background:#e8f1ff; border-color:#9dbbf0; }
   img.sprite { width:40px; height:40px; vertical-align:middle; margin-right:4px; image-rendering:auto; }
   .chip img.sprite { width:24px; height:24px; margin-right:2px; }
   table.test img.sprite { width:32px; height:32px; }
@@ -143,7 +144,7 @@
       <h2>Step 2 · Counter teams</h2>
       <p class="sub" id="counterSub">Needs a meta from step 1.</p>
       <label>Number of teams
-        <input type="number" id="target" value="15" min="1" max="100">
+        <input type="number" id="target" value="5" min="1" max="100">
       </label>
       <div class="buttons">
         <button id="newCounterBtn">Find counters</button>
@@ -517,20 +518,28 @@
     const all = [...listing.metas, ...listing.candidates, ...listing.breaks];
     const run = all.find(r => r.name === body.name);
     const unsaved = run && run.status === "candidate";
-    const common = commonPokemon(body.teams);
+    // Counter teams: no "appears most often" view; highlight the Pokemon outside the meta instead.
+    const isCounter = kind === "breaks";
+    const common = isCounter ? [] : commonPokemon(body.teams);
+    const cutoff = body.meta_pool_size;
+    const rankOf = (sp) => (body.pool_rank || {})[sp];
+    const outsideMeta = (sp) => isCounter && rankOf(sp) != null && cutoff != null && rankOf(sp) > cutoff;
     const commonBlock = common.length
       ? `<div class="common"><h3>Pokémon that appear most often (${body.teams.length} teams)</h3>
            <div class="chips">${common.slice(0, 10).map(([p, n]) =>
              `<span class="chip">${spriteImg(p)}${esc(p)} <span>· ${n} teams</span></span>`).join("")}</div></div>`
       : "";
     const hot = new Set(common.slice(0, 10).map(([p]) => p));
+    const counterNote = "";
     const cards = body.teams.map(t => {
       const rec = kind === "breaks" && t.winrate != null ? `${(t.winrate * 100).toFixed(1)}% win rate` : "";
       const members = t.sets.map(s => {
         const n = common.find(([p]) => p === s.species);
         const isHot = hot.has(s.species);
-        return `<div class="member${isHot ? " hot" : ""}">
-          ${isHot ? `<span class="tag">in ${n[1]} teams</span>` : ""}
+        const nonMeta = outsideMeta(s.species);
+        const cls = nonMeta ? " nonmeta" : isHot ? " hot" : "";
+        return `<div class="member${cls}">
+          ${nonMeta ? `<span class="tag">#${rankOf(s.species)} · not in meta</span>` : isHot ? `<span class="tag">in ${n[1]} teams</span>` : ""}
           <b>${spriteImg(s.species)}${esc(s.species)}</b>
           <div>${esc(s.item || "no item")} · ${esc(s.ability || "")}</div>
           <div>${s.moves.map(esc).join(" / ")}</div>
@@ -545,7 +554,7 @@
         <details class="paste"><summary>Pokepaste (copy into Showdown)</summary><textarea readonly>${esc(t.paste)}</textarea></details>
       </div>`;
     }).join("");
-    $("results").innerHTML = commonBlock + (cards || `<p class="empty">No teams in this run.</p>`);
+    $("results").innerHTML = counterNote + commonBlock + (cards || `<p class="empty">No teams in this run.</p>`);
   }
 
   init();

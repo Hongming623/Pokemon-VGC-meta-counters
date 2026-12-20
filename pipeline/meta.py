@@ -159,16 +159,28 @@ def test_counters(data_dir: Path, sim_dir: str, showdown_format: str, meta_name:
 
 
 def break_meta(ruleset, data_dir: Path, sim_dir: str, meta_name: str, name: str, params: dict, log) -> dict:
+    """Counter search: rounds of battles against the meta, with the win-rate bar rising each round.
+
+    A round keeps the teams that beat the meta at its bar. The search stops once at most `stop_at` (default 15)
+    teams qualify; the final list is the best `target` teams (default 5) by win rate.
+    If the stopping round has fewer than `target` teams, the search falls back to the previous cutoff, whose teams
+    already meet its (lower) win-rate bar. If the first round is already short, it repeats with new variants at the
+    same cutoff, up to 3 extra cycles.
+    """
     out = data_dir / "breaks" / name
     out.mkdir(parents=True, exist_ok=True)
     meta = json.loads((data_dir / "meta" / meta_name / "best_sets.json").read_text(encoding="utf-8"))
     meta_sets = [m["sets"] for m in meta]
     rng = random.Random(params["seed"])
+    stop_at = params.get("stop_at", 15)
+    target = params["target"]
 
     pool, _ = load_pool(data_dir, 50, params["moves_pool"])
     by_species = {p["species"]: p for p in pool}
     inside = [p for p in pool if p["rank"] <= params["meta_pool_size"]]
     outside = [p for p in pool if p["rank"] > params["meta_pool_size"]]
+    if not outside:
+        raise ValueError(f"Counters need Pokemon outside the meta. Use a meta of at most {max(p['rank'] for p in pool) - 1} Pokemon.")
     log(f"Pool: {len(inside)} ranked 1-{params['meta_pool_size']}, {len(outside)} ranked {params['meta_pool_size'] + 1}-50")
 
     population, attempts = generate_challengers(
@@ -176,38 +188,70 @@ def break_meta(ruleset, data_dir: Path, sim_dir: str, meta_name: str, name: str,
     log(f"Round 1: {len(population)} challengers from {attempts} candidates")
 
     manifest_rounds = []
+    history = []            # (threshold, ranked pairs) for each round that had more than stop_at teams
+    threshold_n = 0         # how many times the bar has risen
+    repeats = 0             # extra cycles at the current cutoff (only used when the first round is short)
+    carried = []            # winners pooled over repeat cycles at that cutoff
+    rnd = 0
     final, stop_reason = [], None
-    for rnd in range(1, params["max_rounds"] + 1):
+    while True:
+        rnd += 1
+        threshold = min(1.0, params["threshold_start"] + params["threshold_step"] * threshold_n)
         rec, battles, results = battle_vs_meta(
             sim_dir, ruleset.showdown_format, population, meta_sets, params["games_per_opponent"], rng,
             params["timeout_ms"])
-        threshold = min(1.0, params["threshold_start"] + params["threshold_step"] * (rnd - 1))
         winners = [i for i in range(len(population))
                    if rec[i]["winrate"] is not None and rec[i]["wins"] > rec[i]["losses"]
                    and rec[i]["winrate"] >= threshold]
         ranked = sorted(winners, key=lambda i: (rec[i]["winrate"], rec[i]["wins"]), reverse=True)
+        ranked_pairs = [(population[i], rec[i]) for i in ranked]
         round_info = {
             "round": rnd, "threshold": round(threshold, 4), "challengers": len(population), "battles": len(battles),
             "winning_record": len(winners),
             "outcomes": {k: sum(1 for r in results if r["winner"] == k) for k in {r["winner"] for r in results}},
         }
         manifest_rounds.append(round_info)
+        winning = set(winners)
         round_file = [{"index": i, "winrate": rec[i]["winrate"], "wins": rec[i]["wins"], "losses": rec[i]["losses"],
-                       "ties": rec[i]["ties"], "games": rec[i]["games"], "winning": i in set(winners),
+                       "ties": rec[i]["ties"], "games": rec[i]["games"], "winning": i in winning,
                        "pokemon": [s["species"] for s in population[i]], "sets": population[i]}
                       for i in range(len(population))]
         (out / f"round{rnd}.json").write_text(json.dumps({**round_info, "challengers_detail": round_file},
                                                          indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         log(f"Round {rnd} (win rate >= {threshold:.0%}): {len(winners)} of {len(population)} challengers qualify")
 
-        if len(winners) <= params["target"]:
-            final = [(population[i], rec[i]) for i in ranked]
-            stop_reason = f"{len(winners)} teams at or above {threshold:.0%} (target {params['target']} or fewer)"
+        if len(winners) > stop_at:
+            if rnd == params["max_rounds"]:
+                final, stop_reason = ranked_pairs, "max rounds reached"
+                break
+            history.append((threshold, ranked_pairs))
+            threshold_n += 1
+            repeats = 0
+        elif len(winners) >= target:
+            final, stop_reason = ranked_pairs, f"{len(winners)} teams at or above {threshold:.0%} (at most {stop_at})"
             break
-        if rnd == params["max_rounds"]:
-            final = [(population[i], rec[i]) for i in ranked]
-            stop_reason = "max rounds reached"
-            break
+        else:
+            # Not enough teams after the cutoff.
+            if history:
+                prev_threshold, prev_pairs = history[-1]
+                final = prev_pairs
+                stop_reason = (f"only {len(winners)} teams at {threshold:.0%}; "
+                               f"used the previous cutoff {prev_threshold:.0%} instead")
+                break
+            # Repeat the whole process with fresh challengers at the same cutoff; winners are pooled.
+            carried.extend(ranked_pairs)
+            if len(carried) >= target:
+                final, stop_reason = carried, f"{len(carried)} teams at {threshold:.0%} after {repeats} repeat cycle(s)"
+                break
+            repeats += 1
+            if repeats > 3:
+                final, stop_reason = carried, f"not enough teams at {threshold:.0%} after 3 repeat cycles"
+                break
+            log(f"Only {len(carried)} teams at {threshold:.0%}; repeating with new challengers ({repeats} of 3)")
+            population, attempts = generate_challengers(
+                sim_dir, ruleset.showdown_format, inside, outside, params["challengers"], 4, ruleset.level, rng)
+            continue
+
         # Every team that won changes its sets for the next round.
         next_population = []
         for i in ranked:
@@ -217,7 +261,8 @@ def break_meta(ruleset, data_dir: Path, sim_dir: str, meta_name: str, name: str,
         log(f"Round {rnd + 1}: {len(population)} variant teams from {len(ranked)} winners")
 
     kept_detail = []
-    final = final[: params["target"]]  # the requested number of counter teams, best first
+    final = sorted(final, key=lambda pr: (pr[1]["winrate"] or 0, pr[1]["wins"]), reverse=True)
+    final = final[:target]  # only as many teams as needed, best first
     for n, (team, r) in enumerate(final, start=1):
         kept_detail.append({"rank": n, "pokemon": [s["species"] for s in team], "sets": team,
                             "winrate": r["winrate"], "wins": r["wins"], "losses": r["losses"],

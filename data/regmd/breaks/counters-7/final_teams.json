@@ -1,0 +1,485 @@
+[
+  {
+    "rank": 1,
+    "pokemon": [
+      "Arcanine-Hisui",
+      "Tyranitar",
+      "Annihilape",
+      "Regidrago"
+    ],
+    "sets": [
+      {
+        "species": "Arcanine-Hisui",
+        "item": "Wide Lens",
+        "ability": "Rock Head",
+        "moves": [
+          "Head Smash",
+          "Protect",
+          "Flare Blitz",
+          "Rock Slide"
+        ],
+        "nature": "Jolly",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Tyranitar",
+        "item": "Tyranitarite",
+        "ability": "Sand Stream",
+        "moves": [
+          "Knock Off",
+          "Protect",
+          "Low Kick",
+          "Ice Punch"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 18,
+          "atk": 16,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Annihilape",
+        "item": "Assault Vest",
+        "ability": "Defiant",
+        "moves": [
+          "Rage Fist",
+          "Drain Punch",
+          "Bulk Up",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 29,
+          "atk": 1,
+          "spd": 30,
+          "spe": 6
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Regidrago",
+        "item": "Dragon Fang",
+        "ability": "Dragon's Maw",
+        "moves": [
+          "Earth Power",
+          "Dragon Energy",
+          "Protect",
+          "Draco Meteor"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ],
+    "winrate": 0.7083,
+    "wins": 34,
+    "losses": 14,
+    "ties": 0,
+    "games": 48
+  },
+  {
+    "rank": 2,
+    "pokemon": [
+      "Annihilape",
+      "Excadrill",
+      "Regieleki",
+      "Archaludon"
+    ],
+    "sets": [
+      {
+        "species": "Annihilape",
+        "item": "Sitrus Berry",
+        "ability": "Defiant",
+        "moves": [
+          "Drain Punch",
+          "Rage Fist",
+          "Ice Punch",
+          "Phantom Force"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 29,
+          "atk": 1,
+          "spd": 30,
+          "spe": 6
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Excadrill",
+        "item": "Focus Sash",
+        "ability": "Sand Rush",
+        "moves": [
+          "High Horsepower",
+          "Iron Head",
+          "Rock Slide",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Regieleki",
+        "item": "Life Orb",
+        "ability": "Transistor",
+        "moves": [
+          "Electro Ball",
+          "Volt Switch",
+          "Thunderbolt",
+          "Electroweb"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Archaludon",
+        "item": "Assault Vest",
+        "ability": "Stamina",
+        "moves": [
+          "Flash Cannon",
+          "Electro Shot",
+          "Dragon Pulse",
+          "Aura Sphere"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spd": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ],
+    "winrate": 0.6667,
+    "wins": 32,
+    "losses": 16,
+    "ties": 0,
+    "games": 48
+  },
+  {
+    "rank": 3,
+    "pokemon": [
+      "Annihilape",
+      "Camerupt",
+      "Basculegion",
+      "Archaludon"
+    ],
+    "sets": [
+      {
+        "species": "Annihilape",
+        "item": "Sitrus Berry",
+        "ability": "Defiant",
+        "moves": [
+          "Rage Fist",
+          "Drain Punch",
+          "Bulk Up",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 29,
+          "atk": 1,
+          "spd": 30,
+          "spe": 6
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Camerupt",
+        "item": "Cameruptite",
+        "ability": "Solid Rock",
+        "moves": [
+          "Earth Power",
+          "Protect",
+          "Ancient Power",
+          "Heat Wave"
+        ],
+        "nature": "Quiet",
+        "evs": {
+          "hp": 32,
+          "def": 2,
+          "spa": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Basculegion",
+        "item": "Focus Sash",
+        "ability": "Adaptability",
+        "moves": [
+          "Flip Turn",
+          "Last Respects",
+          "Aqua Jet",
+          "Wave Crash"
+        ],
+        "nature": "Jolly",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Archaludon",
+        "item": "Leftovers",
+        "ability": "Stamina",
+        "moves": [
+          "Electro Shot",
+          "Snarl",
+          "Protect",
+          "Aura Sphere"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spd": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ],
+    "winrate": 0.6667,
+    "wins": 32,
+    "losses": 16,
+    "ties": 0,
+    "games": 48
+  },
+  {
+    "rank": 4,
+    "pokemon": [
+      "Tyranitar",
+      "Golisopod",
+      "Excadrill",
+      "Archaludon"
+    ],
+    "sets": [
+      {
+        "species": "Tyranitar",
+        "item": "Assault Vest",
+        "ability": "Sand Stream",
+        "moves": [
+          "Dragon Dance",
+          "Protect",
+          "High Horsepower",
+          "Rock Slide"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 18,
+          "atk": 16,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Golisopod",
+        "item": "Golisopite",
+        "ability": "Emergency Exit",
+        "moves": [
+          "Protect",
+          "Sucker Punch",
+          "Iron Head",
+          "Leech Life"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 32,
+          "atk": 32,
+          "spd": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Excadrill",
+        "item": "Life Orb",
+        "ability": "Sand Rush",
+        "moves": [
+          "Iron Head",
+          "Protect",
+          "High Horsepower",
+          "Rock Slide"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Archaludon",
+        "item": "Leftovers",
+        "ability": "Stamina",
+        "moves": [
+          "Electro Shot",
+          "Thunderbolt",
+          "Dragon Pulse",
+          "Flash Cannon"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spd": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ],
+    "winrate": 0.625,
+    "wins": 30,
+    "losses": 18,
+    "ties": 0,
+    "games": 48
+  }
+]

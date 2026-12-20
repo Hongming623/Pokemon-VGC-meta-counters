@@ -58,11 +58,18 @@ WHAT HAPPENS WHEN YOU BUILD A META
 WHAT HAPPENS WHEN YOU FIND COUNTERS
 -----------------------------------
 1. 100 random teams that include at least one Pokemon outside the meta are
-   generated.
+   generated (ranked below the meta's cutoff, e.g. 31-50 for a top-30 meta).
+   Those Pokemon are highlighted on the Counter teams tab.
 2. Each plays a few games against each meta team. Teams that win are kept.
 3. Every winning team gets new sets, and the round repeats with a higher
    win-rate bar (starts at 55%, rises 10 points each round) until 15 or
    fewer teams are left.
+4. The final list is the best 5 teams by win rate (the number is set by
+   "Number of teams", default 5).
+   - If the last round has fewer than 5 teams, the search uses the previous
+     cutoff instead, whose teams already met its lower bar.
+   - If the first round is already short, it repeats with new random
+     challengers at the same bar, up to 3 times, pooling the winners.
 
 
 UPLOADING YOUR OWN TEAMS
