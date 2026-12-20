@@ -260,7 +260,7 @@
     $("counterPanel").classList.toggle("off", !meta);
     if (cand) $("candidateText").textContent = `New meta, not saved yet: ${cand.count} teams from the top ${cand.pool} Pokémon. Save it to make it current, or discard it. The current meta is unchanged until you save.`;
     $("counterSub").textContent = meta
-      ? `Finds teams that beat the current meta (${meta.count} teams).`
+      ? `Finds teams that beat the current meta (top ${meta.pool}). Counter teams use Pokémon ranked ${meta.pool + 1} and below.${cand ? " A new meta is waiting to be saved; counters use the current meta until you save it." : ""}`
       : "Needs a meta from step 1.";
   }
   function setBusy(on) { busy = on; updateButtons(); }
