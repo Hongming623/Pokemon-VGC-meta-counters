@@ -172,7 +172,7 @@
     </section>
 
     <section class="panel" id="testPanel">
-      <h2>Step 3 · Test a counter</h2>
+      <h2>Step 3 · Test a team</h2>
       <p class="sub">Upload your own team (or several teams in one file). Each team plays 10 games against every meta team. A win rate above 55% is a good counter.</p>
       <label>Upload a .txt file of pokepastes
         <input type="file" id="testFile" accept=".txt,text/plain">
@@ -180,7 +180,7 @@
       <label>Or paste a team
         <textarea id="testText" placeholder="Paste a team here" style="height:120px"></textarea>
       </label>
-      <button class="wide" id="testBtn">Test counter</button>
+      <button class="wide" id="testBtn">Test team</button>
       <div class="status" id="testStatus"></div>
     </section>
   </div>
@@ -189,7 +189,7 @@
     <div class="tabs">
       <button class="on" id="tabMeta">Meta teams</button>
       <button id="tabCounter">Counter teams</button>
-      <button id="tabTest">Counter test</button>
+      <button id="tabTest">Team test</button>
     </div>
     <div id="results"><p class="empty">Build a meta to see its teams here.</p></div>
   </section>
@@ -366,12 +366,12 @@
           <td>${rate}</td>
           <td><span class="label ${cls}">${esc(r.label)}</span></td></tr>`;
       }).join("");
-      testHtml = `<div class="panel"><h2>Counter test</h2>
+      testHtml = `<div class="panel"><h2>Team test</h2>
         <div class="sub">Each team played ${body.games_per_meta_team} games against each of the ${body.meta_teams} meta teams.</div>
         <table class="test"><thead><tr><th>Team</th><th>Win rate</th><th>Verdict</th></tr></thead>
         <tbody>${rows}</tbody></table></div>`;
       tab = "test"; setTab();
-      setStatus("testStatus", "Done. See the Counter test tab.");
+      setStatus("testStatus", "Done. See the Team test tab.");
     } catch (err) {
       setStatus("testStatus", err.message, true);
     } finally { $("testBtn").disabled = false; }
@@ -468,7 +468,7 @@
     $("tabCounter").classList.toggle("on", tab === "breaks");
     $("tabTest").classList.toggle("on", tab === "test");
     if (tab === "test") {
-      $("results").innerHTML = testHtml || `<p class="empty">Upload a team in step 3 to see its test results here.</p>`;
+      $("results").innerHTML = testHtml || `<p class="empty">Test a team in step 3 to see its results here.</p>`;
     } else if (tab === "meta") {
       const shown = candidate() || currentMeta();
       show("meta", shown ? shown.name : "");

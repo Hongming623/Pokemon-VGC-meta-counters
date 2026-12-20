@@ -13,7 +13,7 @@ WHAT YOU GET
    top 25 or top 30 by usage.
 2. COUNTER TEAMS: teams that beat the meta. The search keeps the teams that
    win, changes their sets, and repeats until only a few are left.
-3. A COUNTER TEST: upload your own team(s) as pokepastes. Your team plays
+3. A TEAM TEST: upload your own team(s) as pokepastes. Your team plays
    10 games against every meta team. A win rate above 55% is a good counter.
 
 
@@ -70,8 +70,8 @@ UPLOADING YOUR OWN TEAMS
   have 4 Pokemon and be legal in the format. A .txt file can hold several
   teams, separated by lines that start with ###. Pasted teams have no win
   rate because they have not been battled in this meta.
-- "Step 3 · Test a counter" plays your team against the meta and reports the
-  win rate. Results are shown in the Counter test tab and are not saved.
+- "Step 3 · Test a team" plays your team against the meta and reports the
+  win rate. Results are shown in the Team test tab and are not saved.
 
 
 HOW TO GET IT RUNNING
