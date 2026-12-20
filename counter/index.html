@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta and counter teams</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#d9dee8; --bg:#f6f7fa; --card:#fff; --accent:#2e6fdb; --good:#1f8a4c; --bad:#b3261e; --hot:#fff1c2; --hotline:#e9b949; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:22px 32px 4px; }
+  h1 { margin:0 0 6px; font-size:22px; }
+  header p { margin:0; color:var(--muted); max-width:80ch; }
+  main { display:grid; grid-template-columns: minmax(300px, 380px) 1fr; gap:24px; padding:18px 32px 48px; align-items:start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .panel.off { opacity:.55; }
+  h2 { margin:0 0 4px; font-size:16px; }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 12px; }
+  label { display:block; font-weight:600; margin:10px 0 4px; font-size:13px; }
+  label small { display:block; font-weight:400; color:var(--muted); }
+  input, select { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .buttons { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  button { padding:9px 10px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:600 14px system-ui,sans-serif; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  button.wide { width:100%; margin-top:8px; }
+  .status { margin-top:10px; font-size:13px; color:var(--muted); min-height:1.3em; }
+  .status.error { color:var(--bad); }
+  pre.log { background:#0f1420; color:#d6e2ff; border-radius:8px; padding:10px; font:12px/1.45 ui-monospace,Menlo,monospace; max-height:150px; overflow:auto; white-space:pre-wrap; margin:10px 0 0; }
+  pre.log:empty { display:none; }
+  details { margin-top:12px; border-top:1px solid var(--line); padding-top:8px; }
+  summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:13px; }
+  details .grid2 { margin-top:6px; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; }
+  .tabs button { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .common { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:12px; }
+  .common h3 { margin:0 0 8px; font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:1px solid var(--hotline); background:var(--hot); border-radius:999px; padding:2px 10px; font-size:13px; }
+  .chip span { color:var(--muted); }
+  .team { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:12px; }
+  .team h3 { margin:0 0 2px; font-size:16px; }
+  .rec { color:var(--muted); font-size:13px; margin-bottom:8px; }
+  .members { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:8px; }
+  .member { border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; }
+  .member.hot { background:var(--hot); border-color:var(--hotline); }
+  .member b { font-size:14px; }
+  .member .tag { float:right; font-size:11px; color:#7a5a00; }
+  .member div { color:var(--muted); }
+  details.paste { margin-top:10px; border:0; padding:0; }
+  textarea { width:100%; height:200px; font:12px/1.45 ui-monospace,Menlo,monospace; border:1px solid var(--line); border-radius:8px; padding:8px; margin-top:6px; }
+  .empty { color:var(--muted); }
+  .hint { color:var(--muted); font-size:12px; }
+  .hidden { display:none !important; }
+  .label { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+  .label.good { background:#dcf5e3; color:#16612e; }
+  .label.weak { background:#fde2e1; color:#8a1f1a; }
+  table.test { width:100%; border-collapse:collapse; font-size:13px; }
+  table.test th, table.test td { text-align:left; padding:6px 8px; border-bottom:1px solid #eee; }
+  .candidate { margin-top:12px; background:#fff8e6; border:1px solid #f1dfa6; border-radius:8px; padding:10px 12px; font-size:13px; }
+  .candidate .buttons { margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <section class="panel" id="dataPanel">
+      <h2>Usage data</h2>
+      <p class="sub">Which Pokémon, moves and items are popular, from Pikalytics.</p>
+      <input type="hidden" id="ruleset">
+      <button class="secondary wide" id="fetchBtn">Update usage data</button>
+      <div class="status" id="dataStatus"></div>
+    </section>
+
+    <section class="panel" id="metaPanel">
+      <h2>Step 1 · Meta teams</h2>
+      <label>Pokémon to use
+        <small>Teams are built from the most-used Pokémon, top N first.</small>
+        <input type="number" id="poolSize" value="25" min="5" max="50">
+      </label>
+      <label>Number of teams
+        <input type="number" id="metaTeams" value="12" min="1" max="50">
+      </label>
+      <div class="buttons">
+        <button id="newMetaBtn">Build meta</button>
+        <button class="secondary" id="addMetaBtn">Add teams</button>
+      </div>
+      <button class="secondary wide" id="regenMetaBtn">Regenerate meta</button>
+      <button class="secondary wide" id="clearMetaBtn">Clear meta</button>
+      <div class="candidate hidden" id="candidateBox">
+        <div id="candidateText"></div>
+        <div class="buttons">
+          <button id="saveMetaBtn">Save as current meta</button>
+          <button class="secondary" id="discardMetaBtn">Discard</button>
+        </div>
+      </div>
+      <details>
+        <summary>Add teams from pokepaste</summary>
+        <p class="hint">Each team must have 4 Pokémon and be legal in the format. Teams are added to the current meta. A file can hold several teams, separated by lines starting with <code>###</code>.</p>
+        <label>Upload a .txt file
+          <input type="file" id="pasteFile" accept=".txt,text/plain">
+        </label>
+        <label>Or paste one team
+          <textarea id="pasteText" placeholder="Paste a team here" style="height:140px"></textarea>
+        </label>
+        <button class="secondary wide" id="addPasteBtn">Add pasted team</button>
+        <div class="status" id="pasteStatus"></div>
+      </details>
+      <details>
+        <summary>Advanced settings</summary>
+        <div class="grid2">
+          <label>Teams to generate
+            <input type="number" id="genTeams" value="100" min="50" max="5000">
+          </label>
+          <label>Seed (last used)
+            <input type="number" id="seed" value="1" min="0">
+          </label>
+          <label>Battles per team
+            <input type="number" id="genBattles" value="10" min="1" max="50">
+          </label>
+          <label>Games per pair
+            <input type="number" id="gauntletGames" value="10" min="1" max="50">
+          </label>
+          <label>Teams kept per round
+            <input type="number" id="gauntletKeep" value="3" min="1" max="15">
+          </label>
+          <label>Variants per team
+            <input type="number" id="variants" value="3" min="1" max="10">
+          </label>
+        </div>
+      </details>
+      <pre class="log" id="metaLog"></pre>
+      <div class="status" id="metaStatus"></div>
+    </section>
+
+    <section class="panel off" id="counterPanel">
+      <h2>Step 2 · Counter teams</h2>
+      <p class="sub" id="counterSub">Needs a meta from step 1.</p>
+      <label>Number of teams
+        <input type="number" id="target" value="15" min="1" max="100">
+      </label>
+      <div class="buttons">
+        <button id="newCounterBtn">Find counters</button>
+        <button class="secondary" id="addCounterBtn">Add counters</button>
+      </div>
+      <button class="secondary wide" id="regenCounterBtn">Regenerate counters</button>
+      <details>
+        <summary>Advanced settings</summary>
+        <div class="grid2">
+          <label>Teams to generate
+            <input type="number" id="challengers" value="100" min="50" max="5000">
+          </label>
+          <label>Seed (last used)
+            <input type="number" id="cSeed" value="1" min="0">
+          </label>
+          <label>Games per meta team
+            <input type="number" id="gamesPer" value="4" min="1" max="20">
+          </label>
+          <label>Starting win rate (%)
+            <input type="number" id="thStart" value="55" min="0" max="100" step="5">
+          </label>
+          <label>Win rate rises each round (points)
+            <input type="number" id="thStep" value="10" min="0" max="50" step="1">
+          </label>
+        </div>
+      </details>
+      <pre class="log" id="counterLog"></pre>
+      <div class="status" id="counterStatus"></div>
+    </section>
+
+    <section class="panel" id="testPanel">
+      <h2>Step 3 · Test a counter</h2>
+      <p class="sub">Upload your own team (or several teams in one file). Each team plays 10 games against every meta team. A win rate above 55% is a good counter.</p>
+      <label>Upload a .txt file of pokepastes
+        <input type="file" id="testFile" accept=".txt,text/plain">
+      </label>
+      <label>Or paste a team
+        <textarea id="testText" placeholder="Paste a team here" style="height:120px"></textarea>
+      </label>
+      <button class="wide" id="testBtn">Test counter</button>
+      <div class="status" id="testStatus"></div>
+    </section>
+  </div>
+
+  <section>
+    <div class="tabs">
+      <button class="on" id="tabMeta">Meta teams</button>
+      <button id="tabCounter">Counter teams</button>
+      <button id="tabTest">Counter test</button>
+    </div>
+    <div id="results"><p class="empty">Build a meta to see its teams here.</p></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const HEADERS = { "X-Counter-Client": "1", "Content-Type": "application/json" };
+  let testHtml = "";
+  let rulesets = [], listing = { metas: [], candidates: [], breaks: [] }, pollTimer = null, busy = false, tab = "meta";
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  async function api(path, opts) {
+    const res = await fetch(path, opts || {});
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(body.error || body.message || `Request failed (${res.status})`);
+      err.problems = body.problems || [];
+      throw err;
+    }
+    return body;
+  }
+  const rid = () => encodeURIComponent($("ruleset").value);
+  const setStatus = (id, msg, isError) => { const el = $(id); el.textContent = msg; el.className = "status" + (isError ? " error" : ""); };
+  const numOf = (id) => Number($(id).value);
+  const currentMeta = () => listing.metas[0] || null;
+  const candidate = () => listing.candidates[0] || null;
+  // The counter run for the current meta (newest first); there is no dropdown.
+  const selectedCounter = () => {
+    const meta = currentMeta();
+    return listing.breaks.find(b => meta && b.meta === meta.name) || listing.breaks[0] || null;
+  };
+  const randomSeed = () => Math.floor(Math.random() * 1000000);
+
+  function rulesetLabel(r) { return `${r.regulation_code} · ${r.description.replace(/^Pokemon Champions VGC 2026 /, "")}`; }
+
+  function updateButtons() {
+    const meta = currentMeta();
+    const cand = candidate();
+    $("newMetaBtn").classList.toggle("hidden", !!meta || !!cand);
+    $("addMetaBtn").classList.toggle("hidden", !meta);
+    $("regenMetaBtn").classList.toggle("hidden", !meta || !!cand);
+    $("candidateBox").classList.toggle("hidden", !cand);
+    $("newMetaBtn").disabled = busy;
+    $("addMetaBtn").disabled = busy || !meta;
+    $("regenMetaBtn").disabled = busy || !meta;
+    $("clearMetaBtn").disabled = busy || !meta;
+    $("clearMetaBtn").classList.toggle("hidden", !meta);
+    $("saveMetaBtn").disabled = busy;
+    $("discardMetaBtn").disabled = busy;
+    $("addPasteBtn").disabled = busy || !meta;
+    $("newCounterBtn").disabled = busy || !meta;
+    $("regenCounterBtn").disabled = busy || !meta;
+    $("addCounterBtn").disabled = busy || !selectedCounter();
+    $("fetchBtn").disabled = busy;
+    $("counterPanel").classList.toggle("off", !meta);
+    if (cand) $("candidateText").textContent = `New meta, not saved yet: ${cand.count} teams from the top ${cand.pool} Pokémon. Save it to make it current, or discard it. The current meta is unchanged until you save.`;
+    $("counterSub").textContent = meta
+      ? `Finds teams that beat the current meta (${meta.count} teams).`
+      : "Needs a meta from step 1.";
+  }
+  function setBusy(on) { busy = on; updateButtons(); }
+
+  function optionsFor(runs) {
+    return runs.map(r => `<option value="${esc(r.name)}">${esc(r.label)}</option>`).join("");
+  }
+  function suggestName(prefix, runs) {
+    for (let n = 1; ; n++) {
+      const name = `${prefix}-${n}`;
+      if (!runs.some(r => r.name === name)) return name;
+    }
+  }
+
+  async function loadListing(keepCounter) {
+    listing = await api(`/api/listing?ruleset=${rid()}`);
+    updateButtons();
+    setTab();
+  }
+
+  async function init() {
+    try {
+      rulesets = (await api("/api/rulesets")).rulesets;
+    } catch (err) {
+      setStatus("dataStatus", "Not connected. Start the server with: python3 -m pipeline serve", true);
+      ["newMetaBtn", "addMetaBtn", "regenMetaBtn", "newCounterBtn", "addCounterBtn", "regenCounterBtn", "fetchBtn"].forEach(id => $(id).disabled = true);
+      return;
+    }
+    $("ruleset").value = rulesets[0].id;
+    for (const r of rulesets) {
+      const l = await api(`/api/listing?ruleset=${encodeURIComponent(r.id)}`);
+      if (l.metas.length) { $("ruleset").value = r.id; break; }
+    }
+    await loadListing();
+  }
+
+
+  $("fetchBtn").addEventListener("click", async () => {
+    setStatus("dataStatus", "Updating from Pikalytics… a fresh copy takes about a minute.");
+    setBusy(true);
+    try {
+      const body = await api(`/api/refresh?ruleset=${rid()}`, { method: "POST", headers: HEADERS });
+      setStatus("dataStatus", body.message);
+    } catch (err) {
+      setStatus("dataStatus", err.message, true);
+    } finally { setBusy(false); }
+  });
+
+  // Background jobs: start, then poll the log until done
+  function runJob(path, body, logId, statusId, onDone) {
+    setBusy(true);
+    setStatus(statusId, "Running… this can take a few minutes.");
+    $(logId).textContent = "Starting…";
+    api(path, { method: "POST", headers: HEADERS, body: JSON.stringify(body) })
+      .then(started => poll(started.job, logId, statusId, onDone))
+      .catch(err => { $(logId).textContent = ""; setStatus(statusId, err.message, true); setBusy(false); });
+  }
+  function poll(jobId, logId, statusId, onDone) {
+    clearTimeout(pollTimer);
+    const tick = async () => {
+      try {
+        const job = await api(`/api/job?id=${jobId}`);
+        $(logId).textContent = job.log.slice(-10).join("\n");
+        if (!job.done) { pollTimer = setTimeout(tick, 2000); return; }
+        setBusy(false);
+        if (job.state === "error") setStatus(statusId, job.error, true);
+        else { setStatus(statusId, "Done."); await onDone(); }
+      } catch (err) {
+        setStatus(statusId, err.message, true);
+        setBusy(false);
+      }
+    };
+    tick();
+  }
+
+  function metaBody(pool, seed) {
+    return { pool_size: pool, seed,
+      generation_teams: numOf("genTeams"), generation_battles: numOf("genBattles"),
+      gauntlet_target: numOf("metaTeams"), gauntlet_games_per_pair: numOf("gauntletGames"),
+      gauntlet_keep_per_cycle: numOf("gauntletKeep"), variants_per_team: numOf("variants") };
+  }
+  function buildMeta(body, extra) {
+    runJob(`/api/build-meta?ruleset=${rid()}`, { ...body, ...extra }, "metaLog", "metaStatus", async () => {
+      await loadListing();
+      tab = "meta"; setTab();
+    });
+  }
+  $("newMetaBtn").addEventListener("click", () => buildMeta(metaBody(numOf("poolSize"), numOf("seed")), { candidate: true }));
+  $("regenMetaBtn").addEventListener("click", () => {
+    const seed = randomSeed();
+    $("seed").value = seed;
+    buildMeta(metaBody(currentMeta().pool, seed), { candidate: true });
+  });
+  $("addMetaBtn").addEventListener("click", () => {
+    const seed = randomSeed();
+    $("seed").value = seed;
+    buildMeta(metaBody(currentMeta().pool, seed), { add_to: currentMeta().name });
+  });
+  // Step 3: play uploaded teams against every meta team
+  async function testTeams(text) {
+    if (!text.trim()) { setStatus("testStatus", "Choose a file or paste a team first.", true); return; }
+    setStatus("testStatus", "Playing games… this can take a minute.");
+    $("testBtn").disabled = true;
+    try {
+      const body = await api(`/api/test-counter?ruleset=${rid()}`, { method: "POST", headers: HEADERS,
+        body: JSON.stringify({ text, games: 10, seed: randomSeed() }) });
+      const rows = body.results.map(r => {
+        if (!r.pokemon.length) return `<tr><td>#${r.team}</td><td colspan="2">${esc(r.problems.join(" "))}</td></tr>`;
+        const rate = r.winrate == null ? "–" : `${(r.winrate * 100).toFixed(0)}%`;
+        const cls = r.label === "Good counter" ? "good" : "weak";
+        return `<tr><td>#${r.team} ${r.pokemon.map(esc).join(" · ")}</td>
+          <td>${rate}</td>
+          <td><span class="label ${cls}">${esc(r.label)}</span></td></tr>`;
+      }).join("");
+      testHtml = `<div class="panel"><h2>Counter test</h2>
+        <div class="sub">Each team played ${body.games_per_meta_team} games against each of the ${body.meta_teams} meta teams.</div>
+        <table class="test"><thead><tr><th>Team</th><th>Win rate</th><th>Verdict</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>`;
+      tab = "test"; setTab();
+      setStatus("testStatus", "Done. See the Counter test tab.");
+    } catch (err) {
+      setStatus("testStatus", err.message, true);
+    } finally { $("testBtn").disabled = false; }
+  }
+  $("testBtn").addEventListener("click", () => testTeams($("testText").value));
+  $("testFile").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (f) testTeams(await f.text());
+  });
+
+  $("clearMetaBtn").addEventListener("click", async () => {
+    const meta = currentMeta();
+    if (!meta || !confirm(`Clear the meta ${meta.name}? Its teams will be deleted.`)) return;
+    try {
+      const body = await api(`/api/clear-meta?ruleset=${rid()}`, { method: "POST", headers: HEADERS, body: JSON.stringify({ name: meta.name }) });
+      setStatus("metaStatus", body.message);
+      await loadListing(); tab = "meta"; setTab();
+    } catch (err) { setStatus("metaStatus", err.message, true); }
+  });
+  $("saveMetaBtn").addEventListener("click", async () => {
+    const cand = candidate();
+    try {
+      setStatus("metaStatus", "Saving…");
+      const body = await api(`/api/save-meta?ruleset=${rid()}`, { method: "POST", headers: HEADERS, body: JSON.stringify({ name: cand.name }) });
+      setStatus("metaStatus", body.message);
+      await loadListing(); tab = "meta"; setTab();
+    } catch (err) { setStatus("metaStatus", err.message, true); }
+  });
+  $("discardMetaBtn").addEventListener("click", async () => {
+    const cand = candidate();
+    if (!confirm(`Discard the new meta ${cand.name}? The current meta stays.`)) return;
+    try {
+      const body = await api(`/api/discard-meta?ruleset=${rid()}`, { method: "POST", headers: HEADERS, body: JSON.stringify({ name: cand.name }) });
+      setStatus("metaStatus", body.message);
+      await loadListing(); tab = "meta"; setTab();
+    } catch (err) { setStatus("metaStatus", err.message, true); }
+  });
+  async function addTeams(text) {
+    if (!text.trim()) { setStatus("pasteStatus", "Choose a file or paste a team first.", true); return; }
+    setStatus("pasteStatus", "Checking the teams…");
+    try {
+      const body = await api(`/api/add-teams?ruleset=${rid()}`, { method: "POST", headers: HEADERS, body: JSON.stringify({ text }) });
+      const lines = body.results.map(r => {
+        const who = r.pokemon ? r.pokemon.join(", ") : `team ${r.team}`;
+        return r.ok ? `✔ ${who}` : `✘ ${who}: ${r.problems.join(" ")}`;
+      });
+      $("pasteStatus").innerHTML = `${esc(body.message)}<pre class="log">${esc(lines.join("\n"))}</pre>`;
+      $("pasteStatus").className = "status" + (body.added ? "" : " error");
+      $("pasteText").value = "";
+      $("pasteFile").value = "";
+      if (body.added) { await loadListing(); tab = "meta"; setTab(); }
+    } catch (err) {
+      setStatus("pasteStatus", err.message, true);
+    }
+  }
+  $("addPasteBtn").addEventListener("click", () => addTeams($("pasteText").value));
+  $("pasteFile").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (f) addTeams(await f.text());
+  });
+
+  function counterBody(meta, seed) {
+    return { meta: meta.name, challengers: numOf("challengers"), seed,
+      target: numOf("target"), games_per_opponent: numOf("gamesPer"),
+      threshold_start: numOf("thStart") / 100, threshold_step: numOf("thStep") / 100,
+      meta_pool_size: meta.pool };
+  }
+  function findCounters(body, add) {
+    runJob(`/api/break-meta?ruleset=${rid()}`, add ? { ...body, add_to: selectedCounter().name } : body,
+      "counterLog", "counterStatus", async () => {
+        await loadListing(body.name);
+        tab = "breaks"; setTab();
+      });
+  }
+  $("newCounterBtn").addEventListener("click", () => {
+    findCounters(counterBody(currentMeta(), numOf("cSeed")), false);
+  });
+  $("regenCounterBtn").addEventListener("click", () => {
+    const seed = randomSeed();
+    $("cSeed").value = seed;
+    findCounters(counterBody(currentMeta(), seed), false);
+  });
+  $("addCounterBtn").addEventListener("click", () => {
+    const run = selectedCounter();
+    const meta = listing.metas.find(m => m.name === run.meta) || currentMeta();
+    const seed = randomSeed();
+    $("cSeed").value = seed;
+    findCounters({ ...counterBody(meta, seed), add_to: run.name }, true);
+  });
+
+  // Results: the current meta (or the new one waiting to be saved), or the selected counter run
+  function setTab() {
+    $("tabMeta").classList.toggle("on", tab === "meta");
+    $("tabCounter").classList.toggle("on", tab === "breaks");
+    $("tabTest").classList.toggle("on", tab === "test");
+    if (tab === "test") {
+      $("results").innerHTML = testHtml || `<p class="empty">Upload a team in step 3 to see its test results here.</p>`;
+    } else if (tab === "meta") {
+      const shown = candidate() || currentMeta();
+      show("meta", shown ? shown.name : "");
+    } else {
+      show("breaks", (selectedCounter() || {}).name || "");
+    }
+  }
+  $("tabMeta").addEventListener("click", () => { tab = "meta"; setTab(); });
+  $("tabCounter").addEventListener("click", () => { tab = "breaks"; setTab(); });
+  $("tabTest").addEventListener("click", () => { tab = "test"; setTab(); });
+
+  async function show(kind, name) {
+    if (!name) {
+      $("results").innerHTML = `<p class="empty">${kind === "meta" ? "Build a meta to see its teams here." : "Find counters to see them here."}</p>`;
+      return;
+    }
+    $("results").innerHTML = `<p class="empty">Loading…</p>`;
+    try {
+      const path = kind === "meta" ? "/api/meta" : "/api/breaks";
+      const body = await api(`${path}?ruleset=${rid()}&name=${encodeURIComponent(name)}`);
+      render(kind, body);
+    } catch (err) {
+      $("results").innerHTML = `<p class="empty">${esc(err.message)}</p>`;
+    }
+  }
+
+  // Which Pokémon appear in the most teams of this run
+  function commonPokemon(teams) {
+    const count = {};
+    teams.forEach(t => new Set(t.pokemon).forEach(p => count[p] = (count[p] || 0) + 1));
+    return Object.entries(count).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }
+
+  function render(kind, body) {
+    const all = [...listing.metas, ...listing.candidates, ...listing.breaks];
+    const run = all.find(r => r.name === body.name);
+    const unsaved = run && run.status === "candidate";
+    const common = commonPokemon(body.teams);
+    const commonBlock = common.length
+      ? `<div class="common"><h3>Pokémon that appear most often (${body.teams.length} teams)</h3>
+           <div class="chips">${common.slice(0, 10).map(([p, n]) =>
+             `<span class="chip">${esc(p)} <span>· ${n} teams</span></span>`).join("")}</div></div>`
+      : "";
+    const hot = new Set(common.slice(0, 10).map(([p]) => p));
+    const cards = body.teams.map(t => {
+      const rec = kind === "breaks" && t.winrate != null ? `${(t.winrate * 100).toFixed(1)}% win rate` : "";
+      const members = t.sets.map(s => {
+        const n = common.find(([p]) => p === s.species);
+        const isHot = hot.has(s.species);
+        return `<div class="member${isHot ? " hot" : ""}">
+          ${isHot ? `<span class="tag">in ${n[1]} teams</span>` : ""}
+          <b>${esc(s.species)}</b>
+          <div>${esc(s.item || "no item")} · ${esc(s.ability || "")}</div>
+          <div>${s.moves.map(esc).join(" / ")}</div>
+          <div>${esc(s.nature || "")}</div>
+        </div>`;
+      }).join("");
+      const from = t.source === "pasted" ? " · added by hand" : t.source ? " · added later" : "";
+      return `<div class="team">
+        <h3>#${t.rank} ${t.pokemon.map(esc).join(" · ")}</h3>
+        <div class="rec">${esc(rec)}${from}</div>
+        <div class="members">${members}</div>
+        <details class="paste"><summary>Pokepaste (copy into Showdown)</summary><textarea readonly>${esc(t.paste)}</textarea></details>
+      </div>`;
+    }).join("");
+    $("results").innerHTML = commonBlock + (cards || `<p class="empty">No teams in this run.</p>`);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

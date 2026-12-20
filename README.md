@@ -162,30 +162,29 @@ Notes:
 - The format asks for six Pokémon on the team sheet, but a battle only brings four, so the team-size check is skipped. Placeholder Pokémon are not needed.
 - With 10 battles per team, win rates are noisy. Several top teams show 10-0, which is a small sample. Raise `--battles-per-team` for a firmer ranking.
 
-## Counter generator page
+## Meta and counter page
 
-Generates counter teams (with pokepastes) against a meta. Two ways to use it:
-
-**Easiest: run the local server**
+The page builds a **meta** (a set of strong 4-Pokémon teams, found by battling random teams in the simulator), then finds **counter teams** that beat it. Each step can be repeated to add more teams.
 
 ```bash
-python3 -m pipeline serve          # then open http://127.0.0.1:8765/
+python3 -m pipeline serve          # then open the address it prints (http://127.0.0.1:8765/)
 ```
 
-- **Fetch latest from Pikalytics** runs the pipeline's refresh on this computer. It uses the same cache (24 hours) and rate limit (one request per second) as `refresh`. It only listens on 127.0.0.1.
-- **Load saved data** loads the last fetched data for the chosen ruleset.
+The server runs on this computer only (127.0.0.1). Long runs are background jobs, and only one runs at a time.
 
-**Offline: open the file**
+- **Update data from Pikalytics** refreshes the ruleset's usage data through the cached, rate-limited pipeline.
+- **Build meta** creates the first meta. **Add teams** runs the same process again and adds the new teams to the current meta, skipping any identical teams.
+- **Regenerate meta** builds a new meta as a candidate. The current meta stays until you press **Save as current meta**; **Discard** removes the candidate.
+- **Step 3 · Test a counter** takes one or more uploaded pokepastes and plays each team 10 games against every team in the current meta. A win rate above 55% is a *good counter*; otherwise it is *not a good counter*. Results show in the Counter test tab and are not saved.
+- **Add teams from pokepaste** uploads a `.txt` file, or takes one pasted team. Each team must have 4 Pokémon and be legal in the format. A file can hold several teams separated by lines starting with `###`. Valid teams are added to the current meta; pasted teams have no win rate, since they haven't been battled here.
+- **Step 2 · Find new counters** runs the counter search against the current meta. The win-rate bar starts at 55% and rises 10 points each round until few enough teams remain. Each step generates 100 random teams by default. **Add counters to this run** adds more counter teams to a saved counter run.
+- **Advanced settings** on each step hold the less common options (seed, game counts, rounds, variants).
 
-`counter/counter.html` opens in any browser with the Reg M-D data built in. To use a different meta, drag `showdown_ladder.json` (and optionally `ingame_ranked.json`) onto the page, or choose the files.
+Saved runs are listed with a plain description (for example "12 teams from the top 25 Pokémon"). The results view highlights the Pokémon that appear in the most teams. Each run is saved in `data/<ruleset>/meta/<name>/` or `data/<ruleset>/breaks/<name>/`.
 
-**How the score works:** for each candidate Pokémon, the page measures its best type matchup against each meta Pokémon, using the types of the moves Pikalytics lists. Each meta Pokémon is weighted by usage. A team's defence is how well its best member takes each meta Pokémon's attacks. The page tries every 4-Pokémon combination from the pool and keeps the best teams that don't share three or more Pokémon.
-
-**Limits:** this is a type-and-move heuristic. It does not simulate battles, and it ignores abilities, items, speed and move power. Use the pipeline's `break-meta` run to check the teams in battle.
-
-Rebuild the page after a simulator update, or after fetching new data, so it embeds the latest:
+The same steps from the command line:
 
 ```bash
-python3 -m pipeline counter-html                  # embeds regmd data by default
-python3 -m pipeline counter-html --embed none     # no built-in data
+python3 -m pipeline build-meta --ruleset regmd --name top30 --pool-size 30
+python3 -m pipeline break-meta --ruleset regmd --meta top30 --meta-pool-size 30 --name top30 --seed 1
 ```

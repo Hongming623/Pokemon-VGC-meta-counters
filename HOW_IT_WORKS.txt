@@ -1,0 +1,143 @@
+HOW THIS PROJECT WORKS
+======================
+
+This project finds strong VGC teams. It uses real usage data from Pikalytics
+and battles teams against each other in a local copy of Pokemon Showdown.
+Nothing is sent to Pikalytics except normal, rate-limited page requests.
+
+
+WHAT YOU GET
+------------
+1. A META: about 12 strong 4-Pokemon teams for one format (for example
+   Reg M-D). It is built from the most-used Pokemon, so the default is the
+   top 25 or top 30 by usage.
+2. COUNTER TEAMS: teams that beat the meta. The search keeps the teams that
+   win, changes their sets, and repeats until only a few are left.
+3. A COUNTER TEST: upload your own team(s) as pokepastes. Your team plays
+   10 games against every meta team. A win rate above 55% is a good counter.
+
+
+THE PIECES
+----------
+  pipeline/            Python code: data refresh, team generation, battles,
+                       the meta and counter loops, and the local web server.
+  pipeline/rulesets/   One JSON file per format (regmd.json, regmc.json).
+                       A new format only needs a new JSON file.
+  pipeline/*.js        Small Node scripts that talk to the Pokemon Showdown
+                       simulator (validate teams, run battles, read and write
+                       pokepastes).
+  counter/index.html   The page you use in the browser. It is one file.
+  data/<format>/       Saved data:
+                         showdown_ladder.json, tournament.json,
+                         ingame_ranked.json   Pikalytics usage data
+                         meta/<name>/         saved metas (best_sets.json)
+                         breaks/<name>/       saved counter runs
+                       Temporary folders (team-runs, gauntlet, variants)
+                       are git-ignored.
+  setup.sh             Prepares the Pokemon Showdown simulator.
+
+
+WHAT HAPPENS WHEN YOU BUILD A META
+----------------------------------
+1. The top N Pokemon are read from the saved usage data (N = "Pokemon to use",
+   default 25).
+2. 100 random 4-Pokemon teams are generated using each Pokemon's common moves,
+   items and natures. Each team must pass the simulator's legality check.
+3. Each team plays random battles. Duplicates (teams with the same Pokemon)
+   are removed, and the best ones are kept.
+4. A round robin between the kept teams picks the top teams, which are
+   repeated until the target number (default 12) is reached.
+5. Each meta team tries 3 alternative sets (moves, items). The best set for
+   each team is kept.
+6. The result is saved as a CANDIDATE. It only becomes the current meta when
+   you press "Save as current meta". "Discard" throws the candidate away.
+   "Clear meta" deletes the current meta.
+
+
+WHAT HAPPENS WHEN YOU FIND COUNTERS
+-----------------------------------
+1. 100 random teams that include at least one Pokemon outside the meta are
+   generated.
+2. Each plays a few games against each meta team. Teams that win are kept.
+3. Every winning team gets new sets, and the round repeats with a higher
+   win-rate bar (starts at 55%, rises 10 points each round) until 15 or
+   fewer teams are left.
+
+
+UPLOADING YOUR OWN TEAMS
+------------------------
+- "Add teams from pokepaste" adds teams to the current meta. Each team must
+  have 4 Pokemon and be legal in the format. A .txt file can hold several
+  teams, separated by lines that start with ###. Pasted teams have no win
+  rate because they have not been battled in this meta.
+- "Step 3 · Test a counter" plays your team against the meta and reports the
+  win rate. Results are shown in the Counter test tab and are not saved.
+
+
+HOW TO GET IT RUNNING
+---------------------
+You need:
+  - Python 3.9 or later
+  - Node.js 22 or later (24 recommended). Check with: node -v
+  - A copy of Pokemon Showdown (the simulator). The default path in setup.sh
+    is /Users/hongmingweiming/Downloads/pokemon-showdown-master. If yours is
+    somewhere else, set SHOWDOWN_DIR to its path.
+
+Steps (run these in the project folder, in Terminal):
+
+  1. Prepare the simulator (once):
+       bash setup.sh
+     or, for another location:
+       bash setup.sh /path/to/pokemon-showdown-master
+
+  2. Load the usage data (once, and again whenever you want fresh data):
+       python3 -m pipeline refresh --ruleset regmd
+     This takes about 5 minutes for a full pull from Pikalytics. Add
+     --max-age 0 to ignore the cache. Add --offline to use only saved data.
+
+  3. Start the page:
+       python3 -m pipeline serve
+     Then open the address it prints, usually http://127.0.0.1:8765/.
+     The server only accepts connections from this computer.
+
+  4. In the page:
+       - Build meta (Step 1), then Save as current meta.
+       - Find counters (Step 2).
+       - Upload teams to test them (Step 3).
+
+  To stop the server, press Ctrl+C in its Terminal window.
+
+
+RUNNING FROM THE COMMAND LINE
+-----------------------------
+  python3 -m pipeline build-meta --ruleset regmd --name top30 --pool-size 30
+  python3 -m pipeline break-meta --ruleset regmd --meta top30 \
+          --meta-pool-size 30 --name counters-top30 --seed 1
+  python3 -m pipeline export-pokepaste --help
+
+Run "python3 -m pipeline --help" to see every command.
+
+
+TESTS
+-----
+  python3 -m unittest discover -s pipeline/tests -t .
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+- "Node.js is not installed" or "Simulator build not found":
+  install Node 22+ and run setup.sh again.
+- "Not connected" on the page: the server is not running. Start it with
+  python3 -m pipeline serve.
+- "There is no current meta": build and save a meta first.
+- Pikalytics errors or "challenge" messages: the site has protection in
+  place. The pipeline does not get around it. Wait and try again later, or
+  use --offline with the saved data.
+- A run name already exists: the server picks the next free name, so this
+  only happens with names typed on the command line.
+
+
+WHERE THE DETAILS ARE
+---------------------
+README.md has the full command reference, the format file details, and the
+data access policy.

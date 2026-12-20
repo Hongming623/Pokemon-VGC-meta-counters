@@ -29,6 +29,7 @@ from .validation import ShowdownUnavailable
 HELPER = Path(__file__).resolve().parent / "validate_sets.js"
 BATTLER = Path(__file__).resolve().parent / "simulate_battles.js"
 EXPORTER = Path(__file__).resolve().parent / "export_pokepaste.js"
+IMPORTER = Path(__file__).resolve().parent / "import_pokepaste.js"
 IV_MAX = {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}
 
 
@@ -171,6 +172,14 @@ def run_battles(sim_dir, showdown_format, teams, battles, timeout_ms):
     with ThreadPoolExecutor(max_workers=len(chunks)) as pool:
         merged = [r for part in pool.map(work, chunks) for r in part]
     return sorted(merged, key=lambda r: r["id"])
+
+
+def import_pokepaste(sim_dir, text):
+    """Sets from pokepaste text, or raises ValueError with a message for the user."""
+    result = _node(IMPORTER, sim_dir, {"text": text}, 60)
+    if "error" in result:
+        raise ValueError(result["error"])
+    return result["sets"]
 
 
 def export_pokepaste(sim_dir, teams, use_stat_points=True):

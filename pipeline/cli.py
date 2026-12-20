@@ -30,7 +30,6 @@ from .gauntlet import run_gauntlet
 from .variants import run_variants
 from .meta import build_meta, break_meta
 from .teams import export_pokepaste
-from .build_counter import OUTPUT as COUNTER_OUTPUT, build_counter_html
 from .serve import serve as serve_page
 from urllib.parse import urlparse
 
@@ -349,7 +348,6 @@ def break_meta_cmd(args) -> int:
         "seed": args.seed, "challengers": args.challengers, "games_per_opponent": args.games_per_opponent,
         "threshold_start": args.threshold_start, "threshold_step": args.threshold_step,
         "meta_pool_size": args.meta_pool_size, "target": args.target, "max_rounds": args.max_rounds,
-        "max_population": args.max_population,
         "variants_per_team": args.variants_per_team, "moves_pool": args.moves_pool, "timeout_ms": args.timeout_ms,
     }
     try:
@@ -380,17 +378,6 @@ def export_cmd(args) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n\n".join(f"### Team {n}\n{p}" for n, p in enumerate(pastes, start=1)) + "\n", encoding="utf-8")
     print(f"Wrote {len(pastes)} pokepaste teams to {out}")
-    return EXIT_OK
-
-
-def counter_html_cmd(args) -> int:
-    try:
-        embed = None if args.embed == "none" else args.embed
-        out = build_counter_html(args.simulator, Path(args.output) if args.output else COUNTER_OUTPUT, embed=embed)
-    except (ShowdownUnavailable, RuntimeError) as err:
-        logger.error("%s", err)
-        return EXIT_NO_SHOWDOWN if isinstance(err, ShowdownUnavailable) else EXIT_INCOMPLETE
-    print(f"Wrote {out}")
     return EXIT_OK
 
 
@@ -554,7 +541,6 @@ def main(argv=None) -> int:
     bk.add_argument("--threshold-step", type=float, default=0.05, help="bar rises by this much each round")
     bk.add_argument("--target", type=int, default=15, help="stop once this many teams or fewer qualify")
     bk.add_argument("--max-rounds", type=int, default=30)
-    bk.add_argument("--max-population", type=int, default=100, help="most winners whose sets are changed each round")
     bk.add_argument("--variants-per-team", type=int, default=3)
     bk.add_argument("--moves-pool", type=int, default=8)
     bk.add_argument("--timeout-ms", type=int, default=60000)
@@ -567,14 +553,7 @@ def main(argv=None) -> int:
     ex.add_argument("--output", required=True, help="text file to write")
     ex.set_defaults(func=export_cmd)
 
-    ch = sub.add_parser("counter-html", help="build counter/counter.html (offline counter generator page)")
-    ch.add_argument("--simulator", default=config.DEFAULT_SHOWDOWN_DIR)
-    ch.add_argument("--output", default=None)
-    ch.add_argument("--embed", default="regmd",
-                    help="ruleset whose saved data is built into the page as a default ('none' to skip)")
-    ch.set_defaults(func=counter_html_cmd)
-
-    sv = sub.add_parser("serve", help="run the counter page locally with Pikalytics fetch and saved data")
+    sv = sub.add_parser("serve", help="run the meta and counter page locally (Pikalytics fetch, build, counters)")
     sv.add_argument("--simulator", default=config.DEFAULT_SHOWDOWN_DIR)
     sv.add_argument("--port", type=int, default=8765)
     sv.set_defaults(func=lambda a: (serve_page(a.port, a.simulator), EXIT_OK)[1])

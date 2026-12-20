@@ -1,7 +1,7 @@
 {
   "ruleset": "regmd",
   "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
-  "meta": "repeat1",
+  "meta": "top25",
   "generated_at": "2026-12-19T21:29:01+00:00",
   "parameters": {
     "seed": 1,

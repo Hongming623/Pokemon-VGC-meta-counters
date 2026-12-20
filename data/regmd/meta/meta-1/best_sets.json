@@ -1,30 +1,154 @@
 [
   {
     "team": 1,
-    "origin": "repeat1-teams rank 8",
-    "variant": 0,
+    "origin": "meta-1-teams rank 14",
+    "variant": 1,
     "team_index": 0,
-    "winrate": 0.5808,
-    "wins": 115,
-    "losses": 83,
+    "winrate": 0.6667,
+    "wins": 132,
+    "losses": 66,
     "ties": 0,
     "games": 198,
     "pokemon": [
-      "Raichu",
+      "Rillaboom",
+      "Garchomp",
       "Primarina",
-      "Sneasler",
-      "Kingambit"
+      "Heatran"
     ],
     "sets": [
       {
-        "species": "Raichu",
-        "item": "Raichunite Y",
-        "ability": "Lightning Rod",
+        "species": "Rillaboom",
+        "item": "Assault Vest",
+        "ability": "Grassy Surge",
         "moves": [
-          "Focus Blast",
-          "Zap Cannon",
+          "Wood Hammer",
+          "U-turn",
           "Fake Out",
-          "Protect"
+          "Grassy Glide"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 32,
+          "atk": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Garchomp",
+        "item": "Life Orb",
+        "ability": "Rough Skin",
+        "moves": [
+          "Protect",
+          "Rock Slide",
+          "Stomping Tantrum",
+          "Earth Power"
+        ],
+        "nature": "Jolly",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Primarina",
+        "item": "Leftovers",
+        "ability": "Liquid Voice",
+        "moves": [
+          "Hyper Voice",
+          "Moonblast",
+          "Protect",
+          "Calm Mind"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 21,
+          "def": 24,
+          "spa": 5,
+          "spe": 16
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Heatran",
+        "item": "Shuca Berry",
+        "ability": "Flash Fire",
+        "moves": [
+          "Flash Cannon",
+          "Protect",
+          "Heat Wave",
+          "Earth Power"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spa": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "team": 2,
+    "origin": "meta-1-teams rank 6",
+    "variant": 3,
+    "team_index": 1,
+    "winrate": 0.5303,
+    "wins": 105,
+    "losses": 93,
+    "ties": 0,
+    "games": 198,
+    "pokemon": [
+      "Regidrago",
+      "Primarina",
+      "Ninetales-Alola",
+      "Garchomp"
+    ],
+    "sets": [
+      {
+        "species": "Regidrago",
+        "item": "Choice Scarf",
+        "ability": "Dragon's Maw",
+        "moves": [
+          "Dragon Pulse",
+          "Earth Power",
+          "Draco Meteor",
+          "Dragon Energy"
         ],
         "nature": "Timid",
         "evs": {
@@ -47,10 +171,10 @@
         "item": "Leftovers",
         "ability": "Liquid Voice",
         "moves": [
-          "Protect",
-          "Calm Mind",
+          "Moonblast",
+          "Haze",
           "Hyper Voice",
-          "Moonblast"
+          "Calm Mind"
         ],
         "nature": "Modest",
         "evs": {
@@ -70,14 +194,85 @@
         "level": 50
       },
       {
-        "species": "Sneasler",
-        "item": "Psychic Seed",
-        "ability": "Poison Touch",
+        "species": "Ninetales-Alola",
+        "item": "Focus Sash",
+        "ability": "Snow Warning",
         "moves": [
+          "Aurora Veil",
+          "Encore",
+          "Moonblast",
+          "Blizzard"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Garchomp",
+        "item": "Life Orb",
+        "ability": "Rough Skin",
+        "moves": [
+          "Earth Power",
+          "Stomping Tantrum",
+          "Power Gem",
+          "Earthquake"
+        ],
+        "nature": "Jolly",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "team": 3,
+    "origin": "meta-1-teams rank 12",
+    "variant": 7,
+    "team_index": 2,
+    "winrate": 0.4798,
+    "wins": 95,
+    "losses": 103,
+    "ties": 0,
+    "games": 198,
+    "pokemon": [
+      "Dondozo",
+      "Ninetales-Alola",
+      "Archaludon",
+      "Gholdengo"
+    ],
+    "sets": [
+      {
+        "species": "Dondozo",
+        "item": "Leftovers",
+        "ability": "Unaware",
+        "moves": [
+          "Earthquake",
+          "Order Up",
           "Protect",
-          "Fake Out",
-          "Close Combat",
-          "Dire Claw"
+          "Wave Crash"
         ],
         "nature": "Adamant",
         "evs": {
@@ -96,92 +291,20 @@
         "level": 50
       },
       {
-        "species": "Kingambit",
-        "item": "Chople Berry",
-        "ability": "Defiant",
+        "species": "Ninetales-Alola",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
         "moves": [
-          "Sucker Punch",
-          "Swords Dance",
-          "Low Kick",
-          "Kowtow Cleave"
+          "Blizzard",
+          "Aurora Veil",
+          "Freeze-Dry",
+          "Encore"
         ],
-        "nature": "Adamant",
+        "nature": "Timid",
         "evs": {
-          "hp": 32,
-          "atk": 32,
-          "spd": 2
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      }
-    ]
-  },
-  {
-    "team": 2,
-    "origin": "repeat1-teams rank 6",
-    "variant": 5,
-    "team_index": 1,
-    "winrate": 0.5859,
-    "wins": 116,
-    "losses": 82,
-    "ties": 0,
-    "games": 198,
-    "pokemon": [
-      "Heatran",
-      "Primarina",
-      "Archaludon",
-      "Gholdengo"
-    ],
-    "sets": [
-      {
-        "species": "Heatran",
-        "item": "Assault Vest",
-        "ability": "Flash Fire",
-        "moves": [
-          "Earth Power",
-          "Flash Cannon",
-          "Magma Storm",
-          "Heat Wave"
-        ],
-        "nature": "Modest",
-        "evs": {
-          "hp": 32,
+          "hp": 2,
           "spa": 32,
-          "spe": 2
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Primarina",
-        "item": "Life Orb",
-        "ability": "Liquid Voice",
-        "moves": [
-          "Moonblast",
-          "Haze",
-          "Aqua Jet",
-          "Hyper Voice"
-        ],
-        "nature": "Modest",
-        "evs": {
-          "hp": 21,
-          "def": 24,
-          "spa": 5,
-          "spe": 16
+          "spe": 32
         },
         "ivs": {
           "hp": 31,
@@ -195,11 +318,11 @@
       },
       {
         "species": "Archaludon",
-        "item": "Leftovers",
-        "ability": "Sturdy",
+        "item": "Assault Vest",
+        "ability": "Stamina",
         "moves": [
-          "Dragon Pulse",
           "Electro Shot",
+          "Aura Sphere",
           "Snarl",
           "Flash Cannon"
         ],
@@ -221,13 +344,13 @@
       },
       {
         "species": "Gholdengo",
-        "item": "Choice Scarf",
+        "item": "Life Orb",
         "ability": "Good as Gold",
         "moves": [
-          "Thunderbolt",
           "Make It Rain",
-          "Nasty Plot",
-          "Shadow Ball"
+          "Protect",
+          "Trick",
+          "Power Gem"
         ],
         "nature": "Modest",
         "evs": {
@@ -248,20 +371,20 @@
     ]
   },
   {
-    "team": 3,
-    "origin": "repeat1-teams rank 10",
-    "variant": 7,
-    "team_index": 2,
-    "winrate": 0.6061,
-    "wins": 120,
-    "losses": 78,
+    "team": 4,
+    "origin": "generated cycle 2",
+    "variant": 11,
+    "team_index": 3,
+    "winrate": 0.4596,
+    "wins": 91,
+    "losses": 107,
     "ties": 0,
     "games": 198,
     "pokemon": [
       "Archaludon",
-      "Heatran",
-      "Floette-Eternal",
-      "Kingambit"
+      "Gholdengo",
+      "Kingambit",
+      "Farigiraf"
     ],
     "sets": [
       {
@@ -269,10 +392,10 @@
         "item": "Assault Vest",
         "ability": "Stamina",
         "moves": [
-          "Snarl",
           "Electro Shot",
-          "Flash Cannon",
-          "Protect"
+          "Protect",
+          "Draco Meteor",
+          "Aura Sphere"
         ],
         "nature": "Modest",
         "evs": {
@@ -291,40 +414,14 @@
         "level": 50
       },
       {
-        "species": "Heatran",
-        "item": "Shuca Berry",
-        "ability": "Flash Fire",
+        "species": "Gholdengo",
+        "item": "Life Orb",
+        "ability": "Good as Gold",
         "moves": [
-          "Earth Power",
-          "Protect",
-          "Flash Cannon",
-          "Heat Wave"
-        ],
-        "nature": "Modest",
-        "evs": {
-          "hp": 32,
-          "spa": 32,
-          "spe": 2
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Floette-Eternal",
-        "item": "Floettite",
-        "ability": "Flower Veil",
-        "moves": [
-          "Protect",
-          "Draining Kiss",
-          "Moonblast",
-          "Dazzling Gleam"
+          "Shadow Ball",
+          "Make It Rain",
+          "Trick",
+          "Thunderbolt"
         ],
         "nature": "Modest",
         "evs": {
@@ -344,13 +441,13 @@
       },
       {
         "species": "Kingambit",
-        "item": "Focus Sash",
+        "item": "Occa Berry",
         "ability": "Defiant",
         "moves": [
           "Sucker Punch",
+          "Protect",
           "Iron Head",
-          "Low Kick",
-          "Protect"
+          "Kowtow Cleave"
         ],
         "nature": "Adamant",
         "evs": {
@@ -367,120 +464,22 @@
           "spe": 31
         },
         "level": 50
-      }
-    ]
-  },
-  {
-    "team": 4,
-    "origin": "generated cycle 2",
-    "variant": 9,
-    "team_index": 3,
-    "winrate": 0.6667,
-    "wins": 132,
-    "losses": 66,
-    "ties": 0,
-    "games": 198,
-    "pokemon": [
-      "Primarina",
-      "Garchomp",
-      "Heatran",
-      "Incineroar"
-    ],
-    "sets": [
+      },
       {
-        "species": "Primarina",
-        "item": "Leftovers",
-        "ability": "Liquid Voice",
+        "species": "Farigiraf",
+        "item": "Sitrus Berry",
+        "ability": "Armor Tail",
         "moves": [
-          "Calm Mind",
           "Hyper Voice",
           "Protect",
-          "Moonblast"
+          "Psychic",
+          "Helping Hand"
         ],
-        "nature": "Modest",
+        "nature": "Bold",
         "evs": {
-          "hp": 21,
-          "def": 24,
-          "spa": 5,
-          "spe": 16
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Garchomp",
-        "item": "Life Orb",
-        "ability": "Rough Skin",
-        "moves": [
-          "Draco Meteor",
-          "Stomping Tantrum",
-          "Earth Power",
-          "Dragon Claw"
-        ],
-        "nature": "Jolly",
-        "evs": {
-          "hp": 2,
-          "atk": 32,
-          "spe": 32
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Heatran",
-        "item": "Shuca Berry",
-        "ability": "Flash Fire",
-        "moves": [
-          "Heat Wave",
-          "Flash Cannon",
-          "Protect",
-          "Earth Power"
-        ],
-        "nature": "Modest",
-        "evs": {
-          "hp": 32,
-          "spa": 32,
-          "spe": 2
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Incineroar",
-        "item": "Sitrus Berry",
-        "ability": "Intimidate",
-        "moves": [
-          "Parting Shot",
-          "Flare Blitz",
-          "Snarl",
-          "Throat Chop"
-        ],
-        "nature": "Careful",
-        "evs": {
-          "hp": 32,
+          "hp": 29,
           "def": 14,
-          "spd": 20
+          "spd": 23
         },
         "ivs": {
           "hp": 31,
@@ -497,61 +496,35 @@
   {
     "team": 5,
     "origin": "generated cycle 2",
-    "variant": 13,
+    "variant": 12,
     "team_index": 4,
-    "winrate": 0.5303,
-    "wins": 105,
-    "losses": 93,
+    "winrate": 0.4949,
+    "wins": 98,
+    "losses": 100,
     "ties": 0,
     "games": 198,
     "pokemon": [
-      "Latias",
-      "Regidrago",
+      "Kingambit",
       "Heatran",
-      "Primarina"
+      "Indeedee-F",
+      "Archaludon"
     ],
     "sets": [
       {
-        "species": "Latias",
-        "item": "Latiasite",
-        "ability": "Levitate",
+        "species": "Kingambit",
+        "item": "Chople Berry",
+        "ability": "Defiant",
         "moves": [
-          "Draco Meteor",
-          "Calm Mind",
+          "Kowtow Cleave",
+          "Iron Head",
           "Protect",
-          "Mist Ball"
+          "Sucker Punch"
         ],
-        "nature": "Timid",
+        "nature": "Adamant",
         "evs": {
-          "hp": 2,
-          "spa": 32,
-          "spe": 32
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Regidrago",
-        "item": "Choice Specs",
-        "ability": "Dragon's Maw",
-        "moves": [
-          "Draco Meteor",
-          "Dragon Energy",
-          "Protect",
-          "Earth Power"
-        ],
-        "nature": "Timid",
-        "evs": {
-          "hp": 2,
-          "spa": 32,
-          "spe": 32
+          "hp": 32,
+          "atk": 32,
+          "spd": 2
         },
         "ivs": {
           "hp": 31,
@@ -565,13 +538,13 @@
       },
       {
         "species": "Heatran",
-        "item": "Heatranite",
+        "item": "Life Orb",
         "ability": "Flash Fire",
         "moves": [
-          "Protect",
           "Earth Power",
+          "Flash Cannon",
           "Heat Wave",
-          "Flash Cannon"
+          "Protect"
         ],
         "nature": "Modest",
         "evs": {
@@ -590,21 +563,46 @@
         "level": 50
       },
       {
-        "species": "Primarina",
-        "item": "Leftovers",
-        "ability": "Liquid Voice",
+        "species": "Indeedee-F",
+        "item": "Rocky Helmet",
+        "ability": "Psychic Surge",
         "moves": [
-          "Calm Mind",
-          "Hyper Voice",
-          "Moonblast",
-          "Aqua Jet"
+          "Helping Hand",
+          "Psychic",
+          "Trick Room",
+          "Protect"
+        ],
+        "nature": "Relaxed",
+        "evs": {
+          "hp": 32,
+          "def": 32,
+          "spd": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Archaludon",
+        "item": "Assault Vest",
+        "ability": "Stamina",
+        "moves": [
+          "Electro Shot",
+          "Flash Cannon",
+          "Thunderbolt",
+          "Protect"
         ],
         "nature": "Modest",
         "evs": {
-          "hp": 21,
-          "def": 24,
-          "spa": 5,
-          "spe": 16
+          "hp": 32,
+          "spd": 32,
+          "spe": 2
         },
         "ivs": {
           "hp": 31,
@@ -623,9 +621,9 @@
     "origin": "generated cycle 2",
     "variant": 17,
     "team_index": 5,
-    "winrate": 0.5758,
-    "wins": 114,
-    "losses": 84,
+    "winrate": 0.6061,
+    "wins": 120,
+    "losses": 78,
     "ties": 0,
     "games": 198,
     "pokemon": [
@@ -867,31 +865,83 @@
   {
     "team": 8,
     "origin": "generated cycle 3",
-    "variant": 22,
+    "variant": 21,
     "team_index": 7,
-    "winrate": 0.6212,
-    "wins": 123,
-    "losses": 75,
+    "winrate": 0.4747,
+    "wins": 94,
+    "losses": 104,
     "ties": 0,
     "games": 198,
     "pokemon": [
-      "Floette-Eternal",
-      "Kingambit",
-      "Primarina",
-      "Basculegion"
+      "Archaludon",
+      "Rillaboom",
+      "Latias",
+      "Sneasler"
     ],
     "sets": [
       {
-        "species": "Floette-Eternal",
-        "item": "Floettite",
-        "ability": "Flower Veil",
+        "species": "Archaludon",
+        "item": "Assault Vest",
+        "ability": "Stamina",
         "moves": [
-          "Dazzling Gleam",
-          "Light of Ruin",
-          "Draining Kiss",
-          "Protect"
+          "Aura Sphere",
+          "Flash Cannon",
+          "Snarl",
+          "Dragon Pulse"
         ],
         "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spd": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Rillaboom",
+        "item": "Occa Berry",
+        "ability": "Grassy Surge",
+        "moves": [
+          "U-turn",
+          "High Horsepower",
+          "Grassy Glide",
+          "Wood Hammer"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 32,
+          "atk": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Latias",
+        "item": "Haban Berry",
+        "ability": "Levitate",
+        "moves": [
+          "Calm Mind",
+          "Protect",
+          "Tailwind",
+          "Mist Ball"
+        ],
+        "nature": "Timid",
         "evs": {
           "hp": 2,
           "spa": 32,
@@ -908,69 +958,16 @@
         "level": 50
       },
       {
-        "species": "Kingambit",
-        "item": "Assault Vest",
-        "ability": "Defiant",
+        "species": "Sneasler",
+        "item": "White Herb",
+        "ability": "Unburden",
         "moves": [
-          "Sucker Punch",
-          "Iron Head",
-          "Kowtow Cleave",
-          "Low Kick"
+          "Close Combat",
+          "Protect",
+          "Gunk Shot",
+          "Dire Claw"
         ],
         "nature": "Adamant",
-        "evs": {
-          "hp": 32,
-          "atk": 32,
-          "spd": 2
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Primarina",
-        "item": "Leftovers",
-        "ability": "Liquid Voice",
-        "moves": [
-          "Protect",
-          "Hyper Voice",
-          "Calm Mind",
-          "Moonblast"
-        ],
-        "nature": "Modest",
-        "evs": {
-          "hp": 21,
-          "def": 24,
-          "spa": 5,
-          "spe": 16
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Basculegion",
-        "item": "Choice Scarf",
-        "ability": "Adaptability",
-        "moves": [
-          "Flip Turn",
-          "Protect",
-          "Wave Crash",
-          "Aqua Jet"
-        ],
-        "nature": "Jolly",
         "evs": {
           "hp": 2,
           "atk": 32,
@@ -991,184 +988,35 @@
   {
     "team": 9,
     "origin": "generated cycle 3",
-    "variant": 24,
+    "variant": 26,
     "team_index": 8,
-    "winrate": 0.601,
-    "wins": 119,
-    "losses": 79,
+    "winrate": 0.6465,
+    "wins": 128,
+    "losses": 70,
     "ties": 0,
     "games": 198,
     "pokemon": [
-      "Heatran",
-      "Floette-Eternal",
-      "Archaludon",
-      "Dondozo"
-    ],
-    "sets": [
-      {
-        "species": "Heatran",
-        "item": "Shuca Berry",
-        "ability": "Flash Fire",
-        "moves": [
-          "Heat Wave",
-          "Flash Cannon",
-          "Earth Power",
-          "Protect"
-        ],
-        "nature": "Modest",
-        "evs": {
-          "hp": 32,
-          "spa": 32,
-          "spe": 2
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Floette-Eternal",
-        "item": "Floettite",
-        "ability": "Flower Veil",
-        "moves": [
-          "Light of Ruin",
-          "Protect",
-          "Moonblast",
-          "Dazzling Gleam"
-        ],
-        "nature": "Modest",
-        "evs": {
-          "hp": 2,
-          "spa": 32,
-          "spe": 32
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Archaludon",
-        "item": "Leftovers",
-        "ability": "Stamina",
-        "moves": [
-          "Dragon Pulse",
-          "Electro Shot",
-          "Aura Sphere",
-          "Snarl"
-        ],
-        "nature": "Modest",
-        "evs": {
-          "hp": 32,
-          "spd": 32,
-          "spe": 2
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Dondozo",
-        "item": "Assault Vest",
-        "ability": "Water Veil",
-        "moves": [
-          "Order Up",
-          "Protect",
-          "Wave Crash",
-          "Earthquake"
-        ],
-        "nature": "Adamant",
-        "evs": {
-          "hp": 2,
-          "atk": 32,
-          "spe": 32
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      }
-    ]
-  },
-  {
-    "team": 10,
-    "origin": "generated cycle 4",
-    "variant": 27,
-    "team_index": 9,
-    "winrate": 0.5253,
-    "wins": 104,
-    "losses": 94,
-    "ties": 0,
-    "games": 198,
-    "pokemon": [
-      "Archaludon",
-      "Rillaboom",
+      "Kingambit",
       "Primarina",
-      "Latias"
+      "Latias",
+      "Gholdengo"
     ],
     "sets": [
       {
-        "species": "Archaludon",
-        "item": "Leftovers",
-        "ability": "Stamina",
-        "moves": [
-          "Snarl",
-          "Electro Shot",
-          "Dragon Pulse",
-          "Flash Cannon"
-        ],
-        "nature": "Modest",
-        "evs": {
-          "hp": 32,
-          "spd": 32,
-          "spe": 2
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Rillaboom",
+        "species": "Kingambit",
         "item": "Assault Vest",
-        "ability": "Grassy Surge",
+        "ability": "Defiant",
         "moves": [
-          "Fake Out",
-          "Wood Hammer",
-          "U-turn",
-          "High Horsepower"
+          "Sucker Punch",
+          "Kowtow Cleave",
+          "Iron Head",
+          "Swords Dance"
         ],
         "nature": "Adamant",
         "evs": {
           "hp": 32,
           "atk": 32,
-          "spe": 2
+          "spd": 2
         },
         "ivs": {
           "hp": 31,
@@ -1182,13 +1030,13 @@
       },
       {
         "species": "Primarina",
-        "item": "Sitrus Berry",
+        "item": "Leftovers",
         "ability": "Liquid Voice",
         "moves": [
-          "Protect",
+          "Calm Mind",
           "Hyper Voice",
           "Moonblast",
-          "Calm Mind"
+          "Protect"
         ],
         "nature": "Modest",
         "evs": {
@@ -1209,15 +1057,41 @@
       },
       {
         "species": "Latias",
-        "item": "Latiasite",
+        "item": "Haban Berry",
         "ability": "Levitate",
         "moves": [
-          "Calm Mind",
-          "Protect",
+          "Draco Meteor",
+          "Recover",
           "Dragon Pulse",
-          "Recover"
+          "Calm Mind"
         ],
         "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Gholdengo",
+        "item": "Choice Specs",
+        "ability": "Good as Gold",
+        "moves": [
+          "Shadow Ball",
+          "Nasty Plot",
+          "Protect",
+          "Make It Rain"
+        ],
+        "nature": "Modest",
         "evs": {
           "hp": 2,
           "spa": 32,
@@ -1236,108 +1110,30 @@
     ]
   },
   {
-    "team": 11,
+    "team": 10,
     "origin": "generated cycle 4",
-    "variant": 32,
-    "team_index": 10,
-    "winrate": 0.4293,
-    "wins": 85,
-    "losses": 113,
+    "variant": 28,
+    "team_index": 9,
+    "winrate": 0.697,
+    "wins": 138,
+    "losses": 60,
     "ties": 0,
     "games": 198,
     "pokemon": [
-      "Kingambit",
-      "Regieleki",
+      "Gholdengo",
       "Archaludon",
-      "Gholdengo"
+      "Primarina",
+      "Basculegion"
     ],
     "sets": [
       {
-        "species": "Kingambit",
-        "item": "Life Orb",
-        "ability": "Defiant",
-        "moves": [
-          "Low Kick",
-          "Protect",
-          "Kowtow Cleave",
-          "Sucker Punch"
-        ],
-        "nature": "Adamant",
-        "evs": {
-          "hp": 32,
-          "atk": 32,
-          "spd": 2
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Regieleki",
-        "item": "Light Clay",
-        "ability": "Transistor",
-        "moves": [
-          "Thunderbolt",
-          "Volt Switch",
-          "Electroweb",
-          "Thunder Cage"
-        ],
-        "nature": "Timid",
-        "evs": {
-          "hp": 2,
-          "spa": 32,
-          "spe": 32
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
-        "species": "Archaludon",
-        "item": "Leftovers",
-        "ability": "Stamina",
-        "moves": [
-          "Flash Cannon",
-          "Aura Sphere",
-          "Thunderbolt",
-          "Snarl"
-        ],
-        "nature": "Modest",
-        "evs": {
-          "hp": 32,
-          "spd": 32,
-          "spe": 2
-        },
-        "ivs": {
-          "hp": 31,
-          "atk": 31,
-          "def": 31,
-          "spa": 31,
-          "spd": 31,
-          "spe": 31
-        },
-        "level": 50
-      },
-      {
         "species": "Gholdengo",
-        "item": "Metal Coat",
+        "item": "Life Orb",
         "ability": "Good as Gold",
         "moves": [
+          "Make It Rain",
+          "Dazzling Gleam",
           "Protect",
-          "Shadow Ball",
-          "Trick",
           "Nasty Plot"
         ],
         "nature": "Modest",
@@ -1355,35 +1151,16 @@
           "spe": 31
         },
         "level": 50
-      }
-    ]
-  },
-  {
-    "team": 12,
-    "origin": "generated cycle 4",
-    "variant": 34,
-    "team_index": 11,
-    "winrate": 0.6061,
-    "wins": 120,
-    "losses": 78,
-    "ties": 0,
-    "games": 198,
-    "pokemon": [
-      "Archaludon",
-      "Primarina",
-      "Ninetales-Alola",
-      "Regidrago"
-    ],
-    "sets": [
+      },
       {
         "species": "Archaludon",
         "item": "Assault Vest",
         "ability": "Stamina",
         "moves": [
-          "Electro Shot",
+          "Snarl",
+          "Aura Sphere",
           "Flash Cannon",
-          "Dragon Pulse",
-          "Snarl"
+          "Electro Shot"
         ],
         "nature": "Modest",
         "evs": {
@@ -1403,13 +1180,13 @@
       },
       {
         "species": "Primarina",
-        "item": "Leftovers",
+        "item": "Sitrus Berry",
         "ability": "Liquid Voice",
         "moves": [
           "Hyper Voice",
           "Protect",
-          "Calm Mind",
-          "Moonblast"
+          "Moonblast",
+          "Haze"
         ],
         "nature": "Modest",
         "evs": {
@@ -1429,16 +1206,87 @@
         "level": 50
       },
       {
-        "species": "Ninetales-Alola",
-        "item": "Light Clay",
-        "ability": "Snow Warning",
+        "species": "Basculegion",
+        "item": "Choice Band",
+        "ability": "Adaptability",
         "moves": [
-          "Encore",
-          "Moonblast",
-          "Icy Wind",
-          "Blizzard"
+          "Wave Crash",
+          "Last Respects",
+          "Aqua Jet",
+          "Flip Turn"
         ],
-        "nature": "Timid",
+        "nature": "Jolly",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "team": 11,
+    "origin": "generated cycle 4",
+    "variant": 31,
+    "team_index": 10,
+    "winrate": 0.6263,
+    "wins": 124,
+    "losses": 74,
+    "ties": 0,
+    "games": 198,
+    "pokemon": [
+      "Archaludon",
+      "Pelipper",
+      "Regidrago",
+      "Primarina"
+    ],
+    "sets": [
+      {
+        "species": "Archaludon",
+        "item": "Assault Vest",
+        "ability": "Stamina",
+        "moves": [
+          "Electro Shot",
+          "Dragon Pulse",
+          "Protect",
+          "Snarl"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spd": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Pelipper",
+        "item": "Sitrus Berry",
+        "ability": "Drizzle",
+        "moves": [
+          "Protect",
+          "Tailwind",
+          "Weather Ball",
+          "Wide Guard"
+        ],
+        "nature": "Modest",
         "evs": {
           "hp": 2,
           "spa": 32,
@@ -1459,9 +1307,9 @@
         "item": "Life Orb",
         "ability": "Dragon's Maw",
         "moves": [
-          "Draco Meteor",
-          "Earth Power",
+          "Dragon Energy",
           "Dragon Pulse",
+          "Earth Power",
           "Protect"
         ],
         "nature": "Timid",
@@ -1479,7 +1327,284 @@
           "spe": 31
         },
         "level": 50
+      },
+      {
+        "species": "Primarina",
+        "item": "Leftovers",
+        "ability": "Liquid Voice",
+        "moves": [
+          "Protect",
+          "Calm Mind",
+          "Haze",
+          "Moonblast"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 21,
+          "def": 24,
+          "spa": 5,
+          "spe": 16
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
       }
     ]
+  },
+  {
+    "team": 12,
+    "origin": "generated cycle 4",
+    "variant": 33,
+    "team_index": 11,
+    "winrate": 0.5505,
+    "wins": 109,
+    "losses": 89,
+    "ties": 0,
+    "games": 198,
+    "pokemon": [
+      "Garchomp",
+      "Pelipper",
+      "Sneasler",
+      "Archaludon"
+    ],
+    "sets": [
+      {
+        "species": "Garchomp",
+        "item": "Garchompite Z",
+        "ability": "Rough Skin",
+        "moves": [
+          "Rock Slide",
+          "Stomping Tantrum",
+          "Earthquake",
+          "Dragon Claw"
+        ],
+        "nature": "Jolly",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Pelipper",
+        "item": "Sitrus Berry",
+        "ability": "Drizzle",
+        "moves": [
+          "Protect",
+          "Wide Guard",
+          "Tailwind",
+          "Ice Beam"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Sneasler",
+        "item": "White Herb",
+        "ability": "Unburden",
+        "moves": [
+          "Protect",
+          "Dire Claw",
+          "Close Combat",
+          "Rock Slide"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      },
+      {
+        "species": "Archaludon",
+        "item": "Assault Vest",
+        "ability": "Stamina",
+        "moves": [
+          "Flash Cannon",
+          "Electro Shot",
+          "Dragon Pulse",
+          "Protect"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 32,
+          "spd": 32,
+          "spe": 2
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 50
+      }
+    ]
+  },
+  {
+    "sets": [
+      {
+        "species": "Annihilape",
+        "item": "Leftovers",
+        "ability": "Defiant",
+        "moves": [
+          "Drain Punch",
+          "Rage Fist",
+          "Bulk Up",
+          "Protect"
+        ],
+        "nature": "Careful",
+        "evs": {
+          "hp": 25,
+          "atk": 6,
+          "def": 1,
+          "spa": 0,
+          "spd": 13,
+          "spe": 21
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 100
+      },
+      {
+        "species": "Rillaboom",
+        "item": "Assault Vest",
+        "ability": "Grassy Surge",
+        "moves": [
+          "Wood Hammer",
+          "Grassy Glide",
+          "High Horsepower",
+          "Fake Out"
+        ],
+        "nature": "Adamant",
+        "evs": {
+          "hp": 32,
+          "atk": 15,
+          "def": 0,
+          "spa": 0,
+          "spd": 19,
+          "spe": 0
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 100
+      },
+      {
+        "species": "Ninetales-Alola",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "moves": [
+          "Blizzard",
+          "Aurora Veil",
+          "Encore",
+          "Protect"
+        ],
+        "nature": "Timid",
+        "evs": {
+          "hp": 2,
+          "atk": 0,
+          "def": 0,
+          "spa": 32,
+          "spd": 0,
+          "spe": 32
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 100
+      },
+      {
+        "species": "Heatran",
+        "item": "Shuca Berry",
+        "ability": "Flash Fire",
+        "moves": [
+          "Heat Wave",
+          "Earth Power",
+          "Power Gem",
+          "Protect"
+        ],
+        "nature": "Modest",
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "level": 100
+      }
+    ],
+    "pokemon": [
+      "Annihilape",
+      "Rillaboom",
+      "Ninetales-Alola",
+      "Heatran"
+    ],
+    "source": "pasted"
   }
 ]

@@ -134,6 +134,29 @@ def battle_vs_meta(sim_dir, fmt, challengers, meta_sets, games, rng, timeout_ms)
     return rec, battles, results
 
 
+GOOD_COUNTER = 0.55  # above this win rate: a good counter
+
+
+def counter_label(winrate):
+    if winrate is None:
+        return "No games"
+    return "Good counter" if winrate > GOOD_COUNTER else "Not a good counter"
+
+
+def test_counters(data_dir: Path, sim_dir: str, showdown_format: str, meta_name: str, teams: list,
+                  games: int, seed: int, timeout_ms: int = 60000) -> list:
+    """Play each team `games` times against each meta team and return its record and label."""
+    meta = json.loads((data_dir / "meta" / meta_name / "best_sets.json").read_text(encoding="utf-8"))
+    meta_sets = [m["sets"] for m in meta]
+    rng = random.Random(seed)
+    rec, _, _ = battle_vs_meta(sim_dir, showdown_format, teams, meta_sets, games, rng, timeout_ms)
+    out = []
+    for n, r in enumerate(rec, start=1):
+        out.append({"team": n, "wins": r["wins"], "losses": r["losses"], "ties": r["ties"],
+                    "games": r["games"], "winrate": r["winrate"], "label": counter_label(r["winrate"])})
+    return out
+
+
 def break_meta(ruleset, data_dir: Path, sim_dir: str, meta_name: str, name: str, params: dict, log) -> dict:
     out = data_dir / "breaks" / name
     out.mkdir(parents=True, exist_ok=True)
@@ -177,24 +200,27 @@ def break_meta(ruleset, data_dir: Path, sim_dir: str, meta_name: str, name: str,
         log(f"Round {rnd} (win rate >= {threshold:.0%}): {len(winners)} of {len(population)} challengers qualify")
 
         if len(winners) <= params["target"]:
-            final = [population[i] for i in ranked]
+            final = [(population[i], rec[i]) for i in ranked]
             stop_reason = f"{len(winners)} teams at or above {threshold:.0%} (target {params['target']} or fewer)"
             break
         if rnd == params["max_rounds"]:
-            final = [population[i] for i in ranked]
+            final = [(population[i], rec[i]) for i in ranked]
             stop_reason = "max rounds reached"
             break
-        # Change the sets of the best winners (capped so the next round stays a manageable size).
+        # Every team that won changes its sets for the next round.
         next_population = []
-        for i in ranked[: params["max_population"]]:
+        for i in ranked:
             next_population.extend(make_variants(population[i], by_species, rng, params["variants_per_team"],
                                                  sim_dir, ruleset.showdown_format))
         population = next_population
-        log(f"Round {rnd + 1}: {len(population)} variant teams from the top {min(len(ranked), params['max_population'])} winners")
+        log(f"Round {rnd + 1}: {len(population)} variant teams from {len(ranked)} winners")
 
     kept_detail = []
-    for n, team in enumerate(final, start=1):
-        kept_detail.append({"rank": n, "pokemon": [s["species"] for s in team], "sets": team})
+    final = final[: params["target"]]  # the requested number of counter teams, best first
+    for n, (team, r) in enumerate(final, start=1):
+        kept_detail.append({"rank": n, "pokemon": [s["species"] for s in team], "sets": team,
+                            "winrate": r["winrate"], "wins": r["wins"], "losses": r["losses"],
+                            "ties": r["ties"], "games": r["games"]})
     manifest = {
         "ruleset": ruleset.id, "format": ruleset.showdown_format, "meta": meta_name,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -204,3 +230,36 @@ def break_meta(ruleset, data_dir: Path, sim_dir: str, meta_name: str, name: str,
     (out / "final_teams.json").write_text(json.dumps(kept_detail, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return manifest
+
+
+def add_teams(target_dir: Path, source_dir: Path, source_name: str, kind: str) -> int:
+    """Add a saved run's teams to an existing meta ("meta") or counter run ("breaks").
+
+    Teams are added only if their sets are not already in the target (exact match), in
+    the order they were saved. Win rates from different runs are not comparable, so
+    added teams keep the win rate from their own run and are not re-ranked.
+    Returns the number of teams added.
+    """
+    fname = "best_sets.json" if kind == "meta" else "final_teams.json"
+    target_file, source_file = target_dir / fname, source_dir / fname
+    target = json.loads(target_file.read_text(encoding="utf-8"))
+    source = json.loads(source_file.read_text(encoding="utf-8"))
+    seen = {json.dumps(e["sets"], sort_keys=True) for e in target}
+    added = 0
+    for entry in source:
+        key = json.dumps(entry["sets"], sort_keys=True)
+        if key in seen:
+            continue
+        seen.add(key)
+        target.append({**entry, "source": source_name})
+        added += 1
+    if kind == "breaks":
+        for n, entry in enumerate(target, start=1):
+            entry["rank"] = n
+    target_file.write_text(json.dumps(target, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    manifest_file = target_dir / "manifest.json"
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    manifest.setdefault("added_runs", []).append({"run": source_name, "teams_added": added,
+                                                  "added_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    manifest_file.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return added
