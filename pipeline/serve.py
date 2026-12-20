@@ -74,6 +74,9 @@ def _start_job(label: str, fn):
     return job_id
 
 
+# Meta size limit: counters come from the Pokemon ranked below it, and the data has the top 50.
+MAX_META_POOL = 30
+
 SPRITE_DIR = config.ROOT / "sprites" / "champions"   # Champions front sprites, named by species (see sprites/README.md)
 SPRITE_NAME_RE = re.compile(r"^[a-z0-9_\-]+\.png$")
 
@@ -519,7 +522,7 @@ def make_handler(simulator: str):
                     body = _read_json_body(self)
                     if url.path == "/api/build-meta":
                         name = _optional_name(body, "name") or _free_name(ruleset.output_dir, "meta", "meta")
-                        pool = _int(body, "pool_size", 25, 5, 50)
+                        pool = _int(body, "pool_size", 25, 5, MAX_META_POOL)
                         params = {
                             "seed": _int(body, "seed", 1, 0, 10**9), "meta_pool_size": pool,
                             "generation_teams": _int(body, "generation_teams", 100, 50, 5000),
@@ -556,7 +559,7 @@ def make_handler(simulator: str):
                             return _json(self, 400, {"error": f"No saved meta named {meta}. Build it first."})
                         params = {
                             "seed": _int(body, "seed", 1, 0, 10**9),
-                            "meta_pool_size": _int(body, "meta_pool_size", 25, 5, 49),
+                            "meta_pool_size": _int(body, "meta_pool_size", 25, 5, MAX_META_POOL),
                             "challengers": _int(body, "challengers", 100, 50, 5000),
                             "games_per_opponent": _int(body, "games_per_opponent", 4, 1, 20),
                             "threshold_start": _float(body, "threshold_start", 0.55, 0.0, 1.0),

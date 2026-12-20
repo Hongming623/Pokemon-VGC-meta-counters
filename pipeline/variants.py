@@ -48,9 +48,8 @@ def make_variants(team, pool_by_species, rng, count, sim_dir, showdown_format, a
         for variant, problems in zip(batch, results):
             if problems is None and len(out) < count:
                 out.append(variant)
-    if len(out) < count:
-        raise RuntimeError(f"Only {len(out)} legal variants found for a team; needed {count}.")
-    return out
+    # Fewer variants than asked for is fine; with none, the team keeps its own set.
+    return out or [team]
 
 
 def load_top_builds(data_dir: Path, pool, k: int = 3):
@@ -102,9 +101,9 @@ def make_variants_from_builds(team, builds_by_species, sim_dir, showdown_format,
             seen.add(_signature(variant))
             batch.append(variant)
     if not batch:
-        return []
+        return [team]
     results = _node(HELPER, sim_dir, {"format": showdown_format, "teams": batch}, 600)["teams"]
-    return [v for v, problems in zip(batch, results) if problems is None]
+    return [v for v, problems in zip(batch, results) if problems is None] or [team]
 
 
 def run_variants(ruleset, data_dir: Path, sim_dir: str, out_dir: Path, params: dict, log) -> dict:

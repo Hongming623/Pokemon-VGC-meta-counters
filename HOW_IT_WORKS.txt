@@ -40,7 +40,8 @@ THE PIECES
 WHAT HAPPENS WHEN YOU BUILD A META
 ----------------------------------
 1. The top N Pokemon are read from the saved usage data (N = "Pokemon to use",
-   default 25).
+   default 25, at most 30). Counters come from the Pokemon ranked below N,
+   up to the top 50 in the saved data.
 2. 100 random 4-Pokemon teams are generated using each Pokemon's common moves,
    items and natures. Each team must pass the simulator's legality check.
 3. Each team plays random battles. Duplicates (teams with the same Pokemon)

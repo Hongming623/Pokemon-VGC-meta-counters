@@ -76,7 +76,7 @@ The page has three steps. Each one can be repeated.
    - **Add teams from pokepaste** adds teams that you upload as a `.txt` file or paste one at a time. Each team needs 4 Pokémon and must be legal. A file can hold several teams, separated by lines that start with `###`.
    - **Advanced settings** hold the less common options. The defaults are fine for most uses.
 2. **Step 2 · Counter teams.** Finds teams that beat the current meta. The win-rate bar starts at 55% and rises 10 points each round.
-   - **Find counters** creates a new counter run. **Add counters** adds to the run for the current meta. **Regenerate counters** repeats the search with a new random seed.
+   - **Find counters** creates a new counter run. **Add counters** adds to the run for the current meta. Each search uses a new random seed (shown in Advanced settings).
 3. **Step 3 · Test a team.** Upload your team as a pokepaste (one team or a file of several). Each team plays 10 games against every meta team. A win rate above 55% is a *good counter*.
 
 Results appear on three tabs: **Meta teams**, **Counter teams** and **Team test**. On **Meta teams**, the chips show the Pokémon that appear most often. On **Counter teams**, every team includes at least one Pokémon outside the meta (ranked below the meta's cutoff); those are highlighted with their rank. Sprites come from `sprites/`. If that folder is missing, the page still works, just without images.

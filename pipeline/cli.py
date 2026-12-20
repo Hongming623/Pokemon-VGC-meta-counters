@@ -380,6 +380,9 @@ def variants_cmd(args) -> int:
 
 
 def build_meta_cmd(args) -> int:
+    if args.pool_size > 30:
+        print("The meta can use at most the top 30 Pokemon (counters need the ones ranked below it).")
+        return EXIT_USAGE
     ruleset = _load(args)
     if ruleset is None:
         return EXIT_USAGE
@@ -401,6 +404,9 @@ def build_meta_cmd(args) -> int:
 
 
 def break_meta_cmd(args) -> int:
+    if args.meta_pool_size > 30:
+        print("The meta can use at most the top 30 Pokemon (counters need the ones ranked below it).")
+        return EXIT_USAGE
     ruleset = _load(args)
     if ruleset is None:
         return EXIT_USAGE
@@ -594,7 +600,7 @@ def main(argv=None) -> int:
     bm.add_argument("--simulator", default=config.DEFAULT_SHOWDOWN_DIR)
     bm.add_argument("--name", required=True, help="meta name; outputs go under meta/<name>/")
     bm.add_argument("--seed", type=int, default=1)
-    bm.add_argument("--pool-size", type=int, default=25, help="meta pool: top N ladder Pokemon")
+    bm.add_argument("--pool-size", type=int, default=25, help="meta pool: top N ladder Pokemon (at most 30)")
     bm.add_argument("--generation-teams", type=int, default=500)
     bm.add_argument("--generation-battles", type=int, default=10)
     bm.add_argument("--gauntlet-games-per-pair", type=int, default=10)
@@ -610,7 +616,7 @@ def main(argv=None) -> int:
     bk.add_argument("--meta", required=True, help="meta name from build-meta")
     bk.add_argument("--name", default=None, help="output name under breaks/")
     bk.add_argument("--seed", type=int, default=1)
-    bk.add_argument("--meta-pool-size", type=int, default=25, help="must match the meta's pool size; challengers use Pokemon ranked beyond it")
+    bk.add_argument("--meta-pool-size", type=int, default=25, help="must match the meta's pool size (at most 30); challengers use Pokemon ranked beyond it")
     bk.add_argument("--challengers", type=int, default=500)
     bk.add_argument("--games-per-opponent", type=int, default=4, help="games against each meta team")
     bk.add_argument("--threshold-start", type=float, default=0.5, help="round 1 win-rate bar (0.5 = winning record)")

@@ -83,7 +83,7 @@
       <h2>Step 1 · Meta teams</h2>
       <label>Pokémon to use
         <small>Teams are built from the most-used Pokémon, top N first.</small>
-        <input type="number" id="poolSize" value="25" min="5" max="50">
+        <input type="number" id="poolSize" value="25" min="5" max="30">
       </label>
       <label>Number of teams
         <input type="number" id="metaTeams" value="12" min="1" max="50">
@@ -142,7 +142,6 @@
 
     <section class="panel off" id="counterPanel">
       <h2>Step 2 · Counter teams</h2>
-      <p class="sub" id="counterSub">Needs a meta from step 1.</p>
       <label>Number of teams
         <input type="number" id="target" value="5" min="1" max="100">
       </label>
@@ -150,7 +149,6 @@
         <button id="newCounterBtn">Find counters</button>
         <button class="secondary" id="addCounterBtn">Add counters</button>
       </div>
-      <button class="secondary wide" id="regenCounterBtn">Regenerate counters</button>
       <details>
         <summary>Advanced settings</summary>
         <div class="grid2">
@@ -254,14 +252,10 @@
     $("discardMetaBtn").disabled = busy;
     $("addPasteBtn").disabled = busy || !meta;
     $("newCounterBtn").disabled = busy || !meta;
-    $("regenCounterBtn").disabled = busy || !meta;
     $("addCounterBtn").disabled = busy || !selectedCounter();
     $("fetchBtn").disabled = busy;
     $("counterPanel").classList.toggle("off", !meta);
     if (cand) $("candidateText").textContent = `New meta, not saved yet: ${cand.count} teams from the top ${cand.pool} Pokémon. Save it to make it current, or discard it. The current meta is unchanged until you save.`;
-    $("counterSub").textContent = meta
-      ? `Finds teams that beat the current meta (top ${meta.pool}). Counter teams use Pokémon ranked ${meta.pool + 1} and below.${cand ? " A new meta is waiting to be saved; counters use the current meta until you save it." : ""}`
-      : "Needs a meta from step 1.";
   }
   function setBusy(on) { busy = on; updateButtons(); }
 
@@ -286,7 +280,7 @@
       rulesets = (await api("/api/rulesets")).rulesets;
     } catch (err) {
       setStatus("dataStatus", "Not connected. Start the server with: python3 -m pipeline serve", true);
-      ["newMetaBtn", "addMetaBtn", "regenMetaBtn", "newCounterBtn", "addCounterBtn", "regenCounterBtn", "fetchBtn"].forEach(id => $(id).disabled = true);
+      ["newMetaBtn", "addMetaBtn", "regenMetaBtn", "newCounterBtn", "addCounterBtn", "fetchBtn"].forEach(id => $(id).disabled = true);
       return;
     }
     $("ruleset").value = rulesets[0].id;
@@ -352,9 +346,14 @@
   $("regenMetaBtn").addEventListener("click", () => {
     const seed = randomSeed();
     $("seed").value = seed;
-    buildMeta(metaBody(currentMeta().pool, seed), { candidate: true });
+    buildMeta(metaBody(numOf("poolSize"), seed), { candidate: true });
   });
   $("addMetaBtn").addEventListener("click", () => {
+    // Adding teams keeps the current meta's Pokémon, so the size must match it.
+    if (numOf("poolSize") !== currentMeta().pool) {
+      setStatus("metaStatus", `Add teams uses the current meta's top ${currentMeta().pool}. To add with top ${numOf("poolSize")}, use Regenerate meta and save it.`, true);
+      return;
+    }
     const seed = randomSeed();
     $("seed").value = seed;
     buildMeta(metaBody(currentMeta().pool, seed), { add_to: currentMeta().name });
@@ -457,10 +456,8 @@
         tab = "breaks"; setTab();
       });
   }
+  // Each Find uses a new random seed (shown in Advanced settings and saved with the run).
   $("newCounterBtn").addEventListener("click", () => {
-    findCounters(counterBody(currentMeta(), numOf("cSeed")), false);
-  });
-  $("regenCounterBtn").addEventListener("click", () => {
     const seed = randomSeed();
     $("cSeed").value = seed;
     findCounters(counterBody(currentMeta(), seed), false);
@@ -521,7 +518,8 @@
     // Counter teams: no "appears most often" view; highlight the Pokemon outside the meta instead.
     const isCounter = kind === "breaks";
     const common = isCounter ? [] : commonPokemon(body.teams);
-    const cutoff = body.meta_pool_size;
+    // Labels follow the current saved meta's size, so they change when the meta is regenerated.
+    const cutoff = isCounter && currentMeta() ? currentMeta().pool : body.meta_pool_size;
     const rankOf = (sp) => (body.pool_rank || {})[sp];
     const outsideMeta = (sp) => isCounter && rankOf(sp) != null && cutoff != null && rankOf(sp) > cutoff;
     const commonBlock = common.length
@@ -539,7 +537,7 @@
         const nonMeta = outsideMeta(s.species);
         const cls = nonMeta ? " nonmeta" : isHot ? " hot" : "";
         return `<div class="member${cls}">
-          ${nonMeta ? `<span class="tag">#${rankOf(s.species)} · not in meta</span>` : isHot ? `<span class="tag">in ${n[1]} teams</span>` : ""}
+          ${!nonMeta && isHot ? `<span class="tag">in ${n[1]} teams</span>` : ""}
           <b>${spriteImg(s.species)}${esc(s.species)}</b>
           <div>${esc(s.item || "no item")} · ${esc(s.ability || "")}</div>
           <div>${s.moves.map(esc).join(" / ")}</div>
