@@ -15,7 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const root = path.resolve(process.argv[2] || '/Users/hongmingweiming/Downloads/pokemon-showdown-master');
+const root = path.resolve(process.argv[2] || process.env.SHOWDOWN_DIR || path.join(__dirname, 'simulator'));
 const dist = path.join(root, 'dist');
 const formatName = '[Gen 9 Champions] VGC 2026 Reg M-D';
 

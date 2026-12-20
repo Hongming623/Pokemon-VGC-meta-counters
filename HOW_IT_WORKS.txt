@@ -77,50 +77,21 @@ UPLOADING YOUR OWN TEAMS
 
 HOW TO GET IT RUNNING
 ---------------------
-You need:
-  - Python 3.9 or later
-  - Node.js 22 or later (24 recommended). Check with: node -v
-  - A copy of Pokemon Showdown (the simulator). The default path in setup.sh
-    is /Users/hongmingweiming/Downloads/pokemon-showdown-master. If yours is
-    somewhere else, set SHOWDOWN_DIR to its path.
+The step-by-step version is in README.md ("Quick start"). In short:
 
-Steps (run these in the project folder, in Terminal):
+  1. Install Python 3.9+, Node.js 22+ and Git.
+  2. Download the project:
+       git clone https://github.com/Hongming623/Pokemon-VGC-meta-counters.git
+       cd Pokemon-VGC-meta-counters
+  3. Set up the simulator (once): bash setup.sh
+     This downloads Pokemon Showdown into simulator/ and builds it.
+  4. Start the page: python3 -m pipeline serve
+     Then open http://127.0.0.1:8765/ in a browser.
+  5. Press Ctrl+C in that window to stop the server.
 
-  1. Prepare the simulator (once):
-       bash setup.sh
-     or, for another location:
-       bash setup.sh /path/to/pokemon-showdown-master
-
-  2. Load the usage data (once, and again whenever you want fresh data):
-       python3 -m pipeline refresh --ruleset regmd
-     This takes about 5 minutes for a full pull from Pikalytics. Add
-     --max-age 0 to ignore the cache. Add --offline to use only saved data.
-
-  3. Start the page:
-       python3 -m pipeline serve
-     Then open the address it prints, usually http://127.0.0.1:8765/.
-     The server only accepts connections from this computer.
-
-  4. In the page:
-       - Build meta (Step 1), then Save as current meta.
-       - Find counters (Step 2).
-       - Upload teams to test them (Step 3).
-
-  To stop the server, press Ctrl+C in its Terminal window.
-
-  The pinned copy (committed to git):
-       python3 -m pipeline pin --ruleset regmd
-     This saves the current usage data into data/pinned/regmd/. Refresh never
-     changes that folder. If a format has no live data, the server restores it
-     from the pinned copy when it starts. To restore it by hand:
-       python3 -m pipeline use-pinned --ruleset regmd
-
-  Keeping a copy in case Pikalytics is down:
-       python3 -m pipeline snapshot
-     This saves the raw Pikalytics pages and the usage data into
-     data/snapshots/pikalytics-<date>/. The snapshot folder is git-ignored
-     (it is Pikalytics content). SNAPSHOT.txt in it shows how to rebuild the
-     data from the copy with no network access.
+The usage data is already saved in the project (data/pinned/). Press
+"Update usage data" on the page, or run
+python3 -m pipeline refresh --ruleset regmd, to fetch fresh data.
 
 
 RUNNING FROM THE COMMAND LINE

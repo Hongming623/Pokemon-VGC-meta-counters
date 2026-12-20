@@ -1,3 +1,7 @@
+# This folder
+
+Only the Champions front sprites are kept here (`champions/`, normal, not shiny). The page and server never use any other sprites, so the rest were removed to keep the repository small. The naming notes below describe the full set and still apply to the files kept.
+
 
 # Filenames
 

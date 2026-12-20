@@ -3,6 +3,9 @@ __pycache__/
 data/cache/
 # Pikalytics snapshots: third-party content, kept local only.
 data/snapshots/
+
+# Pokemon Showdown checkout, downloaded by setup.sh
+/simulator
 *.tmp
 
 # Bulky intermediates: regenerated exactly from the same seed and parameters.

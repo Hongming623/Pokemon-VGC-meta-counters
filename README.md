@@ -2,28 +2,59 @@
 
 Finds strong VGC teams for Pokémon Champions formats (Reg M-D and Reg M-C). It uses Pikalytics usage data, builds teams, battles them in a local copy of Pokémon Showdown, and shows the results in a web page. Teams can be checked and added by hand. For a plain-language explanation, see [HOW_IT_WORKS.txt](HOW_IT_WORKS.txt).
 
-## Quick start
+## Quick start (step by step)
 
-You need **Python 3.9+** and **Node.js 22+** (24 recommended; check with `node -v`).
+Works on macOS, Linux, and Windows (on Windows, use Git Bash or WSL for the `bash` commands).
+
+**1. Install the tools you need**
+
+- **Python 3.9 or newer.** Check with `python3 --version` (on Windows, `python --version`). Download from https://www.python.org/downloads/ if missing.
+- **Node.js 22 or newer** (24 recommended). Check with `node -v`. Download from https://nodejs.org/ if missing.
+- **Git.** Check with `git --version`. Download from https://git-scm.com/ if missing.
+
+**2. Download this project**
 
 ```bash
-# 1. Get a copy of Pokémon Showdown (the battle simulator) and build it.
-#    The default location is /Users/hongmingweiming/Downloads/pokemon-showdown-master.
-#    For another location, pass its path or set SHOWDOWN_DIR:
-bash setup.sh /path/to/pokemon-showdown-master
-export SHOWDOWN_DIR=/path/to/pokemon-showdown-master    # optional, if not the default
+git clone https://github.com/Hongming623/Pokemon-VGC-meta-counters.git
+cd Pokemon-VGC-meta-counters
+```
 
-# 2. Get the usage data from Pikalytics (about 5 minutes the first time).
-#    A pinned copy is already committed in data/pinned/, so this step is optional.
-python3 -m pipeline refresh --ruleset regmd
+(Or, on the GitHub page, click **Code > Download ZIP**, unzip it, and open a terminal in that folder.)
 
-# 3. Start the web page.
+**3. Set up the battle simulator (once, takes a few minutes)**
+
+```bash
+bash setup.sh
+```
+
+This downloads Pokémon Showdown into a folder called `simulator/` inside the project and builds it. If you already have a copy of Pokémon Showdown somewhere else, run `bash setup.sh /path/to/that/folder` instead. You can also set the environment variable `SHOWDOWN_DIR` to that folder.
+
+**4. Start the server**
+
+```bash
 python3 -m pipeline serve
 ```
 
-Then open **http://127.0.0.1:8765/** in a browser. The server only accepts connections from this computer. Stop it with Ctrl+C.
+Leave this window open. It prints an address, which is **http://127.0.0.1:8765/**.
 
-If the page says "Not connected", the server is not running. Start it with step 3 again.
+**5. Open the page**
+
+Open http://127.0.0.1:8765/ in your browser. The page starts with the saved meta and usage data, so you can use it straight away. To stop the server, press Ctrl+C in its window.
+
+**Optional: refresh the usage data** from Pikalytics (takes about 5 minutes, and needs the internet):
+
+```bash
+python3 -m pipeline refresh --ruleset regmd
+```
+
+Or press **Update usage data** on the page.
+
+**If something goes wrong**
+
+- `python3: command not found`: try `python` instead, or install Python from python.org.
+- "Not connected" on the page: the server is not running. Go back to step 4.
+- "Simulator build not found": run step 3 again.
+- Anything else: the **Troubleshooting** section below and `HOW_IT_WORKS.txt` cover more cases.
 
 ## Using the web page
 

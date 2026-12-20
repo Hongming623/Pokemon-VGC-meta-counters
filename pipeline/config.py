@@ -23,6 +23,4 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / "data" / "cache"
 
 # Local Pokemon Showdown checkout (run setup.sh first). Override with SHOWDOWN_DIR.
-DEFAULT_SHOWDOWN_DIR = os.environ.get(
-    "SHOWDOWN_DIR", "/Users/hongmingweiming/Downloads/pokemon-showdown-master"
-)
+DEFAULT_SHOWDOWN_DIR = os.environ.get("SHOWDOWN_DIR", str(ROOT / "simulator"))

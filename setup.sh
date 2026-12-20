@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Prepares the Pokemon Showdown simulator so battles can run.
-# Usage: ./setup.sh [path-to-pokemon-showdown-folder]
+# Usage: bash setup.sh [path-to-pokemon-showdown-folder]
+#   With no path, uses $SHOWDOWN_DIR, or the folder "simulator" inside this project.
+#   If that folder does not exist yet, it is downloaded there with git.
 set -euo pipefail
 
-ROOT="${1:-/Users/hongmingweiming/Downloads/pokemon-showdown-master}"
+PROJECT="$(cd "$(dirname "$0")" && pwd)"
+ROOT="${1:-${SHOWDOWN_DIR:-$PROJECT/simulator}}"
 
 if ! command -v node >/dev/null 2>&1; then
   echo "Node.js is not installed. Install Node 22+ (recommended 24) from https://nodejs.org or run: brew install node"
@@ -19,6 +22,17 @@ fi
 if ! command -v npm >/dev/null 2>&1; then
   echo "npm not found. It normally ships with Node; reinstall Node."
   exit 1
+fi
+
+if [ ! -d "$ROOT" ]; then
+  if ! command -v git >/dev/null 2>&1; then
+    echo "The simulator folder $ROOT does not exist and git is not installed."
+    echo "Download Pokemon Showdown from https://github.com/smogon/pokemon-showdown (Code > Download ZIP),"
+    echo "unzip it, and run: bash setup.sh /path/to/that/folder"
+    exit 1
+  fi
+  echo "Downloading Pokemon Showdown into $ROOT ..."
+  git clone --depth 1 https://github.com/smogon/pokemon-showdown.git "$ROOT"
 fi
 
 cd "$ROOT"
