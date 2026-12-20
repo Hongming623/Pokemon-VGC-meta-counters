@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "pipeline_version": "0.1.0",
+  "ruleset": "regmd",
+  "generated_at": "2026-12-20T00:16:15+00:00",
+  "retrieval_date": "2026-12-19",
+  "pages_fetched_between": {
+    "earliest": "2026-12-19T19:56:18+00:00",
+    "latest": "2026-12-19T20:00:38+00:00"
+  },
+  "regulation": {
+    "code": "M-D",
+    "name": "Regulation Set M-D",
+    "format_code": "gen9championsvgc2026regmd",
+    "format_name": "Pokemon Champions VGC 2026 Regulation Set M-D",
+    "game": "Pokemon Champions"
+  },
+  "sources": [
+    {
+      "source_id": "showdown_ladder",
+      "name": "Pikalytics - Pokemon Showdown battle usage",
+      "output_file": "showdown_ladder.json",
+      "data_updated": "2026-12-18",
+      "rating_cutoff": null,
+      "rating_cutoff_note": "Not published by Pikalytics on the AI Markdown endpoints."
+    },
+    {
+      "source_id": "tournament",
+      "name": "Pikalytics - tournament team sheets",
+      "output_file": "tournament.json",
+      "data_updated": "2026-12-18",
+      "rating_cutoff": null,
+      "rating_cutoff_note": "Pikalytics samples about the last two weeks of qualifying tournaments above a minimum size threshold. The threshold is not published."
+    },
+    {
+      "source_id": "ingame_ranked",
+      "name": "Pikalytics - in-game ranked data",
+      "output_file": "ingame_ranked.json",
+      "data_updated": "2026-12-18",
+      "rating_cutoff": null,
+      "rating_cutoff_note": "Not published by Pikalytics."
+    }
+  ],
+  "attribution": "Data from Pikalytics (https://www.pikalytics.com). Credit Pikalytics when you publish these figures.",
+  "access": {
+    "endpoints": [
+      "/ai/pokedex/gen9championsvgc2026regmd",
+      "ladder detail pages (linked from the overview)",
+      "/ai-sitemap.xml",
+      "/ai/builds/{slug}"
+    ],
+    "requests_per_second": 1,
+    "cache_max_age_seconds": 86400,
+    "cloudflare_challenges": "Stop the run. Not solved or bypassed."
+  },
+  "validation": {
+    "engine": "Pokemon Showdown 0.11.11 (local checkout)",
+    "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+    "level": 50,
+    "checks": [
+      "species name resolution (National Dex number, form, Mega form, aliases)",
+      "item existence and Mega stone mapping",
+      "nature existence",
+      "move learnability by species",
+      "ability legality by species (Mega abilities accepted through their Mega form)",
+      "full-set legality of tournament builds (Stat Points excluded, since builds do not publish them)"
+    ],
+    "counts": {
+      "showdown_ladder_pokemon": 50,
+      "showdown_ladder_detail_pages": 50,
+      "showdown_ladder_moves_flagged_illegal": 0,
+      "showdown_ladder_abilities_flagged_illegal": 0,
+      "tournament_pokemon": 207,
+      "tournament_builds": 1551,
+      "tournament_builds_heading_unresolved": 2,
+      "tournament_builds_full_set_flagged_illegal": 15,
+      "tournament_moves_flagged_illegal": 16,
+      "ingame_ranked_pokemon": 50
+    }
+  },
+  "fetch": {
+    "network_requests": 0,
+    "cache_hits": 259,
+    "errors": []
+  }
+}

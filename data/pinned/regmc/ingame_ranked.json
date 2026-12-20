@@ -1,0 +1,11 @@
+{
+  "source_id": "ingame_ranked",
+  "source_name": "Pikalytics - in-game ranked data",
+  "format_code": "gen9championsvgc2026regmc",
+  "regulation": "M-C",
+  "retrieved_at": "2026-12-19T20:05:45+00:00",
+  "rating_cutoff": null,
+  "rating_cutoff_note": "Not published by Pikalytics.",
+  "note": "Only the top nature and top Stat Point spread are published for each Pokemon.",
+  "pokemon": []
+}

@@ -24,6 +24,23 @@ This reuses cached Pikalytics pages younger than 24 hours. For a full fresh pull
 
 Requirements: Python 3.9+, Node.js, and the Showdown checkout from `setup.sh`. If the checkout is elsewhere, set `SHOWDOWN_DIR=/path/to/pokemon-showdown-master`.
 
+### Pinned copy (committed)
+
+```bash
+python3 -m pipeline pin --ruleset regmd     # save the current usage data to data/pinned/regmd/
+python3 -m pipeline use-pinned --ruleset regmd
+```
+
+`data/pinned/<ruleset>/` holds the derived datasets (usage, tournament builds, ranked natures) as committed JSON. Refresh never writes there. When the server starts and a format has no live data, it restores that format from its pinned copy. Only the derived datasets are pinned; raw Pikalytics pages stay out of git.
+
+### Keep a snapshot (when Pikalytics is down)
+
+```bash
+python3 -m pipeline snapshot
+```
+
+Copies the raw Pikalytics pages (`data/cache/`) and the usage datasets into `data/snapshots/pikalytics-<date>/`. To rebuild from a snapshot with no network access, run `refresh --offline --cache-dir <snapshot>/cache` (the exact command is in the snapshot's `SNAPSHOT.txt`). Snapshots are git-ignored.
+
 ### Add a new ruleset
 
 1. **Find the two names.** The Pikalytics format code is in the URL, e.g. `.../ai/pokedex/gen9championsvgc2026regmc`. The Showdown format name is the exact string in the Showdown checkout, e.g. `[Gen 9 Champions] VGC 2026 Reg M-C`. To list the Showdown names:

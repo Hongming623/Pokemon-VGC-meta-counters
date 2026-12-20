@@ -1,9 +1,9 @@
 """Set variants for kept teams: each team gets alternative sets, played against each other.
 
-For every kept team and every Pokemon on it, a variant re-draws the moves and the item from
-that Pokemon's published Pikalytics lists (weighted by usage). Ability, nature and Stat
-Points stay as in the original set: Pikalytics publishes only the top nature and top
-spread, so there is no published alternative to draw from.
+For meta teams, variant k gives each Pokemon its k-th top standard Pikalytics build (item, ability
+and moves). Where a ruleset has no tournament builds, a variant instead re-draws the moves and item
+from that Pokemon's usage-weighted Pikalytics lists. Nature and Stat Points always stay as in the
+original set, since Pikalytics publishes only the top nature and top spread.
 
 Round robin: every variant plays every variant of every other team, `games_per_pair`
 times, sides alternating. A variant's win rate is wins / games. Each team keeps its best
@@ -53,6 +53,60 @@ def make_variants(team, pool_by_species, rng, count, sim_dir, showdown_format, a
     return out
 
 
+def load_top_builds(data_dir: Path, pool, k: int = 3):
+    """The top `k` standard Pikalytics builds (item, ability, moves) for each pool Pokemon, keyed by species.
+
+    Only builds Pikalytics marks as standard and whose full set is legal are used. Returns {} when the
+    ruleset has no tournament data (then the meta falls back to random sets).
+    """
+    path = data_dir / "tournament.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not data.get("available"):
+        return {}
+    by_name = {e["pokemon"]["name"]: e for e in data.get("pokemon", [])}
+    out = {}
+    for p in pool:
+        entry = by_name.get(p["name"])
+        if not entry:
+            continue
+        builds = [b for b in entry.get("builds", [])
+                  if b.get("category") == "standard" and b.get("full_set_legal")
+                  and b.get("item_legal", True) and len(b.get("moves", [])) == 4]
+        builds.sort(key=lambda b: b.get("number", 0))
+        if builds:
+            out[p["species"]] = [{"item": b["item"], "ability": b["ability"],
+                                  "moves": [m["name"] for m in b["moves"]]} for b in builds[:k]]
+    return out
+
+
+def make_variants_from_builds(team, builds_by_species, sim_dir, showdown_format, count=3):
+    """Variant k gives every Pokemon its k-th top build (or its last one if it has fewer).
+
+    Nature and Stat Points stay as in the team's set. Variants that are illegal or duplicates are dropped,
+    so a team can end up with fewer than `count` variants.
+    """
+    seen = {_signature(team)}
+    batch = []
+    for k in range(count):
+        variant = []
+        for s in team:
+            blist = builds_by_species.get(s["species"])
+            if blist:
+                b = blist[min(k, len(blist) - 1)]
+                variant.append({**s, "item": b["item"], "ability": b["ability"], "moves": list(b["moves"])})
+            else:
+                variant.append(s)
+        if _signature(variant) not in seen:
+            seen.add(_signature(variant))
+            batch.append(variant)
+    if not batch:
+        return []
+    results = _node(HELPER, sim_dir, {"format": showdown_format, "teams": batch}, 600)["teams"]
+    return [v for v, problems in zip(batch, results) if problems is None]
+
+
 def run_variants(ruleset, data_dir: Path, sim_dir: str, out_dir: Path, params: dict, log) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(params["seed"])
@@ -64,12 +118,20 @@ def run_variants(ruleset, data_dir: Path, sim_dir: str, out_dir: Path, params: d
         raise RuntimeError(f"Pokemon not in the usable pool, so no alternatives can be drawn: {missing}")
 
     teams = [t["sets"] for t in source]
+    builds = load_top_builds(data_dir, pool, params["variants_per_team"]) if params.get("use_top_builds") else {}
+    set_source = "top Pikalytics builds" if builds else "random draws from the Pikalytics lists"
+    if params.get("use_top_builds") and not builds:
+        log("No Pikalytics builds for this ruleset; using random draws instead")
     variants, owner = [], []
     for ti, team in enumerate(teams):
-        for v in make_variants(team, pool_by_species, rng, params["variants_per_team"], sim_dir, ruleset.showdown_format):
+        if builds:
+            new = make_variants_from_builds(team, builds, sim_dir, ruleset.showdown_format, params["variants_per_team"])
+        else:
+            new = make_variants(team, pool_by_species, rng, params["variants_per_team"], sim_dir, ruleset.showdown_format)
+        for v in new:
             variants.append(v)
             owner.append(ti)
-    log(f"Variants: {len(variants)} ({params['variants_per_team']} per team) from {len(teams)} teams")
+    log(f"Variants: {len(variants)} from {len(teams)} teams, sets from {set_source}")
 
     battles = []
     for a in range(len(variants)):
@@ -123,8 +185,10 @@ def run_variants(ruleset, data_dir: Path, sim_dir: str, out_dir: Path, params: d
         "parameters": params, "teams": len(teams), "variants": len(variants),
         "battles": len(battles), "battle_outcomes": {k: sum(1 for r in results if r["winner"] == k)
                                                      for k in {r["winner"] for r in results}},
+        "set_source": set_source,
         "note": ("Nature and Stat Points are kept from the original set: Pikalytics publishes only the top "
-                 "nature and top spread. Ability is kept too. Win rate = wins / games in the round robin."),
+                 "nature and top spread. With top builds, item, ability and moves come from the build; "
+                 "otherwise ability is kept. Win rate = wins / games in the round robin."),
     }
     files = {
         "manifest.json": manifest,

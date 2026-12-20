@@ -47,8 +47,9 @@ WHAT HAPPENS WHEN YOU BUILD A META
    are removed, and the best ones are kept.
 4. A round robin between the kept teams picks the top teams, which are
    repeated until the target number (default 12) is reached.
-5. Each meta team tries 3 alternative sets (moves, items). The best set for
-   each team is kept.
+5. Each meta team is tried with the top 3 Pikalytics builds for its Pokemon
+   (item, ability, moves). The best of these sets is kept for each team.
+   Nature and Stat Points stay as they were.
 6. The result is saved as a CANDIDATE. It only becomes the current meta when
    you press "Save as current meta". "Discard" throws the candidate away.
    "Clear meta" deletes the current meta.
@@ -106,6 +107,20 @@ Steps (run these in the project folder, in Terminal):
        - Upload teams to test them (Step 3).
 
   To stop the server, press Ctrl+C in its Terminal window.
+
+  The pinned copy (committed to git):
+       python3 -m pipeline pin --ruleset regmd
+     This saves the current usage data into data/pinned/regmd/. Refresh never
+     changes that folder. If a format has no live data, the server restores it
+     from the pinned copy when it starts. To restore it by hand:
+       python3 -m pipeline use-pinned --ruleset regmd
+
+  Keeping a copy in case Pikalytics is down:
+       python3 -m pipeline snapshot
+     This saves the raw Pikalytics pages and the usage data into
+     data/snapshots/pikalytics-<date>/. The snapshot folder is git-ignored
+     (it is Pikalytics content). SNAPSHOT.txt in it shows how to rebuild the
+     data from the copy with no network access.
 
 
 RUNNING FROM THE COMMAND LINE

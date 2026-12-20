@@ -47,6 +47,7 @@ def build_meta(ruleset, data_dir: Path, sim_dir: str, name: str, params: dict, l
 
     log(f"[3/3] variants: {params['variants_per_team']} per team, {params['variants_games_per_pair']} games per pair")
     _, best = run_variants(ruleset, data_dir, sim_dir, data_dir / "variants" / name, {
+        "use_top_builds": True,
         **base, "teams_file": str(data_dir / "gauntlet" / name / "final_teams.json"),
         "variants_per_team": params["variants_per_team"], "games_per_pair": params["variants_games_per_pair"],
         "seed": s,

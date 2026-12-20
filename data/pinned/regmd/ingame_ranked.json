@@ -1,0 +1,1466 @@
+{
+  "source_id": "ingame_ranked",
+  "source_name": "Pikalytics - in-game ranked data",
+  "format_code": "gen9championsvgc2026regmd",
+  "regulation": "M-D",
+  "retrieved_at": "2026-12-19T20:00:38+00:00",
+  "rating_cutoff": null,
+  "rating_cutoff_note": "Not published by Pikalytics.",
+  "note": "Only the top nature and top Stat Point spread are published for each Pokemon.",
+  "pokemon": [
+    {
+      "pokemon": {
+        "name": "Rillaboom",
+        "resolved": true,
+        "showdown_name": "Rillaboom",
+        "national_dex": 812,
+        "base_species": "Rillaboom",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Rillaboom",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 89.3,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 32 Atk / 2 Spe",
+        "stats": {
+          "hp": 32,
+          "atk": 32,
+          "spe": 2
+        },
+        "percent": 7.2
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Sneasler",
+        "resolved": true,
+        "showdown_name": "Sneasler",
+        "national_dex": 903,
+        "base_species": "Sneasler",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Sneasler",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 71.6,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 37.5
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Heatran",
+        "resolved": true,
+        "showdown_name": "Heatran",
+        "national_dex": 485,
+        "base_species": "Heatran",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Heatran",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 84.5,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 32 SpA / 2 Spe",
+        "stats": {
+          "hp": 32,
+          "spa": 32,
+          "spe": 2
+        },
+        "percent": 11.2
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Basculegion",
+        "resolved": true,
+        "showdown_name": "Basculegion",
+        "national_dex": 902,
+        "base_species": "Basculegion",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Basculegion",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Jolly",
+        "percent": 49.4,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 31.0
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Incineroar",
+        "resolved": true,
+        "showdown_name": "Incineroar",
+        "national_dex": 727,
+        "base_species": "Incineroar",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Incineroar",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Careful",
+        "percent": 36.6,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 14 Def / 20 SpD",
+        "stats": {
+          "hp": 32,
+          "def": 14,
+          "spd": 20
+        },
+        "percent": 11.6
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Regidrago",
+        "resolved": true,
+        "showdown_name": "Regidrago",
+        "national_dex": 895,
+        "base_species": "Regidrago",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Regidrago",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 62.1,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 51.6
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Whimsicott",
+        "resolved": true,
+        "showdown_name": "Whimsicott",
+        "national_dex": 547,
+        "base_species": "Whimsicott",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Whimsicott",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 83.2,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 63.2
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Garchomp",
+        "resolved": true,
+        "showdown_name": "Garchomp",
+        "national_dex": 445,
+        "base_species": "Garchomp",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Garchomp",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Jolly",
+        "percent": 38.6,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 32.1
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Froslass",
+        "resolved": true,
+        "showdown_name": "Froslass",
+        "national_dex": 478,
+        "base_species": "Froslass",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Froslass",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 74.5,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 24.5
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Regieleki",
+        "resolved": true,
+        "showdown_name": "Regieleki",
+        "national_dex": 894,
+        "base_species": "Regieleki",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Regieleki",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 59.7,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 69.6
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Raichu",
+        "resolved": true,
+        "showdown_name": "Raichu",
+        "national_dex": 26,
+        "base_species": "Raichu",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Raichu",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 78.2,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 17.4
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Salamence",
+        "resolved": true,
+        "showdown_name": "Salamence",
+        "national_dex": 373,
+        "base_species": "Salamence",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Salamence",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 60.5,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 34.5
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Primarina",
+        "resolved": true,
+        "showdown_name": "Primarina",
+        "national_dex": 730,
+        "base_species": "Primarina",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Primarina",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 81.6,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "21 HP / 24 Def / 5 SpA / 16 Spe",
+        "stats": {
+          "hp": 21,
+          "def": 24,
+          "spa": 5,
+          "spe": 16
+        },
+        "percent": 8.8
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Kingambit",
+        "resolved": true,
+        "showdown_name": "Kingambit",
+        "national_dex": 983,
+        "base_species": "Kingambit",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Kingambit",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 86.3,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 32 Atk / 2 SpD",
+        "stats": {
+          "hp": 32,
+          "atk": 32,
+          "spd": 2
+        },
+        "percent": 18.0
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Floette-Eternal",
+        "resolved": true,
+        "showdown_name": "Floette-Eternal",
+        "national_dex": 670,
+        "base_species": "Floette",
+        "form": "Eternal",
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Floette-Eternal",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 83.0,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 13.9
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Charizard",
+        "resolved": true,
+        "showdown_name": "Charizard",
+        "national_dex": 6,
+        "base_species": "Charizard",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Charizard",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 69.7,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 22.5
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Gholdengo",
+        "resolved": true,
+        "showdown_name": "Gholdengo",
+        "national_dex": 1000,
+        "base_species": "Gholdengo",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Gholdengo",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 72.7,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 24.2
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Farigiraf",
+        "resolved": true,
+        "showdown_name": "Farigiraf",
+        "national_dex": 981,
+        "base_species": "Farigiraf",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Farigiraf",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Bold",
+        "percent": 27.3,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "29 HP / 14 Def / 23 SpD",
+        "stats": {
+          "hp": 29,
+          "def": 14,
+          "spd": 23
+        },
+        "percent": 6.3
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Indeedee-F",
+        "resolved": true,
+        "showdown_name": "Indeedee-F",
+        "national_dex": 876,
+        "base_species": "Indeedee",
+        "form": "F",
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Indeedee-F",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Relaxed",
+        "percent": 45.5,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 32 Def / 2 SpD",
+        "stats": {
+          "hp": 32,
+          "def": 32,
+          "spd": 2
+        },
+        "percent": 61.6
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Archaludon",
+        "resolved": true,
+        "showdown_name": "Archaludon",
+        "national_dex": 1018,
+        "base_species": "Archaludon",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Archaludon",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 45.8,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 32 SpD / 2 Spe",
+        "stats": {
+          "hp": 32,
+          "spd": 32,
+          "spe": 2
+        },
+        "percent": 4.0
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Staraptor",
+        "resolved": true,
+        "showdown_name": "Staraptor",
+        "national_dex": 398,
+        "base_species": "Staraptor",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Staraptor",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Jolly",
+        "percent": 78.7,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 16.3
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Pelipper",
+        "resolved": true,
+        "showdown_name": "Pelipper",
+        "national_dex": 279,
+        "base_species": "Pelipper",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Pelipper",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 45.7,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 27.5
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Ninetales-Alola",
+        "resolved": true,
+        "showdown_name": "Ninetales-Alola",
+        "national_dex": 38,
+        "base_species": "Ninetales",
+        "form": "Alola",
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Ninetales-Alola",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 87.0,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 23.8
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Latias",
+        "resolved": true,
+        "showdown_name": "Latias",
+        "national_dex": 380,
+        "base_species": "Latias",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Latias",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 73.6,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 17.6
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Dondozo",
+        "resolved": true,
+        "showdown_name": "Dondozo",
+        "national_dex": 977,
+        "base_species": "Dondozo",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Dondozo",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 57.3,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 10.0
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Grimmsnarl",
+        "resolved": true,
+        "showdown_name": "Grimmsnarl",
+        "national_dex": 861,
+        "base_species": "Grimmsnarl",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Grimmsnarl",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Careful",
+        "percent": 43.6,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 19 Def / 15 SpD",
+        "stats": {
+          "hp": 32,
+          "def": 19,
+          "spd": 15
+        },
+        "percent": 15.3
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Tatsugiri",
+        "resolved": true,
+        "showdown_name": "Tatsugiri",
+        "national_dex": 978,
+        "base_species": "Tatsugiri",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Tatsugiri",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 50.6,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 46.7
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Sylveon",
+        "resolved": true,
+        "showdown_name": "Sylveon",
+        "national_dex": 700,
+        "base_species": "Sylveon",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Sylveon",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 75.1,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 2 Def / 32 SpA",
+        "stats": {
+          "hp": 32,
+          "def": 2,
+          "spa": 32
+        },
+        "percent": 14.7
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Gengar",
+        "resolved": true,
+        "showdown_name": "Gengar",
+        "national_dex": 94,
+        "base_species": "Gengar",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Gengar",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 60.8,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 22.9
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Sinistcha",
+        "resolved": true,
+        "showdown_name": "Sinistcha",
+        "national_dex": 1013,
+        "base_species": "Sinistcha",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Sinistcha",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Bold",
+        "percent": 48.3,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 14 Def / 20 SpD",
+        "stats": {
+          "hp": 32,
+          "def": 14,
+          "spd": 20
+        },
+        "percent": 14.2
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Metagross",
+        "resolved": true,
+        "showdown_name": "Metagross",
+        "national_dex": 376,
+        "base_species": "Metagross",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Metagross",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 57.2,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 26.0
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Golisopod",
+        "resolved": true,
+        "showdown_name": "Golisopod",
+        "national_dex": 768,
+        "base_species": "Golisopod",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Golisopod",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 67.0,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 32 Atk / 2 SpD",
+        "stats": {
+          "hp": 32,
+          "atk": 32,
+          "spd": 2
+        },
+        "percent": 38.6
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Milotic",
+        "resolved": true,
+        "showdown_name": "Milotic",
+        "national_dex": 350,
+        "base_species": "Milotic",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Milotic",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Calm",
+        "percent": 37.8,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe",
+        "stats": {
+          "hp": 32,
+          "def": 17,
+          "spa": 8,
+          "spd": 5,
+          "spe": 4
+        },
+        "percent": 9.0
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Latios",
+        "resolved": true,
+        "showdown_name": "Latios",
+        "national_dex": 381,
+        "base_species": "Latios",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Latios",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 79.3,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 69.3
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Glimmora",
+        "resolved": true,
+        "showdown_name": "Glimmora",
+        "national_dex": 970,
+        "base_species": "Glimmora",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Glimmora",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 50.2,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 31.2
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Tyranitar",
+        "resolved": true,
+        "showdown_name": "Tyranitar",
+        "national_dex": 248,
+        "base_species": "Tyranitar",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Tyranitar",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 45.5,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "18 HP / 16 Atk / 32 Spe",
+        "stats": {
+          "hp": 18,
+          "atk": 16,
+          "spe": 32
+        },
+        "percent": 17.0
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Armarouge",
+        "resolved": true,
+        "showdown_name": "Armarouge",
+        "national_dex": 936,
+        "base_species": "Armarouge",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Armarouge",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 62.5,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 37.2
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Gardevoir",
+        "resolved": true,
+        "showdown_name": "Gardevoir",
+        "national_dex": 282,
+        "base_species": "Gardevoir",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Gardevoir",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 67.4,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 29.3
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Camerupt",
+        "resolved": true,
+        "showdown_name": "Camerupt",
+        "national_dex": 323,
+        "base_species": "Camerupt",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Camerupt",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Quiet",
+        "percent": 90.7,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 2 Def / 32 SpA",
+        "stats": {
+          "hp": 32,
+          "def": 2,
+          "spa": 32
+        },
+        "percent": 53.8
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Excadrill",
+        "resolved": true,
+        "showdown_name": "Excadrill",
+        "national_dex": 530,
+        "base_species": "Excadrill",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Excadrill",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 67.7,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 54.8
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Terrakion",
+        "resolved": true,
+        "showdown_name": "Terrakion",
+        "national_dex": 639,
+        "base_species": "Terrakion",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Terrakion",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Jolly",
+        "percent": 77.2,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 64.1
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Zangoose",
+        "resolved": true,
+        "showdown_name": "Zangoose",
+        "national_dex": 335,
+        "base_species": "Zangoose",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Zangoose",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 47.9,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 36.5
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Talonflame",
+        "resolved": true,
+        "showdown_name": "Talonflame",
+        "national_dex": 663,
+        "base_species": "Talonflame",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Talonflame",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Jolly",
+        "percent": 74.4,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 57.0
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Annihilape",
+        "resolved": true,
+        "showdown_name": "Annihilape",
+        "national_dex": 979,
+        "base_species": "Annihilape",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Annihilape",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 50.4,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "29 HP / 1 Atk / 30 SpD / 6 Spe",
+        "stats": {
+          "hp": 29,
+          "atk": 1,
+          "spd": 30,
+          "spe": 6
+        },
+        "percent": 14.7
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Arcanine-Hisui",
+        "resolved": true,
+        "showdown_name": "Arcanine-Hisui",
+        "national_dex": 59,
+        "base_species": "Arcanine",
+        "form": "Hisui",
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Arcanine-Hisui",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Jolly",
+        "percent": 49.7,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 50.5
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Venusaur",
+        "resolved": true,
+        "showdown_name": "Venusaur",
+        "national_dex": 3,
+        "base_species": "Venusaur",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Venusaur",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 68.9,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 27.1
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Dragonite",
+        "resolved": true,
+        "showdown_name": "Dragonite",
+        "national_dex": 149,
+        "base_species": "Dragonite",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Dragonite",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 41.3,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 20.4
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Delphox",
+        "resolved": true,
+        "showdown_name": "Delphox",
+        "national_dex": 655,
+        "base_species": "Delphox",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Delphox",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Timid",
+        "percent": 81.9,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 SpA / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "spa": 32,
+          "spe": 32
+        },
+        "percent": 31.7
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Swampert",
+        "resolved": true,
+        "showdown_name": "Swampert",
+        "national_dex": 260,
+        "base_species": "Swampert",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Swampert",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Adamant",
+        "percent": 81.8,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "2 HP / 32 Atk / 32 Spe",
+        "stats": {
+          "hp": 2,
+          "atk": 32,
+          "spe": 32
+        },
+        "percent": 27.2
+      }
+    },
+    {
+      "pokemon": {
+        "name": "Politoed",
+        "resolved": true,
+        "showdown_name": "Politoed",
+        "national_dex": 186,
+        "base_species": "Politoed",
+        "form": null,
+        "is_mega": false,
+        "mega_stone": null,
+        "team_species": "Politoed",
+        "name_differs_from_showdown": false
+      },
+      "captured": "2026-12-18",
+      "top_nature": {
+        "name": "Modest",
+        "percent": 36.2,
+        "legal": true
+      },
+      "top_stat_points": {
+        "spread": "32 HP / 2 Def / 32 SpA",
+        "stats": {
+          "hp": 32,
+          "def": 2,
+          "spa": 32
+        },
+        "percent": 12.1
+      }
+    }
+  ]
+}

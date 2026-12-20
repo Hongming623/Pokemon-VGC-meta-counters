@@ -76,12 +76,76 @@ def _load(args):
         return None
 
 
+def _cache_dir(args):
+    value = getattr(args, "cache_dir", None)
+    return Path(value) if value else config.CACHE_DIR
+
+
+def pin_cmd(args) -> int:
+    from .pinned import pin
+    if _load(args) is None:
+        return EXIT_USAGE
+    try:
+        out = pin(args.ruleset)
+    except FileNotFoundError as err:
+        print(err)
+        return EXIT_INCOMPLETE
+    print(f"Pinned {args.ruleset} to {out}")
+    return EXIT_OK
+
+
+def use_pinned_cmd(args) -> int:
+    from .pinned import restore_pinned, has_pinned
+    if _load(args) is None:
+        return EXIT_USAGE
+    if not has_pinned(args.ruleset):
+        print(f"No pinned copy for {args.ruleset}. Run: python3 -m pipeline pin --ruleset {args.ruleset}")
+        return EXIT_INCOMPLETE
+    restore_pinned(args.ruleset, force=True)
+    print(f"Restored the pinned {args.ruleset} data into data/{args.ruleset}/")
+    return EXIT_OK
+
+
+def snapshot_cmd(args) -> int:
+    """Copy the raw Pikalytics pages and the derived datasets into a dated folder, so the project
+    still works if Pikalytics is down. Snapshots are git-ignored (they are Pikalytics content)."""
+    import shutil
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    target = config.ROOT / "data" / "snapshots" / f"pikalytics-{stamp}"
+    cache_out = target / "cache"
+    cache_out.mkdir(parents=True)
+    pages = 0
+    for f in config.CACHE_DIR.glob("*.json"):
+        shutil.copy2(f, cache_out / f.name)
+        pages += 1
+    datasets = []
+    for rs in ["regmd", "regmc"]:
+        src = config.ROOT / "data" / rs
+        if not src.exists():
+            continue
+        out = target / "data" / rs
+        out.mkdir(parents=True)
+        for name in ["showdown_ladder.json", "tournament.json", "ingame_ranked.json", "manifest.json"]:
+            if (src / name).exists():
+                shutil.copy2(src / name, out / name)
+                datasets.append(f"{rs}/{name}")
+    (target / "SNAPSHOT.txt").write_text(
+        f"Pikalytics snapshot taken {datetime.now(timezone.utc).isoformat(timespec='seconds')}\n"
+        f"Raw pages: {pages} (in cache/)\n"
+        f"Datasets: {', '.join(datasets)}\n\n"
+        "To rebuild from this snapshot without network access:\n"
+        f"  python3 -m pipeline refresh --ruleset regmd --offline --cache-dir {cache_out}\n",
+        encoding="utf-8")
+    print(f"Saved {pages} pages and {len(datasets)} datasets to {target}")
+    return EXIT_OK
+
+
 def refresh(args) -> int:
     ruleset = _load(args)
     if ruleset is None:
         return EXIT_USAGE
     built_at = datetime.now(timezone.utc)
-    client = CachedClient(max_age=args.max_age, offline=args.offline)
+    client = CachedClient(max_age=args.max_age, offline=args.offline, cache_dir=_cache_dir(args))
     errors: list = []
 
     try:
@@ -427,7 +491,7 @@ def check_ruleset_cmd(args) -> int:
     except ShowdownUnavailable as err:
         ok = False
         print(f"[FAIL] Showdown format check: {err}")
-    client = CachedClient(max_age=args.max_age, offline=args.offline)
+    client = CachedClient(max_age=args.max_age, offline=args.offline, cache_dir=_cache_dir(args))
     try:
         md = client.get(ruleset.overview_path)
         if md is None:
@@ -458,6 +522,8 @@ def main(argv=None) -> int:
         p.add_argument("--max-age", type=float, default=config.DEFAULT_MAX_AGE_SECONDS,
                        help="reuse cached pages younger than this many seconds (default 86400; 0 = fetch all)")
         p.add_argument("--offline", action="store_true", help="use cached pages only, no network")
+        p.add_argument("--cache-dir", default=None,
+                       help="read and write raw pages here (e.g. a snapshot's cache folder) instead of data/cache")
 
     ref = sub.add_parser("refresh", help="fetch Pikalytics, validate, and rewrite data/<ruleset>/")
     add_common(ref)
@@ -467,6 +533,16 @@ def main(argv=None) -> int:
     ref.set_defaults(func=refresh)
 
     sub.add_parser("rulesets", help="list rulesets").set_defaults(func=rulesets_cmd)
+
+    pin_p = sub.add_parser("pin", help="save the current derived Pikalytics data as the committed pinned copy")
+    pin_p.add_argument("--ruleset", required=True)
+    pin_p.set_defaults(func=pin_cmd)
+    up = sub.add_parser("use-pinned", help="restore data/<ruleset>/ from the pinned copy")
+    up.add_argument("--ruleset", required=True)
+    up.set_defaults(func=use_pinned_cmd)
+
+    snap = sub.add_parser("snapshot", help="save a copy of the Pikalytics pages and datasets (for when Pikalytics is down)")
+    snap.set_defaults(func=snapshot_cmd)
 
     mk = sub.add_parser("make-teams", help="random teams from the top Pokemon, battled and ranked")
     mk.add_argument("--ruleset", required=True)

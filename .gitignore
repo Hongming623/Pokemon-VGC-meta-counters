@@ -1,6 +1,8 @@
 __pycache__/
 *.pyc
 data/cache/
+# Pikalytics snapshots: third-party content, kept local only.
+data/snapshots/
 *.tmp
 
 # Bulky intermediates: regenerated exactly from the same seed and parameters.

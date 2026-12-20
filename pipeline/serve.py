@@ -528,6 +528,12 @@ def make_handler(simulator: str):
 
 
 def serve(port: int, simulator: str) -> None:
+    # If a ruleset has no live data yet, use its committed pinned copy so the page still works.
+    from .pinned import restore_pinned
+    from .rulesets import list_rulesets as _ids
+    for rid in _ids():
+        if restore_pinned(rid):
+            print(f"Using the pinned {rid} Pikalytics data (data/pinned/{rid}/).")
     server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(simulator))
     print(f"Meta and counter page: http://127.0.0.1:{port}/  (Ctrl-C to stop)")
     try:
