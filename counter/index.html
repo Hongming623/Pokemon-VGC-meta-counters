@@ -55,6 +55,9 @@
   .empty { color:var(--muted); }
   .hint { color:var(--muted); font-size:12px; }
   .hidden { display:none !important; }
+  img.sprite { width:40px; height:40px; vertical-align:middle; margin-right:4px; image-rendering:auto; }
+  .chip img.sprite { width:24px; height:24px; margin-right:2px; }
+  table.test img.sprite { width:32px; height:32px; }
   .label { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; }
   .label.good { background:#dcf5e3; color:#16612e; }
   .label.weak { background:#fde2e1; color:#8a1f1a; }
@@ -200,6 +203,11 @@
   const $ = (id) => document.getElementById(id);
   const HEADERS = { "X-Counter-Client": "1", "Content-Type": "application/json" };
   let testHtml = "";
+  let sprites = {};   // species -> sprite URL, from the server
+  function spriteImg(species) {
+    const url = sprites[species];
+    return url ? `<img class="sprite" src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : "";
+  }
   let rulesets = [], listing = { metas: [], candidates: [], breaks: [] }, pollTimer = null, busy = false, tab = "meta";
 
   function esc(s) {
@@ -358,11 +366,13 @@
     try {
       const body = await api(`/api/test-counter?ruleset=${rid()}`, { method: "POST", headers: HEADERS,
         body: JSON.stringify({ text, games: 10, seed: randomSeed() }) });
+      sprites = body.sprites || {};
       const rows = body.results.map(r => {
         if (!r.pokemon.length) return `<tr><td>#${r.team}</td><td colspan="2">${esc(r.problems.join(" "))}</td></tr>`;
+        const icons = r.pokemon.map(spriteImg).join("");
         const rate = r.winrate == null ? "–" : `${(r.winrate * 100).toFixed(0)}%`;
         const cls = r.label === "Good counter" ? "good" : "weak";
-        return `<tr><td>#${r.team} ${r.pokemon.map(esc).join(" · ")}</td>
+        return `<tr><td>#${r.team} ${icons}${r.pokemon.map(esc).join(" · ")}</td>
           <td>${rate}</td>
           <td><span class="label ${cls}">${esc(r.label)}</span></td></tr>`;
       }).join("");
@@ -489,6 +499,7 @@
     try {
       const path = kind === "meta" ? "/api/meta" : "/api/breaks";
       const body = await api(`${path}?ruleset=${rid()}&name=${encodeURIComponent(name)}`);
+      sprites = body.sprites || {};
       render(kind, body);
     } catch (err) {
       $("results").innerHTML = `<p class="empty">${esc(err.message)}</p>`;
@@ -510,7 +521,7 @@
     const commonBlock = common.length
       ? `<div class="common"><h3>Pokémon that appear most often (${body.teams.length} teams)</h3>
            <div class="chips">${common.slice(0, 10).map(([p, n]) =>
-             `<span class="chip">${esc(p)} <span>· ${n} teams</span></span>`).join("")}</div></div>`
+             `<span class="chip">${spriteImg(p)}${esc(p)} <span>· ${n} teams</span></span>`).join("")}</div></div>`
       : "";
     const hot = new Set(common.slice(0, 10).map(([p]) => p));
     const cards = body.teams.map(t => {
@@ -520,7 +531,7 @@
         const isHot = hot.has(s.species);
         return `<div class="member${isHot ? " hot" : ""}">
           ${isHot ? `<span class="tag">in ${n[1]} teams</span>` : ""}
-          <b>${esc(s.species)}</b>
+          <b>${spriteImg(s.species)}${esc(s.species)}</b>
           <div>${esc(s.item || "no item")} · ${esc(s.ability || "")}</div>
           <div>${s.moves.map(esc).join(" / ")}</div>
           <div>${esc(s.nature || "")}</div>

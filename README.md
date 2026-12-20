@@ -1,10 +1,92 @@
 # Pokemon-VGC-meta-counters
-Test teams
 
-## Usage
-1. `bash setup.sh` — installs and builds the Pokemon Showdown simulator (needs Node 22+).
-2. `node run-battle.js` — one random bot-vs-bot singles battle.
-3. `node run-vgc-battle.js` — one bot-vs-bot battle in `[Gen 9 Champions] VGC 2026 Reg M-D`. Prints the teams and log, and saves the log to `battles/`.
+Finds strong VGC teams for Pokémon Champions formats (Reg M-D and Reg M-C). It uses Pikalytics usage data, builds teams, battles them in a local copy of Pokémon Showdown, and shows the results in a web page. Teams can be checked and added by hand. For a plain-language explanation, see [HOW_IT_WORKS.txt](HOW_IT_WORKS.txt).
+
+## Quick start
+
+You need **Python 3.9+** and **Node.js 22+** (24 recommended; check with `node -v`).
+
+```bash
+# 1. Get a copy of Pokémon Showdown (the battle simulator) and build it.
+#    The default location is /Users/hongmingweiming/Downloads/pokemon-showdown-master.
+#    For another location, pass its path or set SHOWDOWN_DIR:
+bash setup.sh /path/to/pokemon-showdown-master
+export SHOWDOWN_DIR=/path/to/pokemon-showdown-master    # optional, if not the default
+
+# 2. Get the usage data from Pikalytics (about 5 minutes the first time).
+#    A pinned copy is already committed in data/pinned/, so this step is optional.
+python3 -m pipeline refresh --ruleset regmd
+
+# 3. Start the web page.
+python3 -m pipeline serve
+```
+
+Then open **http://127.0.0.1:8765/** in a browser. The server only accepts connections from this computer. Stop it with Ctrl+C.
+
+If the page says "Not connected", the server is not running. Start it with step 3 again.
+
+## Using the web page
+
+The page has three steps. Each one can be repeated.
+
+1. **Step 1 · Meta teams.** The *meta* is about 12 strong teams built from the most-used Pokémon.
+   - **Build meta** creates the first meta.
+   - **Regenerate meta** builds a new meta as a *candidate*. Press **Save as current meta** to keep it, or **Discard** to throw it away. The current meta does not change until you save.
+   - **Add teams** runs the same process again and adds new teams to the current meta. Teams already in it are skipped.
+   - **Clear meta** deletes the current meta (after a confirmation).
+   - **Add teams from pokepaste** adds teams that you upload as a `.txt` file or paste one at a time. Each team needs 4 Pokémon and must be legal. A file can hold several teams, separated by lines that start with `###`.
+   - **Advanced settings** hold the less common options. The defaults are fine for most uses.
+2. **Step 2 · Counter teams.** Finds teams that beat the current meta. The win-rate bar starts at 55% and rises 10 points each round.
+   - **Find counters** creates a new counter run. **Add counters** adds to the run for the current meta. **Regenerate counters** repeats the search with a new random seed.
+3. **Step 3 · Test a team.** Upload your team as a pokepaste (one team or a file of several). Each team plays 10 games against every meta team. A win rate above 55% is a *good counter*.
+
+Results appear on three tabs: **Meta teams**, **Counter teams** and **Team test**. The chips above the teams show the Pokémon that appear most often. Sprites come from `sprites/`. If that folder is missing, the page still works, just without images.
+
+**Update usage data** (under *Usage data*) fetches fresh Pikalytics data. It is rate-limited and cached for 24 hours.
+
+## Command line
+
+Everything the page does can also be run from the terminal. Run `python3 -m pipeline --help` for the full list.
+
+```bash
+python3 -m pipeline refresh --ruleset regmd          # fetch usage data from Pikalytics
+python3 -m pipeline build-meta --ruleset regmd --name top30 --pool-size 30
+python3 -m pipeline break-meta --ruleset regmd --meta top30 --meta-pool-size 30 --name counters-top30 --seed 1
+python3 -m pipeline export-pokepaste --help          # convert saved teams to pokepaste text
+python3 -m pipeline rulesets                         # list the formats
+```
+
+## Keeping data safe
+
+- **Pinned copy (committed):** `python3 -m pipeline pin --ruleset regmd` saves the current usage data into `data/pinned/regmd/`. Refresh never changes this copy. When the server starts and a format has no live data, it restores that format from the pinned copy. `python3 -m pipeline use-pinned --ruleset regmd` restores it by hand.
+- **Snapshot (local only):** `python3 -m pipeline snapshot` copies the raw Pikalytics pages and the usage data into `data/snapshots/`. The folder is git-ignored, because it holds Pikalytics content. The `SNAPSHOT.txt` inside says how to rebuild from it without network access.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s pipeline/tests -t .
+```
+
+## Folder guide
+
+| Path | What it is |
+| --- | --- |
+| `pipeline/` | Python code: data refresh, team generation, battles, the meta and counter loops, the web server |
+| `pipeline/rulesets/` | One JSON file per format. A new format needs only a new file here (see below). |
+| `pipeline/*.js` | Node scripts that talk to the simulator (validate teams, run battles, read and write pokepastes) |
+| `counter/index.html` | The web page. It is one file. |
+| `data/<format>/` | Saved data: usage files, `meta/` and `breaks/` runs |
+| `data/pinned/` | The committed pinned copy of the usage data |
+| `sprites/` | Pokémon images. The server serves `sprites/champions/`. |
+| `formats.ts`, `CUSTOM-RULES.md` | Format rules for the simulator (see below) |
+| `setup.sh` | Builds the Pokémon Showdown simulator |
+
+Temporary folders (`data/<format>/team-runs/`, `gauntlet/`, `variants/`) and `data/cache/` and `data/snapshots/` are git-ignored. They can be deleted safely; they are rebuilt when needed.
+
+## Other scripts
+
+- `node run-battle.js`: one random bot-vs-bot singles battle.
+- `node run-vgc-battle.js`: one bot-vs-bot battle in `[Gen 9 Champions] VGC 2026 Reg M-D`. Prints the teams and log, and saves the log to `battles/`.
 
 Format rules are in `formats.ts` (identical to the simulator's `config/formats.ts`); custom rules are described in `CUSTOM-RULES.md`.
 

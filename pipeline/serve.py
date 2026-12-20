@@ -74,6 +74,44 @@ def _start_job(label: str, fn):
     return job_id
 
 
+SPRITE_DIR = config.ROOT / "sprites" / "champions"   # Champions front sprites, named by species (see sprites/README.md)
+SPRITE_NAME_RE = re.compile(r"^[a-z0-9_\-]+\.png$")
+
+
+def _flatten(text: str) -> str:
+    """sprites/README.md naming: a run of non-alphanumerics becomes '_' between words, else nothing."""
+    out = []
+    for i, ch in enumerate(text):
+        if ch.isalnum():
+            out.append(ch.lower())
+        elif 0 < i < len(text) - 1 and text[i - 1].isalnum() and not text[i + 1].isalnum():
+            continue
+        elif 0 < i < len(text) - 1 and text[i - 1].isalnum():
+            out.append("_")
+    return "".join(out)
+
+
+def sprite_file(species: str):
+    """The sprite file name for a species (or None). Tries the whole name, then base-plus-forme."""
+    candidates = [f"s{_flatten(species)}.png"]
+    base, sep, forme = species.partition("-")
+    if sep:
+        candidates.append(f"s{_flatten(base)}-o{_flatten(forme)}.png")
+    for name in candidates:
+        if (SPRITE_DIR / name).exists():
+            return name
+    return None
+
+
+def sprites_for(species_list):
+    out = {}
+    for sp in set(species_list):
+        f = sprite_file(sp)
+        if f:
+            out[sp] = f"/sprite/{f}"
+    return out
+
+
 def _json(handler, status, body):
     data = json.dumps(body, ensure_ascii=False).encode("utf-8")
     handler.send_response(status)
@@ -265,6 +303,18 @@ def make_handler(simulator: str):
                     if ruleset is None:
                         return _json(self, 404, {"error": "Unknown ruleset."})
                     _json(self, 200, listing_for(ruleset))
+                elif url.path.startswith("/sprite/"):
+                    name = url.path[len("/sprite/"):]
+                    path = SPRITE_DIR / name
+                    if not SPRITE_NAME_RE.match(name) or not path.is_file():
+                        return _json(self, 404, {"error": "No sprite."})
+                    data = path.read_bytes()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/png")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.send_header("Cache-Control", "public, max-age=86400")
+                    self.end_headers()
+                    self.wfile.write(data)
                 elif url.path == "/api/job":
                     job = JOBS.get(int(query.get("id", ["0"])[0]))
                     if job is None:
@@ -297,7 +347,8 @@ def make_handler(simulator: str):
                             if key in entry:
                                 row[key] = entry[key]
                         out.append(row)
-                    _json(self, 200, {"name": name, "teams": out})
+                    all_species = [s["species"] for t in teams for s in t]
+                    _json(self, 200, {"name": name, "teams": out, "sprites": sprites_for(all_species)})
                 else:
                     _json(self, 404, {"error": "Not found."})
             except (ShowdownUnavailable, RulesetError, ValueError, OSError) as err:
@@ -367,8 +418,10 @@ def make_handler(simulator: str):
                     for n in sorted(problems_by_team):
                         results.append({"team": n, "pokemon": [], "label": "Not legal", "problems": problems_by_team[n]})
                     results.sort(key=lambda r: r["team"])
+                    all_species = [sp for r in results for sp in r.get("pokemon", [])]
                     return _json(self, 200, {"ok": True, "meta": meta_name, "meta_teams": listing["metas"][0]["count"],
-                                             "games_per_meta_team": games, "results": results})
+                                      "games_per_meta_team": games, "results": results,
+                                      "sprites": sprites_for(all_species)})
 
                 if url.path == "/api/clear-meta":
                     ruleset = self._ruleset(query)
