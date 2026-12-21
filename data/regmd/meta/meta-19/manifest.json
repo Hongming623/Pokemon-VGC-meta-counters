@@ -1,10 +1,10 @@
 {
   "ruleset": "regmd",
   "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
-  "generated_at": "2026-12-20T05:43:32+00:00",
+  "generated_at": "2026-12-20T07:02:46+00:00",
   "parameters": {
-    "seed": 214035,
-    "meta_pool_size": 25,
+    "seed": 770790,
+    "meta_pool_size": 30,
     "generation_teams": 100,
     "generation_battles": 10,
     "gauntlet_games_per_pair": 10,
@@ -14,11 +14,11 @@
     "variants_games_per_pair": 6
   },
   "steps": {
-    "make_teams": "team-runs/meta-12-teams",
-    "gauntlet": "gauntlet/meta-12",
-    "variants": "variants/meta-12"
+    "make_teams": "team-runs/meta-19-teams",
+    "gauntlet": "gauntlet/meta-19",
+    "variants": "variants/meta-19"
   },
   "meta_teams": 12,
   "status": "saved",
-  "saved_at": "2026-12-20T05:43:58+00:00"
+  "saved_at": "2026-12-20T07:03:03+00:00"
 }
